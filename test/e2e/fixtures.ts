@@ -131,7 +131,10 @@ export const test = base.extend<{ app: App; world: World; errors: string[]; cove
   errors: [
     async ({ page }, use) => {
       const errors: string[] = [];
-      page.on("pageerror", (error) => errors.push(String(error)));
+      page.on("pageerror", (error) => {
+        // A browser's note that sizes are settled in the next frame, not a fault. bb's long lists cause it.
+        if (!/ResizeObserver loop/.test(String(error))) errors.push(String(error));
+      });
       await use(errors);
       expect(errors, "errors on the page").toEqual([]);
     },
