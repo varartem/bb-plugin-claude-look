@@ -53,7 +53,7 @@ export function areCommands(code: string): boolean {
 }
 
 /** In a transcript, with "$ " before the commands, the other lines are output. */
-function commandOf(code: string): string {
+export function commandOf(code: string): string {
   const lines = code.trimEnd().split("\n");
   const prompted = lines.filter((line) => PROMPT.test(line));
   return (prompted.length > 0 ? prompted.map((line) => line.replace(PROMPT, "")) : lines).join("\n").trim();

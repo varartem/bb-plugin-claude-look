@@ -1,0 +1,102 @@
+# Тесты Claude Look
+
+```bash
+npm install
+npm test                       # всё
+npm run test:unit              # логика без браузера, меньше секунды
+npm run test:e2e -- sidebar    # один файл в браузере
+npm run test:pixels -- main    # попиксельно сравнить рабочую копию с веткой, тегом или коммитом
+npm run test:coverage          # какие функции и правила CSS тесты не задели
+```
+
+Без аргумента `test:pixels` сравнивает рабочую копию с последним коммитом, допуск — ноль пикселей.
+
+Нужны bb 0.52 (установленное приложение или распакованный пакет `bb-app`, путь в `BB_APP`), Google Chrome и WebKit для Playwright: `npx playwright install webkit`.
+
+## Как устроено
+
+Тесты поднимают **собственный bb**: свой порт, своя папка данных, свой домашний каталог. Ваш bb, его треды и настройки не затрагиваются. Плагин всегда собирается из копии, поэтому `dist` рабочего плагина тесты не переписывают.
+
+| Где | Что |
+| --- | --- |
+| `stand/agent` | Claude и Codex со сценарными ответами, моделями и лимитами. Токены не тратятся |
+| `stand/seed.ts` | Треды на каждый случай: дерево, длинная работа, картинка, ошибка, команды, почти полный контекст |
+| `stand/clock.mjs` | Часы стенда всегда идут с одного момента, поэтому даты и «2h ago» не меняются |
+| `unit/` | Распознавание команд, лимиты, серверная часть, правила темы, контраст палитр, иконки |
+| `e2e/*.spec.ts` | Поведение в Chrome |
+| `e2e/*.phone.spec.ts` | То же на экране iPhone в WebKit |
+| `e2e/scenes.ts` | Экраны и состояния, которые снимаются целиком |
+| `e2e/__layout__/` | Снимки сцен текстом: место, размер, шрифт, цвет и форма каждого видимого элемента |
+
+Стенд собирается один раз и хранится во временной папке, пока не изменятся плагин, стенд или bb. У каждого параллельного процесса своя копия.
+
+## Когда тест упал
+
+- **Обычный тест** называет поведение словами, чинить нужно плагин.
+- **`layout`** показывает различия построчно: какой элемент сдвинулся или сменил цвет. Если изменение задумано, посмотрите разницу и обновите снимки: `npm run test:e2e -- --project layout --project layout-phone -u`.
+- **После обновления bb** снимки могут измениться без участия плагина. Сравните `npm run test:pixels` со старой версией плагина на новом bb: если различий нет, виноват bb, и снимки можно обновить.
+
+Снимки сделаны на macOS с её системным шрифтом, на другой системе они не совпадут. Остальные тесты от этого не зависят.
+
+## Известные дефекты
+
+Тесты с пометкой `Known defect` описывают, как должно быть, и пока ожидаемо не проходят. Когда дефект исправлен, такой тест сам об этом скажет: уберите из него `test.fail` или `it.fails`.
+
+| Дефект | Тест |
+| --- | --- |
+| Нет отметки темпа у пятичасового лимита и у лимита на модель: bb зовёт их «Current session» и «Fable», и период по названию не угадывается | `unit/usage` › periodOf |
+| У цитат в чате нет полоски слева | `chat` › a quote has a grey rule |
+| Программа не выделена цветом после `CI=1` и на строке после комментария | `commands` › colours of commands |
+| Итог помощника на 8 px правее его шагов | `chat` › what a helper found |
+| Стрелка вправо открывает Effort, но фокус остаётся в главном меню | `model-menu` › right goes into Effort |
+| Телефон: касание мимо шторки нажимает и то, что под ней (WebKit) | `home.phone` › More, `thread.phone` › the sheet of the models |
+| Телефон: верхние строки сайдбара упираются в правый край | `home.phone` › its rows keep clear |
+| Телефон: углы поля ввода 14 px вместо 26 | `thread.phone` › its corners are rounder |
+
+## Чего тесты не видят
+
+- Само приложение bb. Его окно с верхней строкой воспроизводится в Chrome (`window.spec.ts`).
+- Настоящий iPhone: клавиатуру, чёлку, жесты системы.
+- Чужие плагины `markdown-composer`, `inline-terminal` и `project-section-folder` проверяются, если найдены рядом или в вашем bb. Иначе эти тесты пропускаются.
+
+## На что жаловались и чем это закрыто
+
+| Жалоба | Тест |
+| --- | --- |
+| Ширина таблиц и вставок не совпадает с чатом | `chat` › the column, tables |
+| Серая рамка окна bb | `window` › has no frame |
+| Не те иконки, не те размеры в верхней строке | `home-menus` › every icon, the header; `window` › the title bar; `unit/theme` › icons |
+| Не тот шрифт: секции, фильтры, «Add to chat», «Save draft», меню | `sidebar` › sections; `filters` › have the font; `home-menus` › menus of bb; `composer` › Send |
+| Полоса у раскрытого «Worked for», выпирающее «Load earlier activity» | `chat` › finished work |
+| Синяя черта «New» | `chat` › the blue line “New” |
+| Режим доступа, окружение и ветка под полем | `composer` › below the box |
+| Меню «…» под сообщением, выделение поверх пузыря | `chat` › one's own message, what one can do with an answer |
+| Верхние строки сайдбара не уезжают с тредами | `navigation` › scroll away |
+| Ultracode всегда на Extra | `model-menu` › Effort; `unit/server` › the effort beside Ultracode |
+| Лимиты не видны на новом треде | `limits-context` › are always in sight |
+| Меню моделей уходит под поле ввода | `model-menu` › the pointer reaches every model |
+| Меню моделей закрывается после каждого выбора | `model-menu` › stays open |
+| На вкладке Codex нет Effort и Fast mode | `model-menu` › each tab has its own effort |
+| «Hand off to new thread» | `model-menu` › has no handoff row |
+| Шторка с Customize уезжает вместе с сайдбаром | `sidebar` › stays out while More and Customize are open |
+| Customize ни на что не влияет, нельзя скрыть обновления | `navigation` › Customize, a waiting update |
+| Оранжевая точка слишком близко к краю | `navigation` › a waiting update |
+| «New thread» не помещается в кнопку | `composer` › “New thread” fits |
+| Синяя обводка у картинок | `chat` › a picture stands on its own |
+| Окно контекста слишком большое, потом два окна сразу | `limits-context` › the context |
+| Тень стрелки впритык к названию секции | `sidebar` › the shade under the arrow |
+| Не видно вложенности тредов | `sidebar` › the tree of nested threads |
+| Пустой угол и нет запуска у команд | `commands` › shell commands, Run; `unit/commands` |
+| Цвета команд, палитры не различить на белом | `commands` › colours; `unit/theme` › palettes |
+| Кнопки поля прыгают, когда вложен скриншот | `composer` › with something attached |
+| Вставка тормозит | `composer` › pasting a word again and again; `unit/theme` › rules that keep typing fast |
+| Лишний перенос после Cmd+A, Cmd+C, Cmd+V | `markdown-composer` › select all, copy and paste |
+| Старый дизайн поиска | `palette`; `home.phone` › the search |
+| Новый тред в секции не плюсом | `sidebar` › a new thread in a section is a plus |
+| Имя в приветствии у всех | `unit/server` › greets without a name; `unit/theme` › has nobody's name |
+| Телефон: приветствие поверх интерфейса | `home.phone` › the home screen |
+| Телефон: фильтры, белая область поверх треда | `home.phone` › the filters |
+| Телефон: модель и контекст не открываются в треде | `thread.phone` › the sheet of the models, limits and context |
+| Телефон: заминка при включении Ultracode | `thread.phone` › Ultracode reacts at once |
+| Телефон: контекст слева, лимиты справа, старый круг | `thread.phone` › holds the model in the box |
+| Цвет значков Claude и Codex | `home-menus` › settings of the look; `thread.phone` › the marks |

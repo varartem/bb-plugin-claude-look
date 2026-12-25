@@ -41,7 +41,7 @@ interface Response {
 
 const HOUR = 3_600_000;
 
-function periodOf(label: string): number | null {
+export function periodOf(label: string): number | null {
   const hours = /^(five|\d+)[- ]?h(ou)?r/i.exec(label)?.[1];
   if (hours) return (hours.toLowerCase() === "five" ? 5 : Number(hours)) * HOUR;
   if (/^(daily|day)\b/i.test(label)) return 24 * HOUR;
