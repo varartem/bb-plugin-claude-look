@@ -5,6 +5,9 @@ import { join, resolve } from "node:path";
 import { lendToolchain, ROOT, startBb, type Bb } from "./bb.ts";
 import { copyPlugin, writeAgent } from "./install.ts";
 
+/** What the stand greets with, instead of a line drawn at random. */
+export const GREETING = "What’s up next?";
+
 /** Everything the tests look at, made once and then copied for every worker. */
 export interface Stand {
   dir: string;
@@ -127,6 +130,8 @@ async function fill(bb: Bb, root: string, plugin: string): Promise<Stand> {
     await sdk.plugins.disable({ pluginId: id });
     plugins[key] = true;
   }
+  // The same in every run; the tests of the greeting take it away.
+  cli("plugin", "config", "claude-look", "set", "greeting", GREETING);
   cli("settings", "ui", "set", "sidebar.chronologicalSort", "created");
   cli("settings", "ui", "set", "threadContextCard.pinned", "false");
   // "Worked for…", as the user has it.

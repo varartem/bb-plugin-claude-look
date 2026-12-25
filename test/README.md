@@ -93,7 +93,9 @@ npm run test:coverage          # какие функции и правила CSS
 | Лишний перенос после Cmd+A, Cmd+C, Cmd+V | `markdown-composer` › select all, copy and paste |
 | Старый дизайн поиска | `palette`; `home.phone` › the search |
 | Новый тред в секции не плюсом | `sidebar` › a new thread in a section is a plus |
-| Имя в приветствии у всех | `unit/server` › greets without a name; `unit/theme` › has nobody's name |
+| Имя в приветствии у всех | `unit/greetings` › the list, greet; `unit/server` › knows nobody's name; `unit/theme` › has nobody's name |
+| Приветствие всегда одно и то же | `greeting` › opened again bb says something else, the line stays while bb is open |
+| Приветствие можно выделить | `home-menus` › cannot be selected |
 | Телефон: приветствие поверх интерфейса | `home.phone` › the home screen |
 | Телефон: фильтры, белая область поверх треда | `home.phone` › the filters |
 | Телефон: модель и контекст не открываются в треде | `thread.phone` › the sheet of the models, limits and context |

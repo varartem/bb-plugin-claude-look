@@ -29,6 +29,19 @@ test.describe("the home screen", () => {
     expect(over).toBe(true);
   });
 
+  test("the greeting cannot be selected with a long press", async ({ page, app }) => {
+    await app.home();
+    const line = page.locator(".cl-greeting h1");
+    expect(await line.evaluate((element) => { const style = getComputedStyle(element); return style.userSelect || style.getPropertyValue("-webkit-user-select"); })).toBe("none");
+  });
+
+  test("a line drawn at random is here too, and says the name when it is known", async ({ page, app, world }) => {
+    await world.set({ greeting: "", name: "Sam" });
+    await page.addInitScript(() => sessionStorage.setItem("claude-look:greeting", "Think big, {name}."));
+    await app.home();
+    await expect(page.locator(".cl-greeting h1")).toHaveText("Think big, Sam.");
+  });
+
   test("a long greeting wraps inside of its room", async ({ page, app, world }) => {
     await world.set({ greeting: "Good evening and welcome back to the place where work gets done" });
     await app.home();

@@ -20,16 +20,16 @@ test.describe("the New thread screen", () => {
     expect(shell.y / 900).toBeLessThan(0.45);
   });
 
-  test("the greeting is a setting, and comes from nowhere else", async ({ page, app, world }) => {
+  test("one's own greeting is always the same", async ({ page, app, world }) => {
     await world.set({ greeting: "Good evening" });
     await app.home();
     await expect(greeting(page)).toHaveText("Good evening");
   });
 
-  test("an empty greeting leaves the message box where it was", async ({ page, app, world }) => {
+  test("switched off it leaves the message box where it was", async ({ page, app, world }) => {
     await app.home();
     const before = await box(form(page));
-    await world.set({ greeting: "" });
+    await world.set({ showGreeting: false });
     await app.home();
     await expect(greeting(page)).toHaveText("");
     expect(await box(form(page))).toEqual(before);
@@ -44,6 +44,24 @@ test.describe("the New thread screen", () => {
     const early = await box(form(page));
     await expect(greeting(page)).toHaveText("What’s up next?");
     expect(await box(form(page))).toEqual(early);
+  });
+
+  test("cannot be selected, neither with the mouse nor with ⌘A", async ({ page, app }) => {
+    await app.home();
+    const at = await box(greeting(page));
+    const words = await greeting(page).evaluate((line) => { const range = document.createRange(); range.selectNodeContents(line); const { left, right } = range.getBoundingClientRect(); return { left, right }; });
+    const selected = () => page.evaluate(() => getSelection()!.toString());
+    await page.mouse.dblclick(at.centerX, at.centerY);
+    expect(await selected()).toBe("");
+    await page.mouse.move(words.left - 20, at.centerY);
+    await page.mouse.down();
+    await page.mouse.move(words.right + 20, at.centerY, { steps: 8 });
+    await page.mouse.up();
+    expect(await selected()).toBe("");
+    await page.keyboard.press("Meta+a");
+    expect(await selected()).not.toContain("What’s up next");
+    expect(await css(greeting(page), "user-select")).toBe("none");
+    expect(await css(greeting(page), "cursor"), "an arrow, not the bar of a text").toBe("default");
   });
 
   test("a long greeting is cut, not wrapped", async ({ page, app, world }) => {

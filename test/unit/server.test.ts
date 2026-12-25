@@ -32,9 +32,11 @@ describe("settings", () => {
   const { harness } = load();
   const settings = harness.registrations.settingsDescriptors as Record<string, { type: string; default: unknown; description?: string; label: string; options?: string[]; experimental_optionLabels?: Record<string, string> }>;
 
-  it("has these five and no more", () => expect(Object.keys(settings)).toEqual(["greeting", "limitsStyle", "limitsPace", "commandColors", "monochromeIcons"]));
+  it("has these seven and no more", () => expect(Object.keys(settings)).toEqual(["greeting", "name", "showGreeting", "limitsStyle", "limitsPace", "commandColors", "monochromeIcons"]));
   it.each([
-    ["greeting", "What’s up next?"],
+    ["greeting", ""],
+    ["name", ""],
+    ["showGreeting", true],
     ["limitsStyle", "rings"],
     ["limitsPace", false],
     ["commandColors", "graphite"],
@@ -51,7 +53,7 @@ describe("settings", () => {
   });
   it("has the classic palette among calm and bright ones", () =>
     expect(settings.commandColors.options).toEqual(["graphite", "classic", "slate", "sage", "clay", "plum", "ocean", "sunset", "violet", "berry"]));
-  it("greets without a name, since the plugin is for everyone", () => expect(String(settings.greeting.default)).not.toMatch(/,/));
+  it("knows nobody's name until it is told", () => expect(settings.name.default).toBe(""));
 });
 
 describe("installing", () => {

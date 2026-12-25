@@ -34,10 +34,12 @@ test("have the font of the sections", async ({ page, app }) => {
   expect((await box(filter(page, "All"))).height).toBe(28);
 });
 
-test("counts are a size smaller", async ({ page, app }) => {
+test("counts are those of the plugin, a size smaller", async ({ page, app }) => {
   await app.home();
   const count = filter(page, "Unread").locator("span");
-  await expect(count).toHaveText("1");
+  await expect(count).toHaveText(/^[1-9]/);
+  // Other tests may have left more unread threads than the one of the stand.
+  await expect.poll(async () => (await count.innerText()) === (await page.locator('.project-section-filters__controls [data-thread-filter="unread"] span').textContent())).toBe(true);
   expect(await css(count, "font-size")).toBe("11px");
 });
 

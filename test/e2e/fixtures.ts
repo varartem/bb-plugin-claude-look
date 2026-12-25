@@ -2,13 +2,13 @@ import { test as base, expect, type Locator, type Page } from "@playwright/test"
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { copyStand, SHOWN_AT, startBb, type Bb } from "../stand/bb.ts";
-import type { Stand, ThreadName } from "../stand/seed.ts";
+import { GREETING, type Stand, type ThreadName } from "../stand/seed.ts";
 import { HOME } from "./global-setup.ts";
 
 export { expect, SHOWN_AT };
 export type { ThreadName };
 
-type Settings = { greeting: string; limitsStyle: "rings" | "bars"; limitsPace: boolean; commandColors: string; monochromeIcons: boolean };
+type Settings = { greeting: string; name: string; showGreeting: boolean; limitsStyle: "rings" | "bars"; limitsPace: boolean; commandColors: string; monochromeIcons: boolean };
 
 export interface World extends Stand {
   bb: Bb;
@@ -88,7 +88,10 @@ export const test = base.extend<{ app: App; world: World; errors: string[]; cove
       async set(values) {
         for (const [key, value] of Object.entries(values)) bb.cli("plugin", "config", ID, "set", key, String(value));
         undo.push(() => {
-          for (const key of Object.keys(values)) bb.cli("plugin", "config", ID, "unset", key);
+          for (const key of Object.keys(values)) {
+            if (key === "greeting") bb.cli("plugin", "config", ID, "set", key, GREETING);
+            else bb.cli("plugin", "config", ID, "unset", key);
+          }
         });
       },
       async use(id) {

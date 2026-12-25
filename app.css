@@ -855,6 +855,8 @@
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
+  cursor: default;
+  user-select: none;
 }
 
 /* ------------------------------------------------------------------ phone */

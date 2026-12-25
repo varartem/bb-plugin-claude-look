@@ -1,6 +1,7 @@
 import { useSettings } from "@get-bb/plugin-sdk/app";
 import { useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { greet } from "./greetings";
 import { usePhone } from "./phone";
 
 /** The room bb leaves above the recent threads on a phone. */
@@ -16,10 +17,16 @@ export function Greeting() {
   const [room, setRoom] = useState<Element | null>(null);
   useLayoutEffect(() => setRoom(isPhone ? document.querySelector(PHONE_ROOM) : null), [isPhone]);
 
-  const greeting = useSettings().values?.greeting;
+  const { values } = useSettings();
+  let text: string | null = null;
+  // Nothing until the settings are there: a line drawn too early could miss the name.
+  if (values && values.showGreeting !== false) {
+    const own = typeof values.greeting === "string" ? values.greeting.trim() : "";
+    text = own || greet(values.name);
+  }
   const line = (
     <div className="cl-greeting">
-      <h1>{typeof greeting === "string" ? greeting : null}</h1>
+      <h1>{text}</h1>
     </div>
   );
   if (!isPhone) return line;

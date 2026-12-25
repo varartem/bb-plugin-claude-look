@@ -13,8 +13,20 @@ export default function plugin(bb: BbPluginApi) {
     greeting: {
       type: "string",
       label: "Greeting",
-      description: "The line above the composer on the New thread screen. Leave it empty to hide it.",
-      default: "What’s up next?",
+      description: "Your own line above the composer on the New thread screen. Leave it empty, and bb opens with a different one every time.",
+      default: "",
+    },
+    name: {
+      type: "string",
+      label: "Your name",
+      description: "Some of the greetings call you by it. Leave it empty, and those are never shown.",
+      default: "",
+    },
+    showGreeting: {
+      type: "boolean",
+      label: "Show a greeting",
+      description: "The line above the composer on the New thread screen. Its place stays empty when this is off.",
+      default: true,
     },
     limitsStyle: {
       type: "select",
