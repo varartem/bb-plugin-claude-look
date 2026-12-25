@@ -154,6 +154,46 @@ desktop("composer-send-menu", async ({ page, app }) => {
   await expect(page.getByRole("menu")).toBeVisible();
 });
 
+const openQueue = async ({ page, app, world }: Stage) => {
+  await app.thread((await world.queue()) as `thr_${string}`);
+  const title = page.getByRole("button", { name: "Toggle queued messages" });
+  if ((await title.getAttribute("aria-expanded")) !== "true") await title.click();
+  await expect(page.locator("[data-queued-message-row]")).toHaveCount(4);
+};
+const openSendLater = async ({ page, app }: Stage) => {
+  await app.thread("short");
+  await page.locator(".ProseMirror").click();
+  await page.locator(".ProseMirror").fill("A short message");
+  await page.locator('button[aria-label="Send options"]').click();
+  await page.getByRole("menuitem", { name: "Send later" }).click();
+  await expect(page.getByRole("combobox", { name: "When to send" })).toBeVisible();
+};
+desktop("queue", async (stage) => {
+  await openQueue(stage);
+  await away(stage.page);
+}, true);
+desktop("queue-row", async (stage) => {
+  await openQueue(stage);
+  await stage.page.locator("[data-queued-message-row]").last().hover();
+}, true);
+desktop("queue-folded", async (stage) => {
+  await openQueue(stage);
+  await stage.page.getByRole("button", { name: "Toggle queued messages" }).click();
+  await away(stage.page);
+});
+desktop("send-later", (stage) => openSendLater(stage), true);
+desktop("send-later-times", async (stage) => {
+  await openSendLater(stage);
+  await stage.page.getByRole("combobox").click();
+  await expect(stage.page.getByRole("listbox")).toBeVisible();
+});
+desktop("send-later-date", async (stage) => {
+  await openSendLater(stage);
+  await stage.page.getByRole("combobox").click();
+  await stage.page.getByRole("option", { name: "Custom date and time" }).click();
+  await expect(stage.page.getByLabel("Date", { exact: true })).toBeVisible();
+}, true);
+
 const openModels = async ({ page, app }: Stage, thread: ThreadName = "short") => {
   await app.thread(thread);
   await page.locator(".cl-model-button").click();
@@ -410,12 +450,21 @@ phone("search", async (stage) => {
   await expect(stage.page.locator("[data-palette-results-clip] [role=option]").first()).toBeVisible();
 });
 
+phone("queue", async ({ page, app, world }) => {
+  await app.thread((await world.queue()) as `thr_${string}`);
+  const title = page.getByRole("button", { name: "Toggle queued messages" });
+  if ((await title.getAttribute("aria-expanded")) !== "true") await title.tap();
+  await expect(page.locator("[data-queued-message-row]")).toHaveCount(4);
+}, true);
+
 export { scenes };
 
 /** Brings a scene to rest: nothing moves, blinks or depends on the machine. */
 export async function rest(page: Page) {
   await page.addStyleTag({
     content: `* { caret-color: transparent !important; }
+      /* It turns without end, so every picture would have another angle. */
+      [data-icon="Loading"], :has(> [data-icon="Loading"]) { animation: none !important; }
       /* Depends on the editors that are installed. */
       [data-thread-header-workflow-actions] { visibility: hidden !important; }`,
   });

@@ -53,7 +53,7 @@ describe("rules that keep typing and scrolling fast", () => {
     expect(withHas.length).toBeLessThanOrEqual(15);
   });
   it("does not grow", () => {
-    expect(theme.length, "themes/claude.css").toBeLessThanOrEqual(124_000);
+    expect(theme.length, "themes/claude.css").toBeLessThanOrEqual(131_500);
     expect(app.length, "app.css").toBeLessThanOrEqual(22_600);
   });
   it("watches the page only where that was decided", () => {

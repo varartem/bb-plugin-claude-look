@@ -176,7 +176,7 @@ diffs-container {
   --diffs-dark-bg: var(--canvas);
 }
 /* Menus and cards float on a lighter grey, so what lies on them goes lighter. */
-.dark :is(.cl-pop, [data-radix-popper-content-wrapper], [data-persistent-drawer-content], [data-testid="command-palette"]) {
+.dark :is(.cl-pop, [data-radix-popper-content-wrapper], [data-persistent-drawer-content], [data-testid="command-palette"], [role="dialog"].p-6) {
   --cl-ring: #5c5c5c;
   --cl-hover: #3d3d3d;
   --cl-selected: #474747;
@@ -1139,6 +1139,240 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
   animation: cl-composer-mounted 1ms;
 }
 
+/* ----------------------------------------------------------------- queue */
+
+/* Messages that wait: a card of its own above the message box, white like the
+   box. bb sets the height and the size of the text inline or as !important, so
+   the first is overruled here and the second goes through its variables. */
+[aria-label="Queued messages"] {
+  --surface-raised-solid: var(--canvas);
+  background: var(--canvas);
+  height: auto !important;
+  max-height: min(360px, 45vh);
+  margin-bottom: 0;
+  padding: 4px;
+  border: 1px solid var(--cl-ring);
+  border-radius: 14px;
+  transition: none;
+}
+[data-queued-messages-mode] > button {
+  min-height: 28px;
+  padding: 0 8px 0 12px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  transition: none;
+
+  > * {
+    order: 1;
+  }
+  /* The number stands by the word, then comes what the queue waits for. */
+  > :first-child,
+  > :last-child {
+    order: 0;
+  }
+  > :last-child {
+    width: auto;
+    margin: 0;
+  }
+  &::after {
+    order: 2;
+    width: 14px;
+    height: 14px;
+    margin-left: auto;
+    background: var(--subtle-foreground);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6.25 4 4 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+    content: "";
+  }
+  &[aria-expanded="false"]::after {
+    rotate: 180deg;
+  }
+}
+[data-queued-messages-count] {
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  color: var(--subtle-foreground);
+  font-size: 0.8125rem;
+}
+[data-queued-messages-mode="collapsed"] + [data-queued-messages-scroll-frame],
+[data-queued-messages-scroll-frame] + div {
+  display: none;
+}
+[data-queued-messages-scroll-frame] {
+  display: flex;
+  flex-direction: column;
+}
+[data-queued-messages-scroll] {
+  height: auto;
+  min-height: 0;
+
+  > ul {
+    padding: 0;
+  }
+}
+[data-queued-message-row] {
+  padding: 2px 8px 2px 12px;
+  border-color: transparent;
+  border-bottom: 0;
+  border-radius: 8px;
+
+  &:hover,
+  &:focus-within {
+    --surface-raised-solid: var(--cl-hover);
+    background: var(--cl-hover);
+  }
+  .truncate.\!text-xs {
+    --text-xs: 0.875rem;
+    --spacing: 5px;
+  }
+  code {
+    padding: 1px 4px;
+    font-size: 0.8125rem;
+  }
+  /* The handle waits in the margin, so the text keeps the edge of the title. */
+  [aria-label^="Reorder"] {
+    position: absolute;
+    left: 0;
+    width: 12px;
+    margin: 0;
+    padding: 0;
+  }
+}
+[data-queued-message-metadata],
+[data-queued-message-metadata] .text-2xs,
+[data-queued-message-attachment] {
+  font-size: 0.75rem;
+}
+[data-queued-message-actions] {
+  right: 4px;
+  gap: 0;
+
+  button {
+    border-radius: 7px;
+    color: var(--readback-foreground);
+    transition: none;
+
+    &:hover {
+      background: var(--cl-selected);
+    }
+  }
+}
+/* Messages that go out together end with a line. The handle that sets their
+   number shows up on the last of them. */
+[data-queued-message-group-boundary-row]:not(:first-child) + [data-queued-message-group-divider]::before {
+  position: absolute;
+  inset: 0 12px auto;
+  border-top: 1px solid var(--cl-line);
+  content: "";
+}
+@media (hover: hover) {
+  [data-queued-message-row]:not(:hover, :focus-within) [data-queued-message-attachment] {
+    opacity: 1;
+  }
+  [data-queued-message-row]:not(:hover) + [data-queued-message-group-divider]:not(:hover, :active, :focus-within) button {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------- dialogs */
+
+[role="dialog"].fixed.grid.p-6 {
+  gap: 18px;
+  padding: 20px;
+  border-color: var(--cl-popover-ring);
+  border-radius: 16px;
+  background: var(--popover);
+  box-shadow: var(--shadow-2xl);
+
+  > button.absolute.right-4 {
+    display: grid;
+    place-items: center;
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    opacity: 1;
+    color: var(--muted-foreground);
+
+    &:hover {
+      background: var(--cl-hover);
+      color: var(--foreground);
+    }
+  }
+  h2 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+  button.h-9.px-4 {
+    height: 32px;
+    padding: 0 12px;
+    border-color: var(--cl-ring);
+    border-radius: 8px;
+  }
+  /* A quiet choice at the far left stands on the edge of the text. */
+  button.sm\:mr-auto {
+    margin-left: -12px;
+    color: var(--muted-foreground);
+  }
+}
+
+[role="dialog"].fixed.max-w-lg.p-6:not(.overflow-y-auto) {
+  max-width: 440px;
+}
+
+/* When to send: quiet fields, and the answer as a line of text. */
+[role="dialog"] form.gap-4 {
+  label {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 380;
+  }
+  :is([role="combobox"], input) {
+    border-color: var(--cl-ring);
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 380;
+    transition: none;
+
+    &:is(:hover, [data-state="open"]) {
+      background: var(--surface-raised);
+    }
+    &:is(:focus, :focus-visible) {
+      box-shadow: 0 0 0 3px var(--state-active);
+      outline: none;
+    }
+  }
+  input {
+    position: relative;
+  }
+  input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    right: 12px;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    background: var(--subtle-foreground);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.25h11M5.25 1.75v2.5M10.75 1.75v2.5M4.5 3h7a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='5.75'/%3E%3Cpath d='M8 4.75V8l2.25 1.5'/%3E%3C/svg%3E");
+  }
+  > [aria-live="polite"] {
+    padding: 0;
+    background: none;
+
+    > p {
+      font-weight: 380;
+    }
+  }
+}
+
 /* ------------------------------------------------------------ new thread */
 
 @media (min-width: 768px) {
@@ -1929,6 +2163,9 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
       font-weight: 380;
     }
   }
+  [data-radix-popper-content-wrapper] [data-radix-select-viewport] {
+    min-width: calc(var(--radix-select-trigger-width) - 2px);
+  }
   [data-radix-popper-content-wrapper] [role="option"] {
     border-radius: 8px;
     font-size: 0.875rem;
@@ -2118,6 +2355,30 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
     font-size: 1rem;
   }
 
+  /* The queue, with rows for a finger. Its text is as large as the chat's. */
+  [aria-label="Queued messages"] {
+    max-height: 45dvh;
+  }
+  [data-queued-messages-mode] > button {
+    min-height: 36px;
+    font-size: 0.875rem;
+  }
+  [data-queued-message-row] {
+    padding-block: 6px;
+
+    .truncate.\!text-xs {
+      --text-xs: 1rem;
+      --spacing: 5.5px;
+    }
+    > div > button[aria-label$="actions"] {
+      right: 2px;
+    }
+  }
+  [data-queued-message-group-divider] button {
+    width: 20px;
+    height: 20px;
+  }
+
   /* Below it only the project and the numbers. */
   [data-follow-up-composer-footer] > :first-child,
   [data-new-thread-footer] > :first-child > :not([data-promptbox-project-control]),
@@ -2205,9 +2466,20 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
         height: 16px;
         color: var(--subtle-foreground);
       }
-      > svg[data-icon="Check"] {
+      > svg[data-icon="Check"],
+      > span:first-child svg[data-icon="Check"] {
         color: var(--cl-blue);
       }
+    }
+    button.h-9.px-4,
+    form.gap-4 :is([role="combobox"], input) {
+      height: 44px;
+      border-color: var(--cl-ring);
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+    h2 {
+      letter-spacing: 0;
     }
     [cmdk-group-heading] {
       padding: 6px 12px !important;

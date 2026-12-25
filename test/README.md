@@ -89,6 +89,8 @@ npm run test:coverage          # какие функции и правила CSS
 | Пустой угол и нет запуска у команд | `commands` › shell commands, Run; `unit/commands` |
 | Цвета команд, палитры не различить на белом | `commands` › colours; `unit/theme` › palettes |
 | Кнопки поля прыгают, когда вложен скриншот | `composer` › with something attached |
+| Очередь: серый ящик под полем, пустое место слева, линии, вторая стрелка | `queue` › the queue, a message in the queue; `queue.phone` |
+| Старый вид окна с датой отправки | `queue` › when to send; `queue.phone` › the time is changed in a sheet |
 | Вставка тормозит | `composer` › pasting a word again and again; `unit/theme` › rules that keep typing fast |
 | Лишний перенос после Cmd+A, Cmd+C, Cmd+V | `markdown-composer` › select all, copy and paste |
 | Старый дизайн поиска | `palette`; `home.phone` › the search |

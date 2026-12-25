@@ -17,17 +17,22 @@ export interface World extends Stand {
   /** Switches another plugin on for one test. */
   use: (id: "project-section-folder" | "markdown-composer" | "inline-terminal") => Promise<void>;
   rpc: (pluginId: string, method: string, input: unknown) => unknown;
+  /** A thread that keeps working, with messages that wait for it. Gone after the test. */
+  queue: (texts?: string[]) => Promise<string>;
   /** Changes one of bb's own preferences for one test. */
   prefer: (key: string, value: unknown) => void;
 }
 
 export interface App {
   home: () => Promise<void>;
-  thread: (name: ThreadName) => Promise<void>;
+  /** One of the stand's threads by its name, or any by its id. */
+  thread: (name: ThreadName | `thr_${string}`) => Promise<void>;
   dark: () => Promise<void>;
 }
 
 const ID = "claude-look";
+/** What waits in a queue of a test. The last one waits for its time, the second has a picture. */
+export const QUEUE = ["Then run the whole suite again and tell me which tests are still slow, with their times and the file each of them is in, sorted by time, the slowest first", "Look at the **screenshot** and `conftest.py`", "And clean up", "Write the release notes"];
 
 /** Runs in the page: every rule of the theme and of the plugin, and whether something on the page matches it now. */
 function rulesInUse(): [string, boolean][] {
@@ -102,6 +107,17 @@ export const test = base.extend<{ app: App; world: World; errors: string[]; cove
         bb.cli("settings", "ui", "set", key, typeof value === "string" ? value : JSON.stringify(value));
         undo.push(() => bb.cli("settings", "ui", "reset", key));
       },
+      async queue(texts = QUEUE) {
+        const { threads } = bb.sdk;
+        const { id: threadId } = await threads.spawn({ projectId: stand.project, environment: { type: "project-default" }, providerId: "claude-code", model: "opus", reasoningLevel: "high", title: "Busy", prompt: "Keep working" } as never);
+        undo.push(() => bb.cli("thread", "delete", threadId, "--yes"));
+        await expect.poll(async () => (await threads.get({ threadId })).status).toBe("active");
+        for (const [index, text] of texts.entries()) {
+          const row = JSON.parse(bb.cli("thread", "queue", "create", threadId, text, ...(index === 1 ? ["--image", join(stand.dir, "picture.png")] : []), "--json")) as { id: string; updatedAt: number };
+          if (index === 3) await threads.queuedMessages.update({ threadId, queuedMessageId: row.id, expectedUpdatedAt: row.updatedAt, sendAt: Date.parse("2026-03-02T14:15:00Z") } as never);
+        }
+        return threadId;
+      },
       rpc(pluginId, method, input) {
         const file = join(bb.dir, "input.json");
         writeFileSync(file, JSON.stringify(input));
@@ -156,7 +172,7 @@ export const test = base.extend<{ app: App; world: World; errors: string[]; cove
         await page.locator(".cl-model-button").waitFor();
       },
       async thread(name) {
-        await open(`/threads/${world.threads[name]}`);
+        await open(`/threads/${name.startsWith("thr_") ? name : world.threads[name as ThreadName]}`);
         // On a phone the message box is folded, and the model is in it.
         await page.locator(".cl-model-button, form[data-promptbox-collapsed]").first().waitFor();
         await page.locator("[data-timeline-row-id]").first().waitFor();
