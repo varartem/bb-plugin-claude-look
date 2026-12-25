@@ -1,0 +1,2489 @@
+/*
+ * Claude Look — the whole visual layer of the plugin.
+ *
+ * bb inlines this file as the last, unlayered stylesheet before the first
+ * paint, so it wins over bb's utility layers without !important in most
+ * places and never flashes. Selectors use bb's data attributes only.
+ *
+ * Sizes are Claude desktop's own CSS pixels.
+ */
+
+/* ---------------------------------------------------------------- tokens */
+
+:root,
+.light {
+  --canvas: #fff;
+  --ink: #191919;
+
+  --primary: #191919;
+  --primary-foreground: #fff;
+  --muted-foreground: #5c5c5c;
+  --subtle-foreground: #737373;
+  --readback-foreground: #666;
+
+  --secondary: #f2f2f2;
+  --accent: #f2f2f2;
+  --muted: #efefef;
+  --border: #e0e0e0;
+  --border-hairline: #e5e5e5;
+  --border-seam: #e5e5e5;
+  --input: #d1d1d1;
+  --ring: #257de0;
+
+  --state-hover: rgb(0 0 0 / 5%);
+  --state-active: rgb(0 0 0 / 10%);
+  --surface-recessed: rgb(0 0 0 / 4%);
+  --surface-recessed-solid: #f5f5f5;
+  --surface-raised: rgb(0 0 0 / 2%);
+  --surface-raised-solid: #fafafa;
+  --surface-scrim: #fff;
+  --surface-selected: rgb(37 125 224 / 14%);
+  --surface-selected-border: rgb(37 125 224 / 40%);
+
+  --sidebar: #fff;
+  --sidebar-foreground: #191919;
+  --sidebar-accent: #f2f2f2;
+  --sidebar-accent-foreground: #191919;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #257de0;
+
+  --timeline-accent: #257de0;
+  --file-accent: #1757ac;
+  --destructive: #b3261e;
+  --destructive-text: #b3261e;
+  --success: #1e9e3c;
+  --success-foreground: #187a30;
+  --diff-added: #187a30;
+  --diff-removed: #b5204b;
+  --pr-merged: #785ee8;
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Inter Variable", sans-serif;
+  /* Claude's weights. SF Pro is variable, so the odd values are exact. */
+  --font-weight-normal: 380;
+  --font-weight-medium: 480;
+  --font-weight-semibold: 580;
+  --font-weight-bold: 620;
+  --font-serif: ui-serif, "New York", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas,
+    monospace;
+
+  --radius: 0.5rem;
+  --bb-sidebar-row-height: 2rem;
+  --icon-stroke-width: 1.5;
+
+  --shadow-2xs: 0 1px 2px rgb(0 0 0 / 4%);
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 5%);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 8%);
+  --shadow: 0 1px 3px rgb(0 0 0 / 8%);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 12%), 0 2px 6px rgb(0 0 0 / 8%);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 12%), 0 2px 6px rgb(0 0 0 / 8%);
+  --shadow-xl: 0 12px 32px rgb(0 0 0 / 14%), 0 2px 6px rgb(0 0 0 / 8%);
+  --shadow-2xl: 0 16px 48px rgb(0 0 0 / 18%);
+  --shadow-lift: 0 4px 20px rgb(0 0 0 / 4%);
+
+  /* Private to this theme. */
+  --cl-greeting: block;
+  --cl-clay: #c6613f;
+  --cl-clay-hover: #d97757;
+  --cl-blue: #257de0;
+  --cl-hover: #f2f2f2;
+  --cl-selected: #e5e5e5;
+  --cl-bubble: #f3f3f3;
+  --cl-ring: #dbdbdb;
+  --cl-line: #e5e5e5;
+  --cl-popover-ring: rgb(0 0 0 / 12%);
+  --cl-tooltip: #0b0b0b;
+  --cl-branch: #cfcfcf;
+  --cl-switch-off: #c9c9c9;
+  --cl-chat-width: 960px;
+  --cl-measure: 864px;
+  --cl-home-width: 656px;
+  --cl-text: 1rem;
+  --cl-leading: 1.4375rem;
+}
+
+.dark {
+  --canvas: #191919;
+  --ink: #f0f0f0;
+  --popover: #303030;
+
+  --primary: #f0f0f0;
+  --primary-foreground: #191919;
+  --muted-foreground: #b3b3b3;
+  --subtle-foreground: #949494;
+  --readback-foreground: #a4a4a4;
+
+  --secondary: #2a2a2a;
+  --accent: #2a2a2a;
+  --muted: #2e2e2e;
+  --border: #353535;
+  --border-hairline: #2f2f2f;
+  --border-seam: #2b2b2b;
+  --input: #474747;
+  --ring: #6aa9ee;
+
+  --state-hover: rgb(255 255 255 / 6%);
+  --state-active: rgb(255 255 255 / 11%);
+  --surface-recessed: rgb(255 255 255 / 6%);
+  --surface-recessed-solid: #262626;
+  --surface-raised: rgb(255 255 255 / 3%);
+  --surface-raised-solid: #1f1f1f;
+  --surface-scrim: #191919;
+  --surface-selected: rgb(106 169 238 / 20%);
+  --surface-selected-border: rgb(106 169 238 / 45%);
+
+  --sidebar: #1f1f1f;
+  --sidebar-foreground: #f0f0f0;
+  --sidebar-accent: #2a2a2a;
+  --sidebar-accent-foreground: #f0f0f0;
+  --sidebar-border: #2b2b2b;
+  --sidebar-ring: #6aa9ee;
+
+  --timeline-accent: #6aa9ee;
+  --file-accent: #8dbdf2;
+  --destructive: #cf4a42;
+  --destructive-text: #f0827b;
+  --success: #32d74b;
+  --success-foreground: #5bdc6f;
+  --diff-added: #5bdc6f;
+  --diff-removed: #ff6b87;
+  --pr-merged: #a493f5;
+
+  --shadow-2xs: 0 1px 2px rgb(0 0 0 / 20%);
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 24%);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 30%);
+  --shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 32%), 0 2px 6px rgb(0 0 0 / 20%);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 32%), 0 2px 6px rgb(0 0 0 / 20%);
+  --shadow-xl: 0 12px 32px rgb(0 0 0 / 38%), 0 2px 6px rgb(0 0 0 / 20%);
+  --shadow-2xl: 0 16px 48px rgb(0 0 0 / 45%);
+  --shadow-lift: 0 4px 20px rgb(0 0 0 / 16%);
+
+  --cl-blue: #6aa9ee;
+  --cl-hover: #2a2a2a;
+  --cl-selected: #343434;
+  --cl-bubble: #262626;
+  --cl-ring: #3d3d3d;
+  --cl-line: #2b2b2b;
+  --cl-popover-ring: rgb(255 255 255 / 12%);
+  --cl-tooltip: #303030;
+  --cl-branch: #555;
+  --cl-switch-off: #4a4a4a;
+}
+/* Code files and diffs lie on the page, not in a black box. */
+diffs-container {
+  --diffs-dark-bg: var(--canvas);
+}
+/* Menus and cards float on a lighter grey, so what lies on them goes lighter. */
+.dark :is(.cl-pop, [data-radix-popper-content-wrapper], [data-persistent-drawer-content], [data-testid="command-palette"]) {
+  --cl-ring: #5c5c5c;
+  --cl-hover: #3d3d3d;
+  --cl-selected: #474747;
+  --cl-line: #424242;
+  --border: #424242;
+  --accent: #3d3d3d;
+}
+
+/* Type scale for precise pointers. Phones keep bb's larger one. */
+@media (min-width: 768px) {
+  :root {
+    --text-2xs: 0.6875rem;
+    --text-2xs--line-height: 0.9375rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1.125rem;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: 1.25rem;
+    --text-base: 0.9375rem;
+    --text-base--line-height: 1.3125rem;
+    --cl-text: 0.9375rem;
+    --cl-leading: 1.3125rem;
+  }
+}
+
+/* Greyscale smoothing is what makes Claude's text look light on macOS. */
+body {
+  font-weight: 380;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------- window */
+
+@media (min-width: 768px) {
+  /* bb's desktop window draws the app as a card inside a grey frame. */
+  [data-app-shell][data-framed] {
+    --bb-window-frame-lip: 0px;
+    --bb-window-frame-leading-lip: 0px;
+    --bb-frame-card-radius: 0px;
+    background: var(--sidebar);
+  }
+
+  /* The card's mask and clip forced the whole transcript through an
+     offscreen layer. Nothing is rounded any more, so drop both. */
+  [data-framed] > main[data-sidebar="inset"] {
+    padding: 0;
+    mask-image: none;
+    clip-path: none;
+    background: var(--background);
+  }
+  [data-framed] > main[data-sidebar="inset"]::before,
+  [data-framed] > main[data-sidebar="inset"]::after,
+  [data-framed] [data-sidebar="inset-edge"] {
+    display: none;
+  }
+
+  [data-sidebar="collapsible-body"] {
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* One hairline from the title bar to the bottom edge. */
+  [data-app-shell] > [data-state="expanded"] > [data-sidebar="gap"]::after {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--bb-window-title-bar-height, 0px));
+    right: 0;
+    bottom: 0;
+    z-index: 11;
+    width: 1px;
+    background: var(--cl-line);
+    pointer-events: none;
+  }
+
+  /* Content scrolled under the header shows a line, not a fade. */
+  [data-testid="title-bar-scroll-fade"] {
+    height: 1px;
+    background: var(--cl-line);
+  }
+  [data-testid="title-bar-scroll-fade"] > * {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ chat */
+
+@media (min-width: 768px) {
+  /* The transcript and the composer share one column. The Fonts plugin pins
+     the same wrappers with !important, hence the !important here. */
+  [data-thread-window] [data-page-scroll-viewport] [class~="max-w-[760px]"],
+  [data-thread-window] [data-scroll-footer] .chat-prompt-box {
+    max-width: var(--cl-chat-width) !important;
+    --md-content-w: 100% !important;
+  }
+  [data-thread-window] [data-page-scroll-viewport] [class~="max-w-[760px]"]:not(.chat-prompt-box) {
+    padding-inline: 20px;
+  }
+  /* bb insets text 8px from user messages. Here everything shares one edge. */
+  [data-timeline-row-id] > [data-message-column="assistant"],
+  [data-thread-window] .group\/timeline-row > .px-2,
+  [data-timeline-row-id] .group\/timeline-row + div > .overflow-hidden > .px-2,
+  [data-timeline-row-id] > .text-muted-foreground > .px-2,
+  [data-thread-window] [data-scroll-attached] .px-2.min-h-7.text-muted-foreground {
+    padding-inline: 0;
+  }
+  /* 12px keeps the box off the edges once the side panel squeezes the chat. */
+  [data-thread-window] [data-scroll-footer] .chat-prompt-box {
+    max-width: calc(var(--cl-chat-width) + 24px) !important;
+    padding: 0 12px 7px;
+  }
+
+  /* Text runs right up to the composer, as in Claude. */
+  [data-scroll-footer] [data-overflow-fade="above"] {
+    display: none;
+  }
+}
+
+/* Text of the chat. On a phone it is the same, one size up. */
+[data-message-column] [data-markdown-preview] {
+  font-size: var(--cl-text);
+  line-height: var(--cl-leading);
+}
+[data-message-column="assistant"] [data-markdown-preview] > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6) {
+  max-width: var(--cl-measure);
+}
+[data-message-column] [data-markdown-preview] > :is(p, blockquote) {
+  margin-block: 0 11px;
+}
+[data-message-column] [data-markdown-preview] > :is(ul, ol) {
+  margin-block: 0 22px;
+}
+[data-message-column] [data-markdown-preview] > :last-child {
+  margin-bottom: 0;
+}
+[data-message-column] [data-markdown-preview] > :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 26px 10px;
+  font-size: var(--cl-text);
+  font-weight: 600;
+  line-height: var(--cl-leading);
+  letter-spacing: 0;
+}
+[data-message-column] [data-markdown-preview] > h1 {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+}
+[data-message-column] [data-markdown-preview] > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+
+/* Lists hang further out than bb's, numbers and dots on one line. */
+[data-markdown-preview] :is(ol.list-decimal, ul.list-disc) {
+  padding-inline-start: calc(33px + (var(--markdown-list-marker-digits, 1) - 1) * 1ch) !important;
+}
+[data-markdown-preview] ol.list-decimal > li::marker {
+  content: counter(list-item) ".\a0\a0\a0";
+}
+[data-markdown-preview] ul.list-disc {
+  list-style: none;
+
+  > li {
+    position: relative;
+  }
+  > li:not(.task-list-item)::before {
+    content: "";
+    position: absolute;
+    top: calc(0.5lh - 2.5px);
+    left: -20px;
+    box-sizing: border-box;
+    width: 5px;
+    height: 5px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  ul.list-disc > li::before {
+    background: none;
+  }
+}
+
+/* What you wrote. */
+[data-message-column=""] .rounded-xl.border.bg-surface-recessed {
+  padding: 11px 16px;
+  border-color: transparent;
+  border-radius: 12px;
+  background: var(--cl-bubble);
+}
+
+/* Finished steps: plain grey text, readable, with no colour but the counts. */
+[data-timeline-row-id] :is(.opacity-40, .opacity-75) {
+  opacity: 1;
+}
+[data-timeline-row-id] .text-timeline-accent[role="link"],
+[data-timeline-row-id] .opacity-70.text-foreground {
+  color: var(--muted-foreground);
+  font-weight: 380;
+  opacity: 1;
+}
+[data-timeline-row-id] .group\/timeline-row > button,
+[data-timeline-row-id] .w-full.rounded-md:not(.group\/timeline-row) > button:only-child,
+[data-timeline-row-id] .leading-5.text-muted-foreground {
+  color: var(--subtle-foreground);
+}
+[data-timeline-row-id] .group\/timeline-row > button:hover {
+  color: var(--foreground);
+}
+[data-timeline-row-id] .leading-5 :is(.text-muted-foreground, .text-subtle-foreground) {
+  color: inherit;
+}
+[data-timeline-row-id] .leading-5 .font-mono {
+  font: inherit;
+}
+[data-timeline-items] > [data-timeline-row-id] {
+  padding-block: 2px;
+}
+
+/* Opened steps sit on the same edge as the chat. No rule beside them: the
+   grey text already sets them apart, and only deeper levels step in. */
+[data-timeline-row-id] [class*="before:bg-border-seam"] {
+  margin-block: 8px;
+  padding-inline: 0;
+}
+[data-timeline-row-id] [class*="before:bg-border-seam"]::before {
+  content: none;
+}
+[data-timeline-row-id] [class*="before:bg-border-seam"] [class*="before:bg-border-seam"] {
+  margin-block: 4px;
+  padding-left: 14px;
+}
+
+/* Thinking. */
+[data-timeline-row-id] .border-border-seam:has(> [data-markdown-preview].text-muted-foreground) {
+  margin-inline: 0;
+  padding-inline: 0;
+  border: 0;
+}
+[data-timeline-row-id] [data-markdown-preview].text-muted-foreground {
+  line-height: 1.3125rem;
+}
+
+/* "Load earlier activity": a step like the ones below it, with an arrow where
+   they have their icon. */
+[data-timeline-row-id] .w-full.rounded-md:not(.group\/timeline-row) > button:only-child {
+  gap: 8px;
+  padding-inline: 0;
+}
+[data-timeline-row-id] .w-full.rounded-md:not(.group\/timeline-row) > button:only-child::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 16V4M5 9l5-5 5 5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+[data-timeline-row-id] .w-full.rounded-md:not(.group\/timeline-row) > button:only-child:hover {
+  color: var(--foreground);
+}
+
+/* The blue "New" rule. Kept in the layout, since bb scrolls to it. */
+[data-testid="thread-unread-divider"] {
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+/* It is a row of its own, so take back the gap above it as well. */
+[data-timeline-window-key="divider:thread-unread-divider"] {
+  margin-top: -8px;
+}
+
+@media (min-width: 768px) {
+  /* What you can do with a message: 26px buttons side by side, clear of the
+     message, their icons on the edge of its text. The date leads under your
+     own messages, and Copy comes last, at the corner. Matched by class: a
+     :has() here is checked again for every icon mounted anywhere, which
+     slowed the scrolling of the sidebar. */
+  [data-thread-window] .group\/message .h-5.relative.w-full {
+    height: 28px;
+  }
+  [data-thread-window] .group\/message.ml-auto .h-5.relative.w-full {
+    height: 36px;
+  }
+  [data-thread-window] .group\/message .absolute.w-max {
+    top: 2px;
+    gap: 0;
+  }
+  [data-thread-window] .group\/message.ml-auto .absolute.w-max {
+    top: 8px;
+    right: 0;
+  }
+  [data-thread-window] .group\/message .absolute.w-max > .flex {
+    gap: 0;
+  }
+  [data-thread-window] .group\/message .absolute.w-max button {
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border-radius: 7px;
+    color: var(--readback-foreground);
+    transition: none;
+  }
+  [data-thread-window] .group\/message .absolute.w-max button:is(:hover, [data-state="open"]) {
+    background: var(--cl-hover);
+    color: var(--foreground);
+  }
+  [data-thread-window] .group\/message .absolute.w-max button svg {
+    width: 15px;
+    height: 15px;
+  }
+  [data-thread-window] .group\/message.ml-auto .absolute.w-max button[aria-label="Copy message"] {
+    order: 1;
+  }
+  [data-thread-window] .group\/message [data-message-action-metadata] {
+    margin-inline: 8px;
+    color: var(--readback-foreground);
+    font-size: 0.6875rem;
+    transition: none;
+  }
+}
+/* Everything behind "…" has an icon of its own beside it (message-actions.ts),
+   and a short message is still given the room for them. */
+[data-thread-window] .group\/message .absolute.w-max button[aria-label="Message actions"]:not(:first-child) {
+  display: none;
+}
+[data-thread-window] .group\/message.ml-auto {
+  min-width: min(220px, 70%);
+}
+
+/* Pictures you sent stand on their own, without bb's blue frame. */
+[data-thread-window] .group\/message .border-surface-selected-border {
+  border-color: transparent;
+  border-radius: 10px;
+}
+
+/* Inline code is a quiet chip. */
+[data-markdown-preview] :not(pre) > code {
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: var(--surface-recessed-solid);
+  font-size: 0.866em;
+  box-decoration-break: clone;
+}
+[data-message-column=""] [data-markdown-preview] :not(pre) > code {
+  background: rgb(127 127 127 / 14%);
+}
+
+/* Code blocks. */
+[data-markdown-preview] .bg-surface-recessed:has(> pre) {
+  position: relative;
+  border-color: var(--cl-line);
+  border-radius: 10px;
+  background: var(--surface-raised-solid);
+}
+[data-markdown-preview] .bg-surface-recessed > [data-clipboard-ignore] .uppercase {
+  color: var(--subtle-foreground);
+  font-family: var(--font-sans);
+  text-transform: lowercase;
+}
+[data-markdown-preview] pre > code {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+/* Announces a code block to src/commands.ts. */
+@keyframes cl-code-shown {
+  from {
+    outline-color: transparent;
+  }
+}
+[data-markdown-preview] pre > code:is(:not([class*="language-"]), .language-bash, .language-sh, .language-shell, .language-zsh, .language-fish, .language-console, .language-shell-session, .language-terminal) {
+  animation: cl-code-shown 1ms;
+}
+
+/* The name of the language leads, the buttons stay in the corner. A block
+   without a name starts right with its text, level with the buttons. */
+[data-markdown-preview] .bg-surface-recessed > [data-clipboard-ignore] {
+  display: block;
+  padding: 0;
+
+  > .uppercase {
+    display: var(--cl-code-label, block);
+    padding: 9px 80px 0 17px;
+    line-height: 1.125rem;
+
+    &:empty {
+      display: none;
+    }
+  }
+  /* Long lines run under the buttons, not through them. */
+  > :last-child {
+    position: absolute;
+    top: 8px;
+    right: 5px;
+    z-index: 1;
+    gap: 2px;
+    height: 24px;
+    background: var(--cl-code-ground, var(--surface-raised-solid));
+    box-shadow: -4px 0 4px var(--cl-code-ground, var(--surface-raised-solid));
+  }
+  [data-inline-terminal-action] {
+    order: -1;
+  }
+  button[aria-label="Wrap lines"] {
+    display: var(--cl-code-label, inline-flex);
+  }
+}
+[data-markdown-preview] .bg-surface-recessed > pre {
+  padding: 0;
+  white-space: var(--cl-code-wrap, pre);
+  overflow-wrap: anywhere;
+
+  &.whitespace-pre-wrap {
+    --cl-code-wrap: pre-wrap;
+    --cl-code-width: auto;
+  }
+  > code {
+    display: block;
+    width: var(--cl-code-width, max-content);
+    min-width: 100%;
+    padding: 5px 17px 12px;
+  }
+  > code:is(:not([class*="language-"]), .language-bash, .language-sh, .language-shell, .language-zsh, .language-fish, .language-console, .language-shell-session, .language-terminal) {
+    padding: 10px 17px;
+
+    /* Room for the buttons, on the first line only. */
+    &::before {
+      content: "";
+      float: right;
+      width: 69px;
+      height: 1.25rem;
+    }
+    /* As text, a long line flows around it. As a box, it would go below. */
+    .sh__line {
+      display: inline;
+    }
+  }
+}
+
+/* Shell commands: a card as wide as the command. Long ones wrap, so what is
+   about to run is always in full view. The parts inside learn of it from
+   variables: a :has() with anything after it restyles its whole surroundings
+   on every edit of a message (bb's theme.css warns of the same). */
+[data-markdown-preview] .bg-surface-recessed[data-cl-commands],
+[data-markdown-preview] .bg-surface-recessed:has(> pre > code:is(.language-bash, .language-sh, .language-shell, .language-zsh, .language-fish, .language-console, .language-shell-session, .language-terminal)) {
+  --cl-code-label: none;
+  --cl-code-wrap: pre-wrap;
+  --cl-code-width: auto;
+  --cl-code-ground: transparent;
+  width: fit-content;
+  max-width: calc(100% + 4px);
+  margin: 0 0 12px -4px;
+  background: var(--canvas);
+}
+
+/* Output of a command that was run in place. */
+[data-inline-terminal-fence] {
+  margin-block: 0 12px;
+
+  > .group.border {
+    margin: -4px 0 0 -4px;
+    padding: 10px 12px 10px 17px;
+    border-color: var(--cl-line);
+    border-radius: 10px;
+  }
+  /* Black behind the text shows as hairlines on both sides. */
+  .xterm-viewport {
+    background: transparent !important;
+  }
+}
+
+.cl-run {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+[data-markdown-preview] .bg-surface-recessed > [data-clipboard-ignore] button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--foreground);
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (min-width: 768px) {
+  [data-markdown-preview] .bg-surface-recessed > [data-clipboard-ignore] button:hover {
+    background: var(--cl-hover);
+  }
+}
+
+/* bb colours a block without a language as JavaScript. It is just text. */
+[data-markdown-preview] pre > code:not([class*="language-"]) {
+  --sh-identifier: currentColor;
+  --sh-property: currentColor;
+  --sh-entity: currentColor;
+  --sh-class: currentColor;
+  --sh-string: currentColor;
+  --sh-sign: currentColor;
+  --sh-keyword: currentColor;
+  --sh-comment: currentColor;
+  --sh-jsxliterals: currentColor;
+}
+
+/* The program in one tone, what it is given in another. The palette is a
+   setting of the plugin (look.ts); Graphite is what it starts with. */
+:root {
+  --cl-command: light-dark(#191919, #f0f0f0);
+  --cl-argument: light-dark(#5f5f5f, #a9a9a9);
+}
+:root[data-cl-command-colors="classic"] {
+  --cl-command: light-dark(#2050bb, #86b6f5);
+  --cl-argument: light-dark(#377e22, #8ccb7c);
+}
+:root[data-cl-command-colors="slate"] {
+  --cl-command: light-dark(#1f5f9e, #8fc2f0);
+  --cl-argument: light-dark(#47698c, #a3bdd6);
+}
+:root[data-cl-command-colors="sage"] {
+  --cl-command: light-dark(#22703f, #86d0a0);
+  --cl-argument: light-dark(#4a7258, #a5c4ae);
+}
+:root[data-cl-command-colors="clay"] {
+  --cl-command: light-dark(#b5471b, #f0956d);
+  --cl-argument: light-dark(#8a5a41, #d6ae99);
+}
+:root[data-cl-command-colors="plum"] {
+  --cl-command: light-dark(#7d3fa6, #cf9df0);
+  --cl-argument: light-dark(#77588a, #c4add3);
+}
+:root[data-cl-command-colors="ocean"] {
+  --cl-command: light-dark(#0a5fd1, #6cb0ff);
+  --cl-argument: light-dark(#0b7688, #5fd0de);
+  --cl-string: light-dark(#0d7a50, #7fdcae);
+}
+:root[data-cl-command-colors="sunset"] {
+  --cl-command: light-dark(#cc3f0a, #ff9466);
+  --cl-argument: light-dark(#946000, #f0b95e);
+  --cl-string: light-dark(#b0306a, #f58fb8);
+}
+:root[data-cl-command-colors="violet"] {
+  --cl-command: light-dark(#7a35e0, #c09bff);
+  --cl-argument: light-dark(#3d5fd6, #8fb0ff);
+  --cl-string: light-dark(#b0338f, #f09ad8);
+}
+:root[data-cl-command-colors="berry"] {
+  --cl-command: light-dark(#c4154f, #ff84a8);
+  --cl-argument: light-dark(#7a45a8, #cfa2ee);
+  --cl-string: light-dark(#0b7688, #6fd0dc);
+}
+[data-markdown-preview]
+  :is(code:is(.language-bash, .language-sh, .language-shell, .language-zsh, .language-fish, .language-console, .language-shell-session, .language-terminal), [data-cl-commands] > pre > code) {
+  --sh-identifier: var(--cl-argument);
+  --sh-property: var(--cl-argument);
+  --sh-entity: var(--cl-argument);
+  --sh-class: var(--cl-argument);
+  --sh-string: var(--cl-string, var(--cl-argument));
+  --sh-sign: var(--cl-argument);
+  --sh-keyword: var(--cl-argument);
+  --sh-jsxliterals: var(--cl-argument);
+
+  .sh__line > .sh__token--keyword:first-child {
+    --sh-keyword: var(--cl-command);
+  }
+  .sh__line
+    > :is(
+      .sh__token--identifier:first-child,
+      .sh__token--space:first-child + .sh__token--identifier,
+      .sh__token--class:first-child + .sh__token--sign + .sh__token--identifier + .sh__token--space + .sh__token--identifier
+    ) {
+    --sh-identifier: var(--cl-command);
+  }
+  .sh__line > .sh__token--class:first-child:has(+ .sh__token--sign),
+  .sh__line > .sh__token--class:first-child + .sh__token--sign {
+    --sh-class: var(--foreground);
+    --sh-sign: var(--foreground);
+  }
+}
+
+/* Links to files and sites. */
+[data-markdown-preview] a {
+  color: var(--file-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+[data-markdown-preview] a:hover {
+  text-decoration-color: currentColor;
+}
+[data-markdown-preview] a svg[data-icon="ExternalLink"] {
+  display: none;
+}
+[data-markdown-preview] blockquote {
+  border-color: var(--cl-ring);
+}
+
+/* Tables: as wide as the chat, rules between rows and nothing else. */
+/* Pages shown in the chat are wide blocks too, a level deeper. */
+[data-markdown-preview] [data-wide-block] {
+  width: 100% !important;
+  margin: 4px 0 16px !important;
+}
+[data-markdown-preview] [data-wide-block] > div {
+  width: 100%;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+}
+[data-markdown-preview] table {
+  width: 100%;
+  border: 0;
+  border-collapse: collapse;
+}
+[data-markdown-preview] thead {
+  background: none;
+}
+[data-markdown-preview] :is(th, td) {
+  padding: 8px 20px 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--cl-line);
+  vertical-align: top;
+}
+[data-markdown-preview] :is(th, td):last-child {
+  padding-right: 0;
+}
+/* Whole words stay whole. A table too wide for the chat scrolls inside it. */
+[data-markdown-preview] :is(th, td),
+[data-markdown-preview] :is(th, td) :is(a, code),
+[data-thread-window] [data-message-column] [data-markdown-preview] table :is(th, td) {
+  overflow-wrap: break-word;
+}
+[data-markdown-preview] th {
+  font-weight: 600;
+}
+[data-markdown-preview] tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* -------------------------------------------------------------- composer */
+
+[data-composer-box] > * > form[data-promptbox],
+[data-composer-box] > form[data-promptbox] {
+  border-color: var(--cl-ring);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lift);
+}
+
+/* Send is the one coloured thing on the screen, and only when it can send.
+   The save draft and send later menu stays attached to it. */
+form[data-promptbox] [data-promptbox-send-menu] {
+  height: 28px;
+  border-radius: 8px;
+  background: var(--cl-clay);
+  color: #fff;
+}
+form[data-promptbox] [data-promptbox-send-menu]:hover {
+  background: var(--cl-clay-hover);
+}
+form[data-promptbox] [data-promptbox-send-menu]:has(> [data-promptbox-submit-action]:disabled),
+form[data-promptbox] [data-promptbox-send-menu]:has(> span > [data-promptbox-submit-action]:disabled) {
+  background: transparent;
+  color: var(--muted-foreground);
+}
+form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLeft"] {
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 13.25V2.75M3.5 7.25 8 2.75l4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLeft"] > * {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  /* The model button leaves the box and joins the row under it. It is
+     positioned against the box, so every ancestor in between is static. */
+  [data-composer-box] {
+    position: relative;
+  }
+  [data-composer-box] form[data-promptbox],
+  [data-composer-box] [data-promptbox-action-row],
+  [data-composer-box] [data-promptbox-action-row] > [data-promptbox-standard-actions] {
+    position: static;
+    translate: none;
+    transform: none;
+  }
+  [data-composer-box] button[aria-label^="Provider, model"] {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 12px;
+    height: 28px;
+    max-width: min(300px, 50%);
+    padding-inline: 6px;
+    border-radius: 8px;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+  }
+  form[data-promptbox] button[aria-label="Prompt actions"] {
+    color: var(--foreground);
+  }
+  /* The plugin's model menu takes that place; bb's button waits under it. The
+     menu marks the box itself: a :has() on anything around the editor is
+     checked again on every edit, and made long messages crawl. */
+  [data-composer-box] {
+    --cl-model: flex;
+  }
+  [data-composer-box] .cl-model {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 12px;
+    max-width: min(300px, 50%);
+  }
+  [data-composer-box][data-cl-model] button[aria-label^="Provider, model"] {
+    visibility: hidden;
+  }
+  [data-follow-up-composer] [data-composer-box] :is(.cl-model, button[aria-label^="Provider, model"]) {
+    right: 42px;
+  }
+  [data-follow-up-composer] [data-composer-box] .cl-model {
+    max-width: min(300px, 100% - 50px);
+  }
+
+  form[data-promptbox] [data-promptbox-action-row] {
+    gap: 4px;
+    padding: 4px 8px 8px;
+  }
+  form[data-promptbox] [data-promptbox-action-row] [data-promptbox-standard-actions] {
+    gap: 2px;
+  }
+  form[data-promptbox] [data-promptbox-action-row] button:not([aria-label^="Provider, model"], .cl-model button) {
+    height: 28px;
+    border-radius: 8px;
+  }
+  form[data-promptbox] [data-promptbox-action-row] button[aria-label="Prompt actions"],
+  form[data-promptbox] [data-promptbox-action-row] button[data-promptbox-markdown-toggle],
+  form[data-promptbox] [data-promptbox-action-row] button[data-promptbox-submit-action],
+  form[data-promptbox] [data-promptbox-action-row] button[aria-label="Start voice input"] {
+    width: 28px;
+    margin: 0;
+    padding: 0;
+  }
+  /* "New thread" instead of the arrow. */
+  form[data-promptbox] [data-promptbox-action-row] button[data-promptbox-submit-action]:has([data-promptbox-submit-label]) {
+    width: auto;
+    padding: 0 10px;
+    font-size: 0.8125rem;
+    font-weight: 435;
+  }
+  form[data-promptbox] [data-promptbox-editor-scroll] {
+    min-height: 0 !important;
+    padding: 12px 15px 4px;
+    font-size: 0.9375rem;
+  }
+  form[data-promptbox] [data-promptbox-editor-content] .ProseMirror {
+    line-height: 1.3125rem;
+  }
+  form[data-promptbox] button[aria-label="Collapse prompt box"] {
+    display: none;
+  }
+  [data-promptbox-main] > [data-promptbox-expanded-only] > .mx-3 {
+    margin-inline: 15px;
+  }
+  /* A long placeholder is cut, not wrapped. */
+  form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
+    width: 100%;
+    height: 1.3125rem;
+    margin-bottom: -1.3125rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* One line while the message fits on one line. */
+  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-main] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-main] > * {
+    grid-column: 1 / -1;
+  }
+  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-input-region] {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] {
+    display: contents;
+  }
+  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] > * {
+    grid-row: 1;
+  }
+  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] > :first-child {
+    grid-column: 1;
+    min-width: 0;
+    padding-left: 8px;
+  }
+  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] > :last-child {
+    grid-column: 3;
+    padding-right: 8px;
+  }
+  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-editor-scroll] {
+    padding: 11px 8px;
+  }
+
+  /* The row under the box holds the model and the context meter, plus the
+     project of a new thread. --cl-model-slot is the room for the model. */
+  [data-follow-up-composer],
+  [data-app-composer] {
+    --cl-model-slot: 210px;
+  }
+  [data-follow-up-composer-footer],
+  [data-new-thread-footer] {
+    min-height: 28px;
+    max-height: 28px;
+    margin-top: 5px;
+    padding-inline: 10px 12px;
+    gap: 6px;
+  }
+  [data-new-thread-footer] {
+    justify-content: flex-start;
+    padding-right: calc(12px + var(--cl-model-slot));
+  }
+  [data-new-thread-footer] > :first-child {
+    flex: 0 1 auto;
+  }
+  /* bb folds the row away in a narrow pane. It holds the model here, so it stays. */
+  [data-app-shell] [data-scroll-footer] [data-follow-up-composer] [data-follow-up-composer-footer] {
+    min-height: 28px;
+    max-height: 28px;
+    margin-top: 5px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  [data-follow-up-composer-footer] > :first-child,
+  [data-new-thread-footer] > :first-child > :not([data-promptbox-project-control]),
+  :is([data-follow-up-composer-footer], [data-new-thread-footer]) button[aria-label="Permission mode"] {
+    display: none;
+  }
+  [data-follow-up-composer-footer] {
+    justify-content: flex-end;
+  }
+  [data-new-thread-footer] button {
+    height: 28px;
+    border-radius: 8px;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    font-weight: 380;
+  }
+  [data-new-thread-footer] [data-icon="ChevronDown"] {
+    color: var(--subtle-foreground);
+  }
+}
+
+@container promptbox-shell (width <= 34rem) {
+  [data-follow-up-composer-footer],
+  [data-new-thread-footer] {
+    --cl-model-slot: 130px;
+  }
+}
+
+/* A code font must not make its line taller, or the chat above would twitch. */
+[data-promptbox-input-region] .ProseMirror :not(pre) > code {
+  line-height: 1;
+}
+
+/* The context ring as a bar. bb draws the ring with a dash along a circle;
+   a circle this large is a straight line, so the same dash fills the bar. */
+[data-follow-up-composer-footer] button[aria-label^="Context window"] {
+  width: 32px;
+  height: 24px;
+  margin: 2px 0;
+  border-radius: 8px;
+
+  svg {
+    box-sizing: border-box;
+    width: 24px;
+    height: 10px;
+    padding: 2px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--cl-selected);
+    color: var(--cl-blue);
+  }
+  svg.text-warning-text {
+    color: #f0b643;
+  }
+  svg.text-destructive {
+    color: var(--destructive);
+  }
+  circle:first-child {
+    display: none;
+  }
+  circle:last-child {
+    cx: 0;
+    cy: 0;
+    r: 20000px;
+    stroke-width: 17.5px;
+    stroke-dasharray: 40.8407px 1000px;
+    transform: translate(-10.67px, 18288px) scale(0.914) rotate(-90deg);
+  }
+}
+
+/* The card over the context meter. A click opens it with a move of focus,
+   which is not worth a ring (context-hint.tsx). It comes with its breakdown
+   open: the theme announces the card, and watchContextCard does the rest. */
+@keyframes cl-context-card {
+  from {
+    outline-color: transparent;
+  }
+}
+[class~="@container/context-window"] {
+  animation: cl-context-card 1ms;
+
+  &,
+  * {
+    transition: none;
+  }
+  > button {
+    display: none;
+  }
+  .bg-current.text-muted-foreground {
+    color: var(--cl-blue);
+  }
+}
+[data-follow-up-composer-footer] button[aria-label^="Context window"][data-state="open"] {
+  box-shadow: none;
+  background: var(--state-hover);
+}
+@media (min-width: 768px) {
+  [data-radix-popper-content-wrapper] > [role="dialog"]:has(> [class~="@container/context-window"]) {
+    border-radius: 14px;
+  }
+  [role="dialog"] > [class~="@container/context-window"] {
+    min-width: 272px;
+    padding: 12px 14px;
+    border-color: var(--cl-popover-ring);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+
+    .text-xs,
+    button {
+      font-size: 0.8125rem;
+      font-weight: 380;
+      line-height: 1.125rem;
+    }
+    .font-medium {
+      font-weight: 435;
+    }
+    .h-1\.5 {
+      background: var(--cl-selected);
+    }
+  }
+}
+/* Announces a mounted composer to src/composer-line.ts. */
+@keyframes cl-composer-mounted {
+  from {
+    outline-color: transparent;
+  }
+}
+[data-follow-up-composer] [data-promptbox-input-region] {
+  animation: cl-composer-mounted 1ms;
+}
+
+/* ------------------------------------------------------------ new thread */
+
+@media (min-width: 768px) {
+  [data-testid="root-compose-compact-home"] {
+    max-width: calc(var(--cl-home-width) + 32px);
+    padding-top: calc(var(--bb-shell-height, 100vh) * 0.38);
+  }
+  [data-testid="root-compose-compact-home"] form[data-promptbox] [data-promptbox-editor-scroll] {
+    min-height: 63px !important;
+  }
+}
+
+/* ---------------------------------------------------------------- header */
+
+@media (min-width: 768px) {
+  /* Sidebar toggle sits next to the traffic lights, then back and forward. */
+  [data-testid="app-window-title-bar"] [data-sidebar="trigger"] {
+    order: -1;
+  }
+
+  [data-thread-header-workflow-actions] button.border {
+    border-color: transparent;
+    box-shadow: none;
+  }
+  header [data-testid="app-page-header-content-row"] button,
+  [data-testid="app-window-title-bar"] button {
+    border-radius: 8px;
+  }
+  /* 18px icons, a little stronger than the ones in the text. */
+  header [data-testid="app-page-header-content-row"] button svg[data-icon],
+  [data-testid="app-window-title-bar"] button svg[data-icon],
+  [data-testid="thread-secondary-panel-top-chrome"] button[aria-label^="Hide right panel"] svg[data-icon] {
+    width: 18px;
+    height: 18px;
+  }
+  header [data-testid="app-page-header-content-row"] button svg[data-icon="ChevronDown"] {
+    width: 16px;
+    height: 16px;
+  }
+  header [data-thread-header-pane-actions] button,
+  [data-testid="root-compose-drag-strip-toggle-cutout"],
+  [data-testid="app-window-title-bar"] [data-sidebar="trigger"] {
+    color: var(--foreground);
+  }
+}
+
+/* ----------------------------------------------------------- right panel */
+
+/* Where the file is, and what to do with it. */
+[data-file-preview-scroll-container] .bg-surface-raised.min-h-9 {
+  min-height: 40px;
+  padding-inline: 18px 12px;
+  background: none;
+
+  /* One row: the path, then the view switch, then the file's buttons. */
+  > :first-child {
+    display: contents;
+
+    > span:first-child {
+      display: none;
+    }
+    > :not(.text-file-accent) {
+      order: 2;
+    }
+  }
+  > .ml-auto {
+    order: 1;
+  }
+  .text-file-accent {
+    animation: cl-path-shown 1ms;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 380;
+  }
+  button:not(.text-file-accent) {
+    height: 28px;
+    border-radius: 8px;
+    color: var(--foreground);
+  }
+  button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Preview and Raw as an eye and a code mark. */
+  [role="tablist"][aria-label="Markdown view mode"] {
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--cl-selected);
+
+    > button {
+      gap: 0;
+      width: 27px;
+      padding: 0;
+      border: 1px solid transparent;
+      background: none;
+      font-size: 0;
+    }
+    > button[aria-pressed="true"] {
+      border-color: var(--cl-ring);
+      background: var(--canvas);
+    }
+    > button::before {
+      content: "";
+      width: 17px;
+      height: 17px;
+      background: currentColor;
+      mask: var(--cl-glyph) center / contain no-repeat;
+    }
+    > button:first-child {
+      --cl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12S6 5.75 12 5.75 21.5 12 21.5 12 18 18.25 12 18.25 2.5 12 2.5 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+    }
+    > button:last-child {
+      --cl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 8-4 4 4 4M17.5 8l4 4-4 4M14 5.5l-4 13'/%3E%3C/svg%3E");
+    }
+  }
+}
+
+/* Markdown files read like a page. */
+[data-file-preview-scroll-container] [data-markdown-preview] {
+  font-size: var(--cl-text);
+  line-height: var(--cl-leading);
+
+  > :is(p, ul, ol, blockquote) {
+    margin-block: 0 11px;
+  }
+  > :is(h1, h2, h3, h4, h5, h6) {
+    margin-block: 26px 8px;
+    font-size: var(--cl-text);
+    font-weight: 600;
+    line-height: 1.375rem;
+  }
+  > h1 {
+    margin-block: 40px 10px;
+    font-size: 1.625rem;
+    line-height: 2.0625rem;
+    letter-spacing: -0.005em;
+  }
+  > h2 {
+    margin-block: 36px 9px;
+    font-size: 1.25rem;
+    line-height: 1.625rem;
+  }
+  > h3 {
+    margin-top: 28px;
+    font-size: 1.0625rem;
+    line-height: 1.4375rem;
+  }
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+/* Announce an opened file to src/outline.ts. */
+@keyframes cl-md-opened {
+  from {
+    outline-color: transparent;
+  }
+}
+@keyframes cl-path-shown {
+  from {
+    outline-color: transparent;
+  }
+}
+
+@media (min-width: 768px) {
+  [data-testid="thread-secondary-panel-top-chrome"] button {
+    border-radius: 8px;
+  }
+  [data-testid="thread-secondary-panel-top-chrome"] button[aria-label^="Hide right panel"] {
+    color: var(--foreground);
+  }
+
+  /* Tabs: the open one is a white card, its cross stands at the end. */
+  [data-testid="thread-secondary-panel-top-chrome"] [data-tab-pill] {
+    height: 32px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: none;
+    font-size: 0.875rem;
+
+    > button:not([data-tab-pill-close]) {
+      gap: 1px;
+      padding-inline: 9px;
+      border-radius: 8px;
+      font-weight: 380;
+
+      > span:first-child {
+        opacity: 1;
+      }
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+    > button:not([data-tab-pill-close], :last-child) {
+      padding-right: 28px;
+    }
+    > [data-tab-pill-close] {
+      right: 5px;
+      left: auto;
+      width: 20px;
+      height: 20px;
+      color: var(--foreground);
+    }
+    &:hover {
+      background: var(--cl-hover);
+    }
+    > [aria-pressed="true"] {
+      height: 30px;
+      background: var(--canvas);
+      box-shadow:
+        0 0 0 1px var(--cl-line),
+        var(--shadow-xs);
+      color: var(--foreground);
+    }
+    > [aria-pressed="true"] ~ [data-tab-pill-close] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  [data-testid="thread-secondary-panel-top-chrome"] {
+    box-shadow: inset 0 -1px 0 var(--cl-line);
+  }
+
+  /* The panel is part of the page, not a second sidebar. */
+  #thread-detail-secondary-panel :is(aside, .bg-sidebar),
+  aside[data-surface-tone="sidebar"]::before {
+    background-color: var(--canvas);
+  }
+
+  ::highlight(cl-folder) {
+    color: var(--muted-foreground);
+  }
+
+  /* Markdown files read like a page: air around, a real title, an outline. */
+  [data-file-preview-scroll-container] .px-4.py-4:has(> [data-markdown-preview]) {
+    position: relative;
+    padding: 40px clamp(24px, 11cqi, 80px) 80px;
+  }
+  [data-file-preview-scroll-container] [data-markdown-preview] {
+    animation: cl-md-opened 1ms;
+    max-width: var(--cl-measure);
+  }
+
+  /* Outline: a dash per heading. The names appear when the pointer is there. */
+  .cl-outline {
+    position: absolute;
+    inset: 0 auto 0 18px;
+    width: 26px;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+
+    > div {
+      position: sticky;
+      top: 88px;
+      margin-top: 12px;
+      padding: 0 8px 12px 0;
+    }
+    .cl-outline-dashes {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: min(calc(var(--cl-count) * 8px), 60vh);
+    }
+    i {
+      width: 13.5px;
+      height: 2px;
+      border-radius: 1px;
+      background: light-dark(#a8a8a8, #6b6b6b);
+    }
+    [data-level="1"] {
+      width: 17.5px;
+    }
+    [data-level="3"] {
+      width: 9px;
+      margin-left: 3px;
+    }
+    i[data-active] {
+      background: var(--cl-blue);
+    }
+    .cl-outline-names {
+      position: absolute;
+      top: -10px;
+      left: -8px;
+      width: max-content;
+      max-width: min(300px, 80cqi);
+      max-height: 60vh;
+      padding: 6px;
+      overflow-y: auto;
+      border: 1px solid var(--cl-popover-ring);
+      border-radius: 14px;
+      background: var(--popover);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 90ms;
+    }
+    &:is(:hover, :focus-within) .cl-outline-names {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 5px 10px;
+      overflow: hidden;
+      border-radius: 8px;
+      text-align: left;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    button:is(:hover, :focus-visible) {
+      background: var(--cl-hover);
+      outline: 0;
+    }
+    button[data-level] {
+      width: 100%;
+      margin: 0;
+    }
+    button[data-level="2"] {
+      padding-left: 20px;
+    }
+    button[data-level="3"] {
+      padding-left: 32px;
+      color: var(--muted-foreground);
+    }
+    button[data-active] {
+      color: var(--cl-blue);
+    }
+  }
+  @container page (width < 460px) {
+    .cl-outline {
+      display: none;
+    }
+  }
+}
+
+/* --------------------------------------------------------------- sidebar */
+
+/* Announces a collapsed sidebar to src/sidebar-peek.ts. */
+@keyframes cl-sidebar-collapsed {
+  from {
+    outline-color: transparent;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Every row, nested ones included, is 32px with a 2px gap. */
+  [data-sidebar="panel"] [data-sidebar-rename-row].group\/thread-row {
+    height: var(--bb-sidebar-row-height);
+    border-radius: 8px;
+  }
+  [data-sidebar="panel"] .space-y-px > * + * {
+    margin-top: 2px;
+  }
+  [data-sidebar="panel"] [data-sidebar-rename-row].group\/thread-row:not(.bb-sidebar-selected-row):hover {
+    background: var(--cl-hover);
+  }
+  [data-sidebar="panel"] .bb-sidebar-selected-row {
+    background: var(--cl-selected);
+  }
+  /* Collapsing: the chat takes its new width at once instead of re-wrapping
+     on every frame, and only the panel moves, on the compositor. */
+  [data-app-shell] > [data-state] > [data-sidebar="gap"],
+  header > [data-testid="app-page-header-content-row"] {
+    transition: none;
+  }
+  [data-app-shell] > [data-state] > [data-sidebar="panel"] {
+    border: 0;
+    transition:
+      translate 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s;
+  }
+  [data-app-shell] > [data-state="collapsed"] > [data-sidebar="panel"] {
+    top: 0;
+    left: 0;
+    z-index: 40;
+    height: 100%;
+    padding-top: var(--bb-window-title-bar-height, 0px);
+    background: var(--sidebar);
+    translate: -100%;
+    transition-delay: 120ms, 280ms;
+  }
+
+  /* Peek: with the sidebar collapsed, the left edge or the toggle slides it
+     over the chat. It stays while the pointer, a menu or a rename needs it.
+     sidebar-peek.ts holds it back right after the user hides the sidebar. */
+  [data-app-shell] > [data-state="collapsed"] {
+    animation: cl-sidebar-collapsed 1ms;
+  }
+  [data-app-shell] > [data-state="collapsed"] > [data-sidebar="gap"]::before {
+    content: "";
+    position: fixed;
+    inset: var(--bb-window-title-bar-height, 0px) auto 0 0;
+    z-index: 10;
+    width: 6px;
+  }
+  [data-app-shell]:not([data-cl-hold]) > [data-state="collapsed"]:is(
+      :hover,
+      :has(~ [data-testid="app-window-title-bar"] [data-sidebar="trigger"]:hover)
+    )
+    > [data-sidebar="panel"],
+  [data-app-shell]:not([data-cl-hold])
+    > [data-state="collapsed"]
+    > [data-sidebar="panel"]:has([aria-haspopup][data-state="open"], input:focus, [popover]:popover-open),
+  :root:has([aria-label="Customize navigation"][data-state="open"])
+    [data-app-shell]
+    > [data-state="collapsed"]
+    > [data-sidebar="panel"] {
+    translate: none;
+    visibility: visible;
+    box-shadow:
+      1px 0 0 var(--cl-line),
+      var(--shadow-xl);
+    transition-delay: 80ms;
+  }
+  [data-app-shell][data-cl-hold] > [data-state="collapsed"] > [data-sidebar="panel"] {
+    transition-delay: 0s, 160ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-app-shell] > [data-state] > [data-sidebar="panel"] {
+      transition: none;
+    }
+  }
+
+  [data-sidebar="panel"] [data-sidebar="group-label"] {
+    height: 28px;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  [data-sidebar="panel"] .project-section-filters__results h3 {
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  [data-sidebar="panel"] [data-sidebar="group-label"] button[aria-expanded] {
+    width: 20px;
+    height: 20px;
+    margin-left: -1px;
+    color: inherit;
+  }
+  [data-sidebar="panel"] [data-sidebar="group-label"] button[aria-expanded] path {
+    stroke-width: 2.2;
+  }
+  [data-sidebar="panel"] [data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]) {
+    opacity: 1;
+  }
+
+  [data-sidebar="panel"] [data-sidebar="footer"] {
+    border-top: 1px solid var(--cl-line);
+  }
+  [data-sidebar="panel"] [data-sidebar="footer"] :is(a, button) {
+    border-radius: 8px;
+  }
+}
+
+/* A new thread in a section: a plus, as on the New thread row. */
+[data-sidebar="panel"] [data-sidebar="group-label"] svg[data-icon="MessageSquarePlus"] {
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8v18.4M2.8 12h18.4'/%3E%3C/svg%3E") center / 15px no-repeat;
+
+  > * {
+    display: none;
+  }
+}
+
+/* Provider marks are grey, unless the plugin is set to show their colours
+   (icon-colors.ts). The colour is set on the mark itself, under bb's tint. */
+:root:not([data-cl-icon-colors]) {
+  [data-provider-logo],
+  [data-provider-icon-tint] svg {
+    color: var(--foreground);
+  }
+  :is([data-sidebar="panel"], [data-root-compose-mobile-recents]) [data-provider-logo] {
+    color: var(--subtle-foreground);
+  }
+  [data-sidebar="panel"] .bb-sidebar-selected-row [data-provider-logo] {
+    color: var(--foreground);
+  }
+}
+
+/* Nested threads: a rounded branch from the parent's icon to each child, and a
+   stem that ends with the last one. bb has one straight line per level instead;
+   the lists that have it are the nested ones. Its inline `left` would tell the
+   level too, but a match on `style` is checked again with every style change. */
+[data-sidebar="panel"] .bg-border-hairline.w-px {
+  display: none;
+}
+[data-sidebar="panel"] .w-px ~ [data-sidebar-windowed-item] {
+  --cl-x: 16px;
+  position: relative;
+
+  &::before,
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: calc(var(--cl-x) - 0.75px);
+    z-index: 1;
+    border: solid var(--cl-branch);
+    border-width: 0 0 0 1.5px;
+    pointer-events: none;
+  }
+  &::before {
+    width: 11px;
+    height: calc(var(--bb-sidebar-row-height) / 2 + 3px);
+    border-bottom-width: 1.5px;
+    border-bottom-left-radius: 8px;
+  }
+  &::after {
+    bottom: 0;
+  }
+}
+[data-sidebar="panel"] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] {
+  --cl-x: 40px;
+}
+[data-sidebar="panel"] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] {
+  --cl-x: 64px;
+}
+[data-sidebar="panel"] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] {
+  --cl-x: 88px;
+}
+[data-sidebar="panel"] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] {
+  --cl-x: 112px;
+}
+[data-sidebar="panel"] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] {
+  --cl-x: 136px;
+}
+[data-sidebar="panel"] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] {
+  --cl-x: 160px;
+}
+[data-sidebar="panel"] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] .w-px ~ [data-sidebar-windowed-item] {
+  --cl-x: 184px;
+}
+/* Only the top parent stays in view while its family scrolls. Nested ones
+   would lie over the stems of the levels above them. */
+[data-sidebar="panel"] .w-px ~ [data-sidebar-windowed-item] [data-sidebar-sticky-tier="parent"] {
+  position: relative;
+  top: auto;
+  z-index: auto;
+}
+
+/* --------------------------------------------------------------- palette */
+
+/* Announces the field to src/palette.ts, which puts tabs under it. */
+@keyframes cl-palette-shown {
+  from {
+    outline-color: transparent;
+  }
+}
+[data-testid="command-palette"] {
+  --cl-inset: 27px;
+  --cl-row: 40px;
+  background: var(--popover);
+}
+[data-palette-input-band] {
+  position: relative;
+  padding: 10px 52px 50px var(--cl-inset);
+  border-color: var(--cl-line);
+  background: none;
+  animation: cl-palette-shown 1ms;
+
+  /* The chip names the mode; the tabs do that now. */
+  [data-palette-mode-chip] {
+    display: none;
+  }
+  input {
+    font-size: 0.9375rem;
+    font-weight: 380;
+
+    &::placeholder {
+      color: var(--subtle-foreground);
+      font-weight: 380;
+      opacity: 1;
+    }
+  }
+  button {
+    border-radius: 8px;
+    color: var(--foreground);
+  }
+}
+[data-palette-results-clip] {
+  background: none;
+
+  .text-subtle-foreground[id$="-label"] {
+    padding: 10px calc(var(--cl-inset) - 12px) 6px;
+    font-size: 0.8125rem;
+    font-weight: 380;
+  }
+  > [data-palette-results-viewport] {
+    padding: 8px 12px;
+  }
+  /* Rows: a thread, "Show more", a command. */
+  [role="group"] > .flex,
+  [data-palette-action-kind] {
+    min-height: var(--cl-row);
+    border-radius: 8px;
+    font-size: 0.9375rem;
+
+    &.bg-state-hover {
+      background: var(--cl-selected);
+    }
+  }
+  [role="option"] {
+    min-height: 0;
+    padding: 0 calc(var(--cl-inset) - 12px);
+    font-size: 0.9375rem;
+    font-weight: 380;
+  }
+  .min-h-11::before {
+    content: "";
+    flex: none;
+    width: 17px;
+    height: 17px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.2a8.8 8.8 0 1 1-4 16.6L3.2 21l1.3-4.5A8.8 8.8 0 0 1 12 3.2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  mark,
+  .font-semibold {
+    background: none;
+    color: var(--foreground);
+    font-weight: 600;
+  }
+}
+@media (min-width: 768px) {
+  [data-testid="command-palette"] {
+    top: 16%;
+    max-width: 736px;
+    padding-bottom: 45px;
+    overflow: hidden;
+    border-color: var(--cl-popover-ring);
+    border-radius: 18px;
+    box-shadow: var(--shadow-xl);
+  }
+  [data-palette-results-viewport] {
+    max-height: min(29rem, 56dvh);
+  }
+  [data-palette-results-clip] {
+    /* One line: the title, then its project and age in grey. */
+    .min-h-11 > span {
+      display: flex;
+      align-items: baseline;
+      min-width: 0;
+
+      > .bb-thread-title {
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      > [data-palette-thread-details] {
+        flex: 1 1 0;
+        min-width: 90px;
+        color: var(--subtle-foreground);
+
+        &::before {
+          content: "·";
+          margin-inline: 6px 0;
+        }
+        .text-xs {
+          font-size: 0.9375rem;
+          line-height: 1.25rem;
+        }
+        [data-icon="Folder"] {
+          display: none;
+        }
+        [data-palette-thread-status] {
+          align-self: center;
+        }
+      }
+    }
+    /* What Enter does, on the row it would open. */
+    .bg-state-hover::after {
+      content: "";
+      flex: none;
+      width: 26px;
+      height: 26px;
+      margin-right: 8px;
+      border-radius: 7px;
+      background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 5v5.5a4 4 0 0 1-4 4H4M9 9.5l-5 5 5 5'/%3E%3C/svg%3E") center / 15px no-repeat;
+    }
+    [data-palette-action-kind].bg-state-hover::after {
+      margin: 0 -7px 0 0;
+    }
+    [data-palette-action-kind]:not(.bg-state-hover) .ml-auto {
+      margin-right: 38px;
+    }
+    button[aria-label="Open in split"] {
+      width: 28px;
+      height: 28px;
+      margin: 0 4px 0 8px;
+      padding: 0;
+      border-radius: 7px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM12 4v16'/%3E%3C/svg%3E") center / 16px no-repeat;
+
+      > * {
+        display: none;
+      }
+    }
+  }
+  .dark [data-palette-results-clip] .bg-state-hover::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23191919' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 5v5.5a4 4 0 0 1-4 4H4M9 9.5l-5 5 5 5'/%3E%3C/svg%3E");
+  }
+}
+
+/* ------------------------------------------------- menus, pickers, hints */
+
+[data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"]) {
+  border-color: var(--cl-popover-ring);
+  border-radius: 14px;
+  background: var(--popover);
+  box-shadow: var(--shadow-lg);
+}
+[data-radix-popper-content-wrapper] [data-icon="Check"] {
+  color: var(--cl-blue);
+}
+[role="checkbox"][data-state="checked"] {
+  border-color: var(--cl-blue);
+  background: var(--cl-blue);
+}
+[role="checkbox"] [data-icon="Check"] {
+  color: #fff !important;
+}
+
+/* bb's own model picker, still there for its shortcut, without its handoff. */
+:is([data-radix-popper-content-wrapper], [data-persistent-drawer-content])
+  .shrink-0.p-1:has(> button > [data-icon="MessageSquarePlus"]),
+:is([data-radix-popper-content-wrapper], [data-persistent-drawer-content])
+  .shrink-0.border-t:has(+ .shrink-0.p-1 > button > [data-icon="MessageSquarePlus"]) {
+  display: none;
+}
+
+/* Every menu, bb's and the plugins': 14px rows of 28px, one icon colour. */
+@media (min-width: 768px) {
+  [data-radix-popper-content-wrapper] [role="menu"] {
+    min-width: 176px;
+    padding: 6px;
+
+    :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {
+      gap: 9px;
+      min-height: 28px;
+      padding-block: 4px;
+      padding-left: 10px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 380;
+      line-height: 1.25rem;
+      transition: none;
+
+      > svg[data-icon-root] {
+        width: 16px;
+        height: 16px;
+        color: inherit;
+      }
+      > svg[data-icon="ChevronRight"]:last-child {
+        color: var(--subtle-foreground);
+      }
+      .text-xs {
+        font-size: 0.8125rem;
+        line-height: 1.125rem;
+      }
+    }
+    /* The chosen one has its mark on the right, like everywhere else. */
+    [role="menuitemradio"] {
+      padding-right: 32px;
+
+      > .absolute.left-2 {
+        right: 8px;
+        left: auto;
+      }
+    }
+    [role="separator"] {
+      margin: 5px 10px;
+      background: var(--cl-line);
+    }
+    [role="group"] > .text-xs.font-medium,
+    > .text-xs.font-medium.text-muted-foreground {
+      padding: 4px 10px;
+      font-size: 0.8125rem;
+      font-weight: 380;
+    }
+  }
+  [data-radix-popper-content-wrapper] [role="option"] {
+    border-radius: 8px;
+    font-size: 0.875rem;
+  }
+
+  /* Selected text: "Add to chat" and friends. */
+  [role="group"][aria-label="Selection actions"] {
+    gap: 2px;
+    padding: 4px;
+    border-color: var(--cl-popover-ring);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+
+    button {
+      gap: 7px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 380;
+    }
+    svg[data-icon-root] {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+/* Menus open at once and close without a tail. */
+[data-radix-popper-content-wrapper] > [data-state="open"] {
+  animation-duration: 90ms;
+}
+[data-radix-popper-content-wrapper] > [data-state="closed"] {
+  animation-duration: 1ms;
+}
+
+/* Model picker: providers as a segmented row, one list, one calm surface. */
+[data-radix-popper-content-wrapper] > [role="dialog"]:has(> [aria-label="Providers"]) {
+  min-width: 264px;
+  margin-right: 8px;
+  padding: 6px;
+}
+[aria-label="Providers"][role="group"] {
+  gap: 2px;
+  margin-bottom: 4px;
+  padding: 2px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--cl-hover);
+}
+[aria-label="Providers"][role="group"] > button {
+  flex: 1;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+}
+[aria-label="Providers"][role="group"] > button[aria-pressed="true"] {
+  background: var(--popover);
+  box-shadow: var(--shadow-sm);
+}
+[role="dialog"] > [aria-label="Providers"] ~ div {
+  padding-inline: 0;
+  border: 0;
+  background: none;
+}
+[role="dialog"] > [aria-label="Providers"] ~ div [role="listbox"] {
+  padding-inline: 0;
+}
+[role="dialog"] > [aria-label="Providers"] ~ div .sticky {
+  background: var(--popover);
+  color: var(--subtle-foreground);
+  font-weight: 380;
+}
+[role="dialog"] > [aria-label="Providers"] ~ div [role="option"],
+[role="dialog"] > [aria-label="Providers"] ~ div [role="listbox"] > button {
+  font-size: 0.8125rem;
+}
+
+/* ------------------------------------------------------------------ phone */
+
+@media (max-width: 767px) {
+  :root {
+    --cl-greeting-phone: grid;
+    --cl-model: contents;
+  }
+
+  /* Home: recent threads as plain rows under the greeting. */
+  [data-root-compose-mobile-recents] h2,
+  [data-sidebar="panel"] :is([data-sidebar="group-label"], .project-section-filters__results h3) {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  [data-root-compose-mobile-recents] li > .border {
+    border: 0;
+    background: none;
+  }
+  [data-root-compose-mobile-recents] .bb-thread-title {
+    font-weight: 380;
+  }
+  [data-root-compose-mobile-recents] li a .text-muted-foreground {
+    font-size: 0.875rem;
+  }
+
+  [data-sidebar="panel"] .project-section-filters__results {
+    padding-right: 10px;
+  }
+  [data-thread-window] .group\/message .absolute.w-max button[aria-label="Message actions"]:first-child {
+    translate: 5px;
+  }
+
+  /* Older messages keep "…" on a phone. Its sheet lists the actions of bb and,
+     right after Copy, their twins from message-actions.ts. */
+  [data-persistent-drawer-content] [role="menuitem"]:first-child:has(> [data-icon="Link"]) + [role="menuitem"]:has(> [data-icon="Copy"]) + [role="menuitem"]:has(> [data-icon="Fork"]),
+  [data-persistent-drawer-content] [role="menuitem"]:first-child:has(> [data-icon="Link"]) + [role="menuitem"]:has(> [data-icon="Copy"]) + [role="menuitem"]:has(> [data-icon="Fork"]) + [role="menuitem"]:has(> [data-icon="MessageSquarePlus"]),
+  [data-persistent-drawer-content] [role="menuitem"]:first-child:has(> [data-icon="Link"]) + [role="menuitem"]:has(> [data-icon="Copy"]) + [role="menuitem"]:has(> [data-icon="Fork"]) + [role="menuitem"]:has(> [data-icon="MessageSquarePlus"]) + [role="menuitem"]:has(> [data-icon="Link"]),
+  [data-persistent-drawer-content] [role="menuitem"]:first-child:has(> [data-icon="Link"]) + [role="menuitem"]:has(> [data-icon="Copy"]) + [role="menuitem"]:has(> [data-icon="MessageSquarePlus"]),
+  [data-persistent-drawer-content] [role="menuitem"]:first-child:has(> [data-icon="Link"]) + [role="menuitem"]:has(> [data-icon="Copy"]) + [role="menuitem"]:has(> [data-icon="MessageSquarePlus"]) + [role="menuitem"]:has(> [data-icon="Link"]) {
+    display: none;
+  }
+
+  /* The message box: rounder, with quiet round buttons and a clay Send. */
+  form[data-promptbox] {
+    border-color: var(--cl-ring);
+    border-radius: 26px;
+    box-shadow: var(--shadow-lift);
+  }
+  form[data-promptbox] [data-promptbox-action-row] {
+    position: static;
+    padding: 0 8px 8px;
+  }
+  /* Lets the model and the limits be placed by the box, not by their row. */
+  form[data-promptbox] [data-promptbox-action-row] > [data-promptbox-standard-actions] {
+    translate: none;
+    transform: none;
+    transition-property: opacity;
+  }
+  form[data-promptbox] [data-promptbox-action-row] button {
+    border-radius: 20px;
+    color: var(--foreground);
+  }
+  form[data-promptbox] :is([data-promptbox-submit-group], [data-promptbox-submit-group] > span) button {
+    width: 40px;
+    height: 40px;
+    background: none;
+    color: var(--foreground);
+    box-shadow: none;
+  }
+  form[data-promptbox] button[data-promptbox-submit-action]:not([aria-label="Start voice input"], [aria-label^="Stop"], :disabled) {
+    background: var(--cl-clay);
+    color: #fff;
+  }
+  form[data-promptbox] button[aria-label^="Provider, model"] {
+    font-size: 0.9375rem;
+  }
+  /* "+", then the model with all the room there is, then the round buttons. */
+  [data-cl-model] form[data-promptbox] {
+    button[aria-label^="Provider, model"] {
+      display: none;
+    }
+    [data-promptbox-action-row] {
+      flex-wrap: nowrap;
+      gap: 2px;
+    }
+    [data-promptbox-action-row] > :first-child {
+      flex: none;
+    }
+    [data-promptbox-action-row] > :last-child {
+      flex: 1 1 0;
+      flex-wrap: nowrap;
+      gap: 0;
+    }
+    [data-plugin-composer-action][data-cl-model] {
+      flex: 1 1 0;
+    }
+  }
+  form[data-promptbox] .cl-rings {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 6px;
+  }
+  /* In a thread the context meter closes the row, as on the wide screen. */
+  [data-follow-up-composer] form[data-promptbox] .cl-rings {
+    right: 50px;
+  }
+  form[data-promptbox] .ProseMirror {
+    font-size: 1rem;
+  }
+
+  /* Below it only the project and the numbers. */
+  [data-follow-up-composer-footer] > :first-child,
+  [data-new-thread-footer] > :first-child > :not([data-promptbox-project-control]),
+  [data-new-thread-footer] > :last-child:not(:first-child),
+  [data-follow-up-composer-footer] button[aria-label="Permission mode"] {
+    display: none;
+  }
+  [data-follow-up-composer-footer] {
+    justify-content: flex-end;
+    padding-right: 8px;
+  }
+  [data-follow-up-composer-footer] button[aria-label^="Context window"] {
+    width: 44px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+
+    > span {
+      display: none;
+    }
+    svg {
+      width: 28px;
+      height: 11px;
+    }
+  }
+  [data-new-thread-footer] button {
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 380;
+  }
+
+  /* The header of a file, with room for a finger. */
+  [data-file-preview-scroll-container] .bg-surface-raised.min-h-9 {
+    min-height: 48px;
+    padding-inline: 16px 8px;
+
+    .text-file-accent {
+      font-size: 0.9375rem;
+    }
+    button:not(.text-file-accent) {
+      height: 34px;
+    }
+    [role="tablist"][aria-label="Markdown view mode"] > button {
+      width: 40px;
+    }
+  }
+
+  /* bb's sheets, drawn like the plugin's own (.cl-model-pop in app.css). */
+  [data-persistent-drawer-content] {
+    border: 0;
+    border-radius: 26px 26px 0 0;
+    background: var(--popover);
+    font-size: 1rem;
+    font-weight: 380;
+
+    > [data-persistent-drawer-handle] {
+      width: 72px;
+      height: 28px;
+
+      > div {
+        width: 36px;
+        background: var(--cl-ring);
+      }
+    }
+    :is([role="menu"], [role="listbox"], [cmdk-group]) {
+      padding-inline: 8px;
+    }
+    :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"]) {
+      gap: 14px;
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 380;
+      line-height: 1.375rem;
+
+      > svg[data-icon-root],
+      > span:first-child svg[data-icon-root] {
+        width: 20px;
+        height: 20px;
+        color: var(--foreground);
+      }
+      > svg[data-icon="ChevronRight"] {
+        width: 16px;
+        height: 16px;
+        color: var(--subtle-foreground);
+      }
+      > svg[data-icon="Check"] {
+        color: var(--cl-blue);
+      }
+    }
+    [cmdk-group-heading] {
+      padding: 6px 12px !important;
+      color: var(--muted-foreground);
+      font-size: 0.875rem !important;
+      font-weight: 380 !important;
+    }
+    [cmdk-input-wrapper] {
+      height: 44px;
+      margin: 0 16px 10px;
+      padding-inline: 12px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--cl-hover);
+
+      input {
+        font-size: 1rem;
+        font-weight: 380;
+      }
+    }
+    :is(.border-t, .border-b) {
+      border-color: var(--cl-line);
+    }
+  }
+  /* The palette is a page of its own inside bb's sheet. */
+  [data-testid="command-palette"] {
+    --cl-inset: 20px;
+    --cl-row: 52px;
+    box-shadow: none;
+  }
+  [data-testid="command-palette"] [data-palette-results-viewport] {
+    padding-inline: 12px;
+  }
+  [data-palette-input-band] {
+    padding: 0 12px 52px var(--cl-inset);
+
+    input {
+      font-size: 1.0625rem;
+    }
+  }
+  [data-palette-results-clip] {
+    .min-h-11 {
+      padding-block: 8px;
+      font-size: 1rem;
+
+      .text-xs {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+      }
+      [data-icon="Folder"] {
+        width: 15px !important;
+        height: 15px !important;
+        vertical-align: -2px;
+      }
+    }
+    [role="group"] > .flex,
+    [data-palette-action-kind] {
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+  }
+}
+
+/* --------------------------------------------------------------- switches */
+
+[role="switch"][data-state="unchecked"] {
+  border-color: transparent;
+  background: var(--cl-switch-off);
+}
+[role="switch"][data-state="checked"] {
+  background: var(--cl-blue);
+}
+[role="switch"] > span[data-state] {
+  background: #fff;
+}
+
+/* Loading placeholders are grey, not the blue of a selection. */
+.rounded-md.bg-surface-selected {
+  background: var(--surface-recessed);
+}
+
+/* icons:start — generated by scripts/icons.mjs, do not edit by hand */
+@supports (d: path("M0 0")) {
+svg:is([data-icon="PanelLeft"],[data-icon="PanelRight"],[data-icon="PanelBottom"],[data-icon="Columns2"],[data-icon="Rows2"],[data-icon="ChevronLeft"],[data-icon="ChevronRight"],[data-icon="ChevronDown"],[data-icon="ChevronUp"],[data-icon="ChevronsDown"],[data-icon="ChevronsUp"],[data-icon="ArrowUp"],[data-icon="ArrowDown"],[data-icon="ArrowLeft"],[data-icon="ArrowRight"],[data-icon="ArrowUpRight"],[data-icon="ArrowTurnBackward"],[data-icon="ArrowTurnForward"],[data-icon="CornerDownLeft"],[data-icon="CornerDownRight"],[data-icon="ExternalLink"],[data-icon="Maximize2"],[data-icon="Minimize2"],[data-icon="MoreHorizontal"],[data-icon="ListView"],[data-icon="LayoutList"],[data-icon="AlignLeft"],[data-icon="Home"],[data-icon="Plus"],[data-icon="Minus"],[data-icon="X"],[data-icon="ClosePluginPane"],[data-icon="CloseThreadPane"],[data-icon="Check"],[data-icon="Search"],[data-icon="ZoomIn"],[data-icon="ZoomOut"],[data-icon="Copy"],[data-icon="Edit"],[data-icon="EditFile"],[data-icon="Fork"],[data-icon="Pin"],[data-icon="PinOff"],[data-icon="RotateCcw"],[data-icon="Repeat"],[data-icon="Trash2"],[data-icon="Archive"],[data-icon="Download"],[data-icon="Paperclip"],[data-icon="Play"],[data-icon="Pause"],[data-icon="Mic"],[data-icon="Filter"],[data-icon="FilterHorizontal"],[data-icon="SlidersHorizontal"],[data-icon="TextWrap"],[data-icon="Link"],[data-icon="Eye"],[data-icon="EyeOff"],[data-icon="File"],[data-icon="FileText"],[data-icon="FileDiff"],[data-icon="Code"],[data-icon="Terminal"],[data-icon="ComputerTerminal01"],[data-icon="Folder"],[data-icon="Folder02"],[data-icon="FolderOpen"],[data-icon="FolderPlus"],[data-icon="FolderGit"],[data-icon="Laptop"],[data-icon="Globe"],[data-icon="Clock"],[data-icon="Calendar"],[data-icon="MessageSquare"],[data-icon="MessageSquarePlus"],[data-icon="MessageCirclePlus"],[data-icon="SideChat"],[data-icon="GitBranch"],[data-icon="Settings"],[data-icon="Plug02"],[data-icon="Zap"],[data-icon="Lock"],[data-icon="UserRound"],[data-icon="ChartColumn"],[data-icon="Info"],[data-icon="AlertCircle"],[data-icon="AlertTriangle"],[data-icon="CircleQuestion"],[data-icon="CircleCheck"],[data-icon="CircleX"],[data-icon="Loading"],[data-icon="Spinner"]) > path:first-of-type {
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+svg:is([data-icon="PanelLeft"],[data-icon="PanelRight"],[data-icon="PanelBottom"],[data-icon="Columns2"],[data-icon="Rows2"],[data-icon="ChevronLeft"],[data-icon="ChevronRight"],[data-icon="ChevronDown"],[data-icon="ChevronUp"],[data-icon="ChevronsDown"],[data-icon="ChevronsUp"],[data-icon="ArrowUp"],[data-icon="ArrowDown"],[data-icon="ArrowLeft"],[data-icon="ArrowRight"],[data-icon="ArrowUpRight"],[data-icon="ArrowTurnBackward"],[data-icon="ArrowTurnForward"],[data-icon="CornerDownLeft"],[data-icon="CornerDownRight"],[data-icon="ExternalLink"],[data-icon="Maximize2"],[data-icon="Minimize2"],[data-icon="MoreHorizontal"],[data-icon="ListView"],[data-icon="LayoutList"],[data-icon="AlignLeft"],[data-icon="Home"],[data-icon="Plus"],[data-icon="Minus"],[data-icon="X"],[data-icon="ClosePluginPane"],[data-icon="CloseThreadPane"],[data-icon="Check"],[data-icon="Search"],[data-icon="ZoomIn"],[data-icon="ZoomOut"],[data-icon="Copy"],[data-icon="Edit"],[data-icon="EditFile"],[data-icon="Fork"],[data-icon="Pin"],[data-icon="PinOff"],[data-icon="RotateCcw"],[data-icon="Repeat"],[data-icon="Trash2"],[data-icon="Archive"],[data-icon="Download"],[data-icon="Paperclip"],[data-icon="Play"],[data-icon="Pause"],[data-icon="Mic"],[data-icon="Filter"],[data-icon="FilterHorizontal"],[data-icon="SlidersHorizontal"],[data-icon="TextWrap"],[data-icon="Link"],[data-icon="Eye"],[data-icon="EyeOff"],[data-icon="File"],[data-icon="FileText"],[data-icon="FileDiff"],[data-icon="Code"],[data-icon="Terminal"],[data-icon="ComputerTerminal01"],[data-icon="Folder"],[data-icon="Folder02"],[data-icon="FolderOpen"],[data-icon="FolderPlus"],[data-icon="FolderGit"],[data-icon="Laptop"],[data-icon="Globe"],[data-icon="Clock"],[data-icon="Calendar"],[data-icon="MessageSquare"],[data-icon="MessageSquarePlus"],[data-icon="MessageCirclePlus"],[data-icon="SideChat"],[data-icon="GitBranch"],[data-icon="Settings"],[data-icon="Plug02"],[data-icon="Zap"],[data-icon="Lock"],[data-icon="UserRound"],[data-icon="ChartColumn"],[data-icon="Info"],[data-icon="AlertCircle"],[data-icon="AlertTriangle"],[data-icon="CircleQuestion"],[data-icon="CircleCheck"],[data-icon="CircleX"],[data-icon="Loading"],[data-icon="Spinner"]) > :not(path:first-of-type) { display: none; }
+svg[data-icon="PanelLeft"] > path { d: path("M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 9v6"); }
+svg[data-icon="PanelRight"] > path { d: path("M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM17 9v6"); }
+svg[data-icon="PanelBottom"] > path { d: path("M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM9 16.2h6"); }
+svg[data-icon="Columns2"] > path { d: path("M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM12 4v16"); }
+svg[data-icon="Rows2"] > path { d: path("M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM2.5 12h19"); }
+svg[data-icon="ChevronLeft"] > path { d: path("M15.5 4.5 8 12l7.5 7.5"); }
+svg[data-icon="ChevronRight"] > path { d: path("M9 5.5l6.5 6.5L9 18.5"); }
+svg[data-icon="ChevronDown"] > path { d: path("M5.8 9.2 12 15.4l6.2-6.2"); }
+svg[data-icon="ChevronUp"] > path { d: path("M5.8 14.8 12 8.6l6.2 6.2"); }
+svg[data-icon="ChevronsDown"] > path { d: path("M6 6l6 6 6-6M6 12.5l6 6 6-6"); }
+svg[data-icon="ChevronsUp"] > path { d: path("M6 18l6-6 6 6M6 11.5l6-6 6 6"); }
+svg[data-icon="ArrowUp"] > path { d: path("M12 21V3.5M4.5 11 12 3.5l7.5 7.5"); }
+svg[data-icon="ArrowDown"] > path { d: path("M12 3v17.5M4.5 13l7.5 7.5 7.5-7.5"); }
+svg[data-icon="ArrowLeft"] > path { d: path("M21 12H3.5M11 4.5 3.5 12l7.5 7.5"); }
+svg[data-icon="ArrowRight"] > path { d: path("M3 12h17.5M13 4.5l7.5 7.5-7.5 7.5"); }
+svg[data-icon="ArrowUpRight"] > path { d: path("M5.5 18.5 18.5 5.5M8.5 5.5h10v10"); }
+svg[data-icon="ArrowTurnBackward"] > path { d: path("M8 4 3 9l5 5M3 9h12.2a5.8 5.8 0 0 1 0 11.5H11"); }
+svg[data-icon="ArrowTurnForward"] > path { d: path("M16 4l5 5-5 5M21 9H8.8a5.8 5.8 0 0 0 0 11.5H13"); }
+svg[data-icon="CornerDownLeft"] > path { d: path("M20.5 4v6.5a4 4 0 0 1-4 4H4M9 9.5l-5 5 5 5"); }
+svg[data-icon="CornerDownRight"] > path { d: path("M3.5 4v6.5a4 4 0 0 0 4 4H20M15 9.5l5 5-5 5"); }
+svg[data-icon="ExternalLink"] > path { d: path("M14 3h7v7M21 3l-9.5 9.5M18.5 14v4.5A2.5 2.5 0 0 1 16 21H5.5A2.5 2.5 0 0 1 3 18.5V8a2.5 2.5 0 0 1 2.5-2.5H10"); }
+svg[data-icon="Maximize2"] > path { d: path("M14.5 3H21v6.5M21 3l-7 7M9.5 21H3v-6.5M3 21l7-7"); }
+svg[data-icon="Minimize2"] > path { d: path("M20.5 10H14V3.5M14 10l7-7M3.5 14H10v6.5M10 14l-7 7"); }
+svg[data-icon="MoreHorizontal"] > path { d: path("M3.75 12a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0zM11.25 12a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0zM18.75 12a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0z"); }
+svg[data-icon="ListView"] > path { d: path("M3.45 5.5a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM3.45 12a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM3.45 18.5a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM9 5.5h12.5M9 12h12.5M9 18.5h12.5"); }
+svg[data-icon="LayoutList"] > path { d: path("M3.45 5.5a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM3.45 12a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM3.45 18.5a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM9 5.5h12.5M9 12h12.5M9 18.5h12.5"); }
+svg[data-icon="AlignLeft"] > path { d: path("M3 6h18M3 12h12M3 18h15"); }
+svg[data-icon="Home"] > path { d: path("M3 10.8 12 3l9 7.8V18a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18zM9.5 20.5V14h5v6.5"); }
+svg[data-icon="Plus"] > path { d: path("M12 2.8v18.4M2.8 12h18.4"); }
+svg[data-icon="Minus"] > path { d: path("M3 12h18"); }
+svg[data-icon="X"] > path { d: path("M4.5 4.5l15 15M19.5 4.5l-15 15"); }
+svg[data-icon="ClosePluginPane"] > path { d: path("M4.5 4.5l15 15M19.5 4.5l-15 15"); }
+svg[data-icon="CloseThreadPane"] > path { d: path("M4.5 4.5l15 15M19.5 4.5l-15 15"); }
+svg[data-icon="Check"] > path { d: path("M3.8 13.2 9.3 19 20.2 5"); }
+svg[data-icon="Search"] > path { d: path("M2.7 10.5a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0 -15.6 0zM16.2 16.2l5.3 5.3"); }
+svg[data-icon="ZoomIn"] > path { d: path("M2.7 10.5a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0 -15.6 0zM16.2 16.2l5.3 5.3M10.5 7.3v6.4M7.3 10.5h6.4"); }
+svg[data-icon="ZoomOut"] > path { d: path("M2.7 10.5a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0 -15.6 0zM16.2 16.2l5.3 5.3M7.3 10.5h6.4"); }
+svg[data-icon="Copy"] > path { d: path("M4.6 2.5h9a2.1 2.1 0 0 1 2.1 2.1v9a2.1 2.1 0 0 1-2.1 2.1h-9a2.1 2.1 0 0 1-2.1-2.1v-9a2.1 2.1 0 0 1 2.1-2.1zM15.7 8.3h3.7a2.1 2.1 0 0 1 2.1 2.1v9a2.1 2.1 0 0 1-2.1 2.1h-9a2.1 2.1 0 0 1-2.1-2.1v-3.7"); }
+svg[data-icon="Edit"] > path { d: path("M15.4 3.7a2.8 2.8 0 0 1 4 0l.9.9a2.8 2.8 0 0 1 0 4L9.1 19.8a3 3 0 0 1-1.3.8l-4.4 1.2a.9.9 0 0 1-1.1-1.1l1.2-4.4a3 3 0 0 1 .8-1.3z"); }
+svg[data-icon="EditFile"] > path { d: path("M15.4 3.7a2.8 2.8 0 0 1 4 0l.9.9a2.8 2.8 0 0 1 0 4L9.1 19.8a3 3 0 0 1-1.3.8l-4.4 1.2a.9.9 0 0 1-1.1-1.1l1.2-4.4a3 3 0 0 1 .8-1.3z"); }
+svg[data-icon="Fork"] > path { d: path("M2.5 12h8.2a2 2 0 0 0 1.4-.6L21 3.2M15.2 3h6v6M15 15.2l6 5.6M15.2 21h6v-6"); }
+svg[data-icon="Pin"] > path { d: path("M14.7 3.2l6.1 6.1a1.3 1.3 0 0 1-.5 2.1l-3.6 1.3-.9 4.4a1.3 1.3 0 0 1-2.2.7L6.2 10.4a1.3 1.3 0 0 1 .7-2.2l4.4-.9 1.3-3.6a1.3 1.3 0 0 1 2.1-.5zM9.9 14.1l-7.1 7.1"); }
+svg[data-icon="PinOff"] > path { d: path("M14.7 3.2l6.1 6.1a1.3 1.3 0 0 1-.5 2.1l-3.6 1.3-.9 4.4a1.3 1.3 0 0 1-2.2.7L6.2 10.4a1.3 1.3 0 0 1 .7-2.2l4.4-.9 1.3-3.6a1.3 1.3 0 0 1 2.1-.5zM9.9 14.1l-7.1 7.1M3 3l18 18"); }
+svg[data-icon="RotateCcw"] > path { d: path("M3.2 3v6h6M3.6 9a9 9 0 1 1-.4 5.2"); }
+svg[data-icon="Repeat"] > path { d: path("M17 2.5 21 6.5l-4 4M3 11.5v-1a4 4 0 0 1 4-4h14M7 21.5l-4-4 4-4M21 12.5v1a4 4 0 0 1-4 4H3"); }
+svg[data-icon="Trash2"] > path { d: path("M3 6h18M8.5 6V4.6a2.1 2.1 0 0 1 2.1-2.1h2.8a2.1 2.1 0 0 1 2.1 2.1V6M5 6l.9 13.2a2.5 2.5 0 0 0 2.5 2.3h7.2a2.5 2.5 0 0 0 2.5-2.3L19 6M10 10.8v6M14 10.8v6"); }
+svg[data-icon="Archive"] > path { d: path("M2.5 4h19v4.6h-19zM4.2 8.6v9A2.4 2.4 0 0 0 6.6 20h10.8a2.4 2.4 0 0 0 2.4-2.4v-9M9.5 12.6h5"); }
+svg[data-icon="Download"] > path { d: path("M12 2.8v12.7M6 9.8l6 6 6-6M3 16.5V18a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-1.5"); }
+svg[data-icon="Paperclip"] > path { d: path("M20.8 11.2l-8.7 8.7a5.6 5.6 0 0 1-7.9-7.9l9-9a3.7 3.7 0 0 1 5.3 5.3l-9 8.9a1.9 1.9 0 0 1-2.7-2.7l8.2-8.1"); }
+svg[data-icon="Play"] > path { d: path("M6 4.7v14.6a1.5 1.5 0 0 0 2.3 1.3l11.6-7.3a1.5 1.5 0 0 0 0-2.6L8.3 3.4A1.5 1.5 0 0 0 6 4.7z"); }
+svg[data-icon="Pause"] > path { d: path("M8 4v16M16 4v16"); }
+svg[data-icon="Mic"] > path { d: path("M12 2.5A3.8 3.8 0 0 1 15.8 6.3v4.4a3.8 3.8 0 0 1-7.6 0V6.3A3.8 3.8 0 0 1 12 2.5zM4.5 11a7.5 7.5 0 0 0 15 0M12 18.5v3"); }
+svg[data-icon="Filter"] > path { d: path("M2.8 5.5h18.4M6.3 12h11.4M10 18.5h4"); }
+svg[data-icon="FilterHorizontal"] > path { d: path("M2.8 5.5h18.4M6.3 12h11.4M10 18.5h4"); }
+svg[data-icon="SlidersHorizontal"] > path { d: path("M2.8 7.2h9.7M18.4 7.2h2.8M2.8 16.8h2.8M11.5 16.8h9.7M12.5 7.2a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0zM5.699999999999999 16.8a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0z"); }
+svg[data-icon="TextWrap"] > path { d: path("M3 5.5h18M3 12h14.8a3.3 3.3 0 0 1 0 6.5H13M15.8 15.7 13 18.5l2.8 2.8M3 18.5h5"); }
+svg[data-icon="Link"] > path { d: path("M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"); }
+svg[data-icon="Eye"] > path { d: path("M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM9.1 12a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0z"); }
+svg[data-icon="EyeOff"] > path { d: path("M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM9.1 12a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0zM3.5 3.5l17 17"); }
+svg[data-icon="File"] > path { d: path("M7 2.5h6.4a2 2 0 0 1 1.4.6l4.1 4.1a2 2 0 0 1 .6 1.4V19a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5zM13.5 2.7V7A1.5 1.5 0 0 0 15 8.5h4.3"); }
+svg[data-icon="FileText"] > path { d: path("M7 2.5h6.4a2 2 0 0 1 1.4.6l4.1 4.1a2 2 0 0 1 .6 1.4V19a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5zM13.5 2.7V7A1.5 1.5 0 0 0 15 8.5h4.3M8.3 13h7.4M8.3 17h4.6"); }
+svg[data-icon="FileDiff"] > path { d: path("M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM12 6.8v5.6M9.2 9.6h5.6M9.2 16.2h5.6"); }
+svg[data-icon="Code"] > path { d: path("M7.2 7 2.3 12l4.9 5M16.8 7l4.9 5-4.9 5M14 4.5l-4 15"); }
+svg[data-icon="Terminal"] > path { d: path("M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM6.8 9l3 3-3 3M12.5 15.2h4.7"); }
+svg[data-icon="ComputerTerminal01"] > path { d: path("M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM6.8 9l3 3-3 3M12.5 15.2h4.7"); }
+svg[data-icon="Folder"] > path { d: path("M5 4h4.2a2 2 0 0 1 1.5.7l1.5 1.7a1 1 0 0 0 .8.4H19a2.5 2.5 0 0 1 2.5 2.5v8.2A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 5 4z"); }
+svg[data-icon="Folder02"] > path { d: path("M5 4h4.2a2 2 0 0 1 1.5.7l1.5 1.7a1 1 0 0 0 .8.4H19a2.5 2.5 0 0 1 2.5 2.5v8.2A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 5 4z"); }
+svg[data-icon="FolderOpen"] > path { d: path("M2.5 17.5v-11A2.5 2.5 0 0 1 5 4h4.2a2 2 0 0 1 1.5.7l1.5 1.7a1 1 0 0 0 .8.4h5A2.5 2.5 0 0 1 20.5 9.3v1M2.5 17.5l2.2-5.7a2.4 2.4 0 0 1 2.3-1.5h13a1.8 1.8 0 0 1 1.6 2.5l-2 5.6a2.5 2.5 0 0 1-2.4 1.6H5a2.5 2.5 0 0 1-2.5-2.5z"); }
+svg[data-icon="FolderPlus"] > path { d: path("M5 4h4.2a2 2 0 0 1 1.5.7l1.5 1.7a1 1 0 0 0 .8.4H19a2.5 2.5 0 0 1 2.5 2.5v8.2A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 5 4zM12 10.3v6M9 13.3h6"); }
+svg[data-icon="FolderGit"] > path { d: path("M5 4h4.2a2 2 0 0 1 1.5.7l1.5 1.7a1 1 0 0 0 .8.4H19a2.5 2.5 0 0 1 2.5 2.5v8.2A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 5 4zM10.1 12.4a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM12 14.3V20"); }
+svg[data-icon="Laptop"] > path { d: path("M6.5 5h11a2 2 0 0 1 2 2v7.5h-15V7a2 2 0 0 1 2-2zM2.5 14.5h19v2.7a1.8 1.8 0 0 1-1.8 1.8H4.3a1.8 1.8 0 0 1-1.8-1.8z"); }
+svg[data-icon="Globe"] > path { d: path("M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM2.5 12h19M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z"); }
+svg[data-icon="Clock"] > path { d: path("M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM12 6.5V12l3.6 1.8"); }
+svg[data-icon="Calendar"] > path { d: path("M5.5 4.5h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3v-10a3 3 0 0 1 3-3zM2.5 9.8h19M8 2.5v4M16 2.5v4"); }
+svg[data-icon="MessageSquare"] > path { d: path("M12 3a9.2 8.8 0 1 1-4 16.7L3 21l1.5-4.4A8.8 8.8 0 0 1 12 3z"); }
+svg[data-icon="MessageSquarePlus"] > path { d: path("M12 3a9.2 8.8 0 1 1-4 16.7L3 21l1.5-4.4A8.8 8.8 0 0 1 12 3zM12 8.4v6.8M8.6 11.8h6.8"); }
+svg[data-icon="MessageCirclePlus"] > path { d: path("M12 3a9.2 8.8 0 1 1-4 16.7L3 21l1.5-4.4A8.8 8.8 0 0 1 12 3zM12 8.4v6.8M8.6 11.8h6.8"); }
+svg[data-icon="SideChat"] > path { d: path("M17.6 7.6A7.7 7.7 0 1 0 4.6 15l-1.9 2.8h5.6M20.4 18.9l1.4 2.4h-5a4.9 4.9 0 1 1 3.6-2.4z"); }
+svg[data-icon="GitBranch"] > path { d: path("M6 3v12M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM18 9a9 9 0 0 1-9 9"); }
+svg[data-icon="Settings"] > path { d: path("M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.5.3a2 2 0 0 1-2 0l-.1-.1a2 2 0 0 0-2.7.7l-.3.4a2 2 0 0 0 .8 2.7l.1.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.1.1a2 2 0 0 0-.8 2.7l.3.4a2 2 0 0 0 2.7.7l.1-.1a2 2 0 0 1 2 0l.5.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.5-.3a2 2 0 0 1 2 0l.1.1a2 2 0 0 0 2.7-.7l.3-.4a2 2 0 0 0-.8-2.7l-.1-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.1-.1a2 2 0 0 0 .8-2.7l-.3-.4a2 2 0 0 0-2.7-.7l-.1.1a2 2 0 0 1-2 0l-.5-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2zM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"); }
+svg[data-icon="Plug02"] > path { d: path("M8.6 6.4l9 9-1.9 1.9a5.7 5.7 0 0 1-8 0l-1-1a5.7 5.7 0 0 1 0-8zM11.2 8.6l5.3-5.3M15.4 12.8l5.3-5.3M7 17l-4.5 4.5"); }
+svg[data-icon="Zap"] > path { d: path("M13.6 2.5 4 13.8h7.2l-.8 7.7L20 10.2h-7.2z"); }
+svg[data-icon="Lock"] > path { d: path("M6.5 10.5h11A2.5 2.5 0 0 1 20 13v6a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19v-6a2.5 2.5 0 0 1 2.5-2.5zM7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"); }
+svg[data-icon="UserRound"] > path { d: path("M7.2 7.8a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0 -9.6 0zM3.5 21.2a8.6 8.6 0 0 1 17 0"); }
+svg[data-icon="ChartColumn"] > path { d: path("M3 3v15a3 3 0 0 0 3 3h15M8.5 16.5V12M13.2 16.5V7M18 16.5V10"); }
+svg[data-icon="Info"] > path { d: path("M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM12 11v5.8M12 7.3v.1"); }
+svg[data-icon="AlertCircle"] > path { d: path("M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM12 7v6M12 16.7v.1"); }
+svg[data-icon="AlertTriangle"] > path { d: path("M10.2 3.9a2.1 2.1 0 0 1 3.6 0l7.8 13.5a2.1 2.1 0 0 1-1.8 3.1H4.2a2.1 2.1 0 0 1-1.8-3.1zM12 9v5M12 17v.1"); }
+svg[data-icon="CircleQuestion"] > path { d: path("M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM9.2 9.4a2.9 2.9 0 0 1 5.6.8c0 2-2.8 2.4-2.8 4M12 17.2v.1"); }
+svg[data-icon="CircleCheck"] > path { d: path("M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM7.6 12.6l3.1 3.2 5.7-7"); }
+svg[data-icon="CircleX"] > path { d: path("M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM8.7 8.7l6.6 6.6M15.3 8.7l-6.6 6.6"); }
+svg[data-icon="Loading"] > path { d: path("M12 2.8A9.2 9.2 0 1 1 2.8 12"); }
+svg[data-icon="Spinner"] > path { d: path("M12 2.8A9.2 9.2 0 1 1 2.8 12"); }
+}
+@supports not (d: path("M0 0")) {
+svg:is([data-icon="PanelLeft"],[data-icon="PanelRight"],[data-icon="PanelBottom"],[data-icon="Columns2"],[data-icon="Rows2"],[data-icon="ChevronLeft"],[data-icon="ChevronRight"],[data-icon="ChevronDown"],[data-icon="ChevronUp"],[data-icon="ChevronsDown"],[data-icon="ChevronsUp"],[data-icon="ArrowUp"],[data-icon="ArrowDown"],[data-icon="ArrowLeft"],[data-icon="ArrowRight"],[data-icon="ArrowUpRight"],[data-icon="ArrowTurnBackward"],[data-icon="ArrowTurnForward"],[data-icon="CornerDownLeft"],[data-icon="CornerDownRight"],[data-icon="ExternalLink"],[data-icon="Maximize2"],[data-icon="Minimize2"],[data-icon="MoreHorizontal"],[data-icon="ListView"],[data-icon="LayoutList"],[data-icon="AlignLeft"],[data-icon="Home"],[data-icon="Plus"],[data-icon="Minus"],[data-icon="X"],[data-icon="ClosePluginPane"],[data-icon="CloseThreadPane"],[data-icon="Check"],[data-icon="Search"],[data-icon="ZoomIn"],[data-icon="ZoomOut"],[data-icon="Copy"],[data-icon="Edit"],[data-icon="EditFile"],[data-icon="Fork"],[data-icon="Pin"],[data-icon="PinOff"],[data-icon="RotateCcw"],[data-icon="Repeat"],[data-icon="Trash2"],[data-icon="Archive"],[data-icon="Download"],[data-icon="Paperclip"],[data-icon="Play"],[data-icon="Pause"],[data-icon="Mic"],[data-icon="Filter"],[data-icon="FilterHorizontal"],[data-icon="SlidersHorizontal"],[data-icon="TextWrap"],[data-icon="Link"],[data-icon="Eye"],[data-icon="EyeOff"],[data-icon="File"],[data-icon="FileText"],[data-icon="FileDiff"],[data-icon="Code"],[data-icon="Terminal"],[data-icon="ComputerTerminal01"],[data-icon="Folder"],[data-icon="Folder02"],[data-icon="FolderOpen"],[data-icon="FolderPlus"],[data-icon="FolderGit"],[data-icon="Laptop"],[data-icon="Globe"],[data-icon="Clock"],[data-icon="Calendar"],[data-icon="MessageSquare"],[data-icon="MessageSquarePlus"],[data-icon="MessageCirclePlus"],[data-icon="SideChat"],[data-icon="GitBranch"],[data-icon="Settings"],[data-icon="Plug02"],[data-icon="Zap"],[data-icon="Lock"],[data-icon="UserRound"],[data-icon="ChartColumn"],[data-icon="Info"],[data-icon="AlertCircle"],[data-icon="AlertTriangle"],[data-icon="CircleQuestion"],[data-icon="CircleCheck"],[data-icon="CircleX"],[data-icon="Loading"],[data-icon="Spinner"]) { background: currentColor; mask: var(--cl-icon) center / 100% no-repeat; }
+svg:is([data-icon="PanelLeft"],[data-icon="PanelRight"],[data-icon="PanelBottom"],[data-icon="Columns2"],[data-icon="Rows2"],[data-icon="ChevronLeft"],[data-icon="ChevronRight"],[data-icon="ChevronDown"],[data-icon="ChevronUp"],[data-icon="ChevronsDown"],[data-icon="ChevronsUp"],[data-icon="ArrowUp"],[data-icon="ArrowDown"],[data-icon="ArrowLeft"],[data-icon="ArrowRight"],[data-icon="ArrowUpRight"],[data-icon="ArrowTurnBackward"],[data-icon="ArrowTurnForward"],[data-icon="CornerDownLeft"],[data-icon="CornerDownRight"],[data-icon="ExternalLink"],[data-icon="Maximize2"],[data-icon="Minimize2"],[data-icon="MoreHorizontal"],[data-icon="ListView"],[data-icon="LayoutList"],[data-icon="AlignLeft"],[data-icon="Home"],[data-icon="Plus"],[data-icon="Minus"],[data-icon="X"],[data-icon="ClosePluginPane"],[data-icon="CloseThreadPane"],[data-icon="Check"],[data-icon="Search"],[data-icon="ZoomIn"],[data-icon="ZoomOut"],[data-icon="Copy"],[data-icon="Edit"],[data-icon="EditFile"],[data-icon="Fork"],[data-icon="Pin"],[data-icon="PinOff"],[data-icon="RotateCcw"],[data-icon="Repeat"],[data-icon="Trash2"],[data-icon="Archive"],[data-icon="Download"],[data-icon="Paperclip"],[data-icon="Play"],[data-icon="Pause"],[data-icon="Mic"],[data-icon="Filter"],[data-icon="FilterHorizontal"],[data-icon="SlidersHorizontal"],[data-icon="TextWrap"],[data-icon="Link"],[data-icon="Eye"],[data-icon="EyeOff"],[data-icon="File"],[data-icon="FileText"],[data-icon="FileDiff"],[data-icon="Code"],[data-icon="Terminal"],[data-icon="ComputerTerminal01"],[data-icon="Folder"],[data-icon="Folder02"],[data-icon="FolderOpen"],[data-icon="FolderPlus"],[data-icon="FolderGit"],[data-icon="Laptop"],[data-icon="Globe"],[data-icon="Clock"],[data-icon="Calendar"],[data-icon="MessageSquare"],[data-icon="MessageSquarePlus"],[data-icon="MessageCirclePlus"],[data-icon="SideChat"],[data-icon="GitBranch"],[data-icon="Settings"],[data-icon="Plug02"],[data-icon="Zap"],[data-icon="Lock"],[data-icon="UserRound"],[data-icon="ChartColumn"],[data-icon="Info"],[data-icon="AlertCircle"],[data-icon="AlertTriangle"],[data-icon="CircleQuestion"],[data-icon="CircleCheck"],[data-icon="CircleX"],[data-icon="Loading"],[data-icon="Spinner"]) > * { display: none; }
+svg[data-icon="PanelLeft"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 9v6'/%3E%3C/svg%3E"); }
+svg[data-icon="PanelRight"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM17 9v6'/%3E%3C/svg%3E"); }
+svg[data-icon="PanelBottom"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM9 16.2h6'/%3E%3C/svg%3E"); }
+svg[data-icon="Columns2"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM12 4v16'/%3E%3C/svg%3E"); }
+svg[data-icon="Rows2"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM2.5 12h19'/%3E%3C/svg%3E"); }
+svg[data-icon="ChevronLeft"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.5 4.5 8 12l7.5 7.5'/%3E%3C/svg%3E"); }
+svg[data-icon="ChevronRight"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5.5l6.5 6.5L9 18.5'/%3E%3C/svg%3E"); }
+svg[data-icon="ChevronDown"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.8 9.2 12 15.4l6.2-6.2'/%3E%3C/svg%3E"); }
+svg[data-icon="ChevronUp"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.8 14.8 12 8.6l6.2 6.2'/%3E%3C/svg%3E"); }
+svg[data-icon="ChevronsDown"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6 6-6M6 12.5l6 6 6-6'/%3E%3C/svg%3E"); }
+svg[data-icon="ChevronsUp"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18l6-6 6 6M6 11.5l6-6 6 6'/%3E%3C/svg%3E"); }
+svg[data-icon="ArrowUp"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21V3.5M4.5 11 12 3.5l7.5 7.5'/%3E%3C/svg%3E"); }
+svg[data-icon="ArrowDown"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v17.5M4.5 13l7.5 7.5 7.5-7.5'/%3E%3C/svg%3E"); }
+svg[data-icon="ArrowLeft"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12H3.5M11 4.5 3.5 12l7.5 7.5'/%3E%3C/svg%3E"); }
+svg[data-icon="ArrowRight"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h17.5M13 4.5l7.5 7.5-7.5 7.5'/%3E%3C/svg%3E"); }
+svg[data-icon="ArrowUpRight"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 18.5 18.5 5.5M8.5 5.5h10v10'/%3E%3C/svg%3E"); }
+svg[data-icon="ArrowTurnBackward"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4 3 9l5 5M3 9h12.2a5.8 5.8 0 0 1 0 11.5H11'/%3E%3C/svg%3E"); }
+svg[data-icon="ArrowTurnForward"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4l5 5-5 5M21 9H8.8a5.8 5.8 0 0 0 0 11.5H13'/%3E%3C/svg%3E"); }
+svg[data-icon="CornerDownLeft"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 4v6.5a4 4 0 0 1-4 4H4M9 9.5l-5 5 5 5'/%3E%3C/svg%3E"); }
+svg[data-icon="CornerDownRight"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 4v6.5a4 4 0 0 0 4 4H20M15 9.5l5 5-5 5'/%3E%3C/svg%3E"); }
+svg[data-icon="ExternalLink"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3h7v7M21 3l-9.5 9.5M18.5 14v4.5A2.5 2.5 0 0 1 16 21H5.5A2.5 2.5 0 0 1 3 18.5V8a2.5 2.5 0 0 1 2.5-2.5H10'/%3E%3C/svg%3E"); }
+svg[data-icon="Maximize2"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 3H21v6.5M21 3l-7 7M9.5 21H3v-6.5M3 21l7-7'/%3E%3C/svg%3E"); }
+svg[data-icon="Minimize2"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 10H14V3.5M14 10l7-7M3.5 14H10v6.5M10 14l-7 7'/%3E%3C/svg%3E"); }
+svg[data-icon="MoreHorizontal"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 12a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0zM11.25 12a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0zM18.75 12a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0z'/%3E%3C/svg%3E"); }
+svg[data-icon="ListView"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.45 5.5a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM3.45 12a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM3.45 18.5a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM9 5.5h12.5M9 12h12.5M9 18.5h12.5'/%3E%3C/svg%3E"); }
+svg[data-icon="LayoutList"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.45 5.5a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM3.45 12a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM3.45 18.5a0.55 0.55 0 1 0 1.1 0a0.55 0.55 0 1 0 -1.1 0zM9 5.5h12.5M9 12h12.5M9 18.5h12.5'/%3E%3C/svg%3E"); }
+svg[data-icon="AlignLeft"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M3 12h12M3 18h15'/%3E%3C/svg%3E"); }
+svg[data-icon="Home"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.8 12 3l9 7.8V18a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18zM9.5 20.5V14h5v6.5'/%3E%3C/svg%3E"); }
+svg[data-icon="Plus"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8v18.4M2.8 12h18.4'/%3E%3C/svg%3E"); }
+svg[data-icon="Minus"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E"); }
+svg[data-icon="X"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 4.5l15 15M19.5 4.5l-15 15'/%3E%3C/svg%3E"); }
+svg[data-icon="ClosePluginPane"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 4.5l15 15M19.5 4.5l-15 15'/%3E%3C/svg%3E"); }
+svg[data-icon="CloseThreadPane"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 4.5l15 15M19.5 4.5l-15 15'/%3E%3C/svg%3E"); }
+svg[data-icon="Check"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 13.2 9.3 19 20.2 5'/%3E%3C/svg%3E"); }
+svg[data-icon="Search"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.7 10.5a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0 -15.6 0zM16.2 16.2l5.3 5.3'/%3E%3C/svg%3E"); }
+svg[data-icon="ZoomIn"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.7 10.5a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0 -15.6 0zM16.2 16.2l5.3 5.3M10.5 7.3v6.4M7.3 10.5h6.4'/%3E%3C/svg%3E"); }
+svg[data-icon="ZoomOut"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.7 10.5a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0 -15.6 0zM16.2 16.2l5.3 5.3M7.3 10.5h6.4'/%3E%3C/svg%3E"); }
+svg[data-icon="Copy"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 2.5h9a2.1 2.1 0 0 1 2.1 2.1v9a2.1 2.1 0 0 1-2.1 2.1h-9a2.1 2.1 0 0 1-2.1-2.1v-9a2.1 2.1 0 0 1 2.1-2.1zM15.7 8.3h3.7a2.1 2.1 0 0 1 2.1 2.1v9a2.1 2.1 0 0 1-2.1 2.1h-9a2.1 2.1 0 0 1-2.1-2.1v-3.7'/%3E%3C/svg%3E"); }
+svg[data-icon="Edit"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.4 3.7a2.8 2.8 0 0 1 4 0l.9.9a2.8 2.8 0 0 1 0 4L9.1 19.8a3 3 0 0 1-1.3.8l-4.4 1.2a.9.9 0 0 1-1.1-1.1l1.2-4.4a3 3 0 0 1 .8-1.3z'/%3E%3C/svg%3E"); }
+svg[data-icon="EditFile"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.4 3.7a2.8 2.8 0 0 1 4 0l.9.9a2.8 2.8 0 0 1 0 4L9.1 19.8a3 3 0 0 1-1.3.8l-4.4 1.2a.9.9 0 0 1-1.1-1.1l1.2-4.4a3 3 0 0 1 .8-1.3z'/%3E%3C/svg%3E"); }
+svg[data-icon="Fork"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12h8.2a2 2 0 0 0 1.4-.6L21 3.2M15.2 3h6v6M15 15.2l6 5.6M15.2 21h6v-6'/%3E%3C/svg%3E"); }
+svg[data-icon="Pin"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 3.2l6.1 6.1a1.3 1.3 0 0 1-.5 2.1l-3.6 1.3-.9 4.4a1.3 1.3 0 0 1-2.2.7L6.2 10.4a1.3 1.3 0 0 1 .7-2.2l4.4-.9 1.3-3.6a1.3 1.3 0 0 1 2.1-.5zM9.9 14.1l-7.1 7.1'/%3E%3C/svg%3E"); }
+svg[data-icon="PinOff"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 3.2l6.1 6.1a1.3 1.3 0 0 1-.5 2.1l-3.6 1.3-.9 4.4a1.3 1.3 0 0 1-2.2.7L6.2 10.4a1.3 1.3 0 0 1 .7-2.2l4.4-.9 1.3-3.6a1.3 1.3 0 0 1 2.1-.5zM9.9 14.1l-7.1 7.1M3 3l18 18'/%3E%3C/svg%3E"); }
+svg[data-icon="RotateCcw"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 3v6h6M3.6 9a9 9 0 1 1-.4 5.2'/%3E%3C/svg%3E"); }
+svg[data-icon="Repeat"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2.5 21 6.5l-4 4M3 11.5v-1a4 4 0 0 1 4-4h14M7 21.5l-4-4 4-4M21 12.5v1a4 4 0 0 1-4 4H3'/%3E%3C/svg%3E"); }
+svg[data-icon="Trash2"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8.5 6V4.6a2.1 2.1 0 0 1 2.1-2.1h2.8a2.1 2.1 0 0 1 2.1 2.1V6M5 6l.9 13.2a2.5 2.5 0 0 0 2.5 2.3h7.2a2.5 2.5 0 0 0 2.5-2.3L19 6M10 10.8v6M14 10.8v6'/%3E%3C/svg%3E"); }
+svg[data-icon="Archive"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4h19v4.6h-19zM4.2 8.6v9A2.4 2.4 0 0 0 6.6 20h10.8a2.4 2.4 0 0 0 2.4-2.4v-9M9.5 12.6h5'/%3E%3C/svg%3E"); }
+svg[data-icon="Download"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8v12.7M6 9.8l6 6 6-6M3 16.5V18a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-1.5'/%3E%3C/svg%3E"); }
+svg[data-icon="Paperclip"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 11.2l-8.7 8.7a5.6 5.6 0 0 1-7.9-7.9l9-9a3.7 3.7 0 0 1 5.3 5.3l-9 8.9a1.9 1.9 0 0 1-2.7-2.7l8.2-8.1'/%3E%3C/svg%3E"); }
+svg[data-icon="Play"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4.7v14.6a1.5 1.5 0 0 0 2.3 1.3l11.6-7.3a1.5 1.5 0 0 0 0-2.6L8.3 3.4A1.5 1.5 0 0 0 6 4.7z'/%3E%3C/svg%3E"); }
+svg[data-icon="Pause"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4v16M16 4v16'/%3E%3C/svg%3E"); }
+svg[data-icon="Mic"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5A3.8 3.8 0 0 1 15.8 6.3v4.4a3.8 3.8 0 0 1-7.6 0V6.3A3.8 3.8 0 0 1 12 2.5zM4.5 11a7.5 7.5 0 0 0 15 0M12 18.5v3'/%3E%3C/svg%3E"); }
+svg[data-icon="Filter"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.8 5.5h18.4M6.3 12h11.4M10 18.5h4'/%3E%3C/svg%3E"); }
+svg[data-icon="FilterHorizontal"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.8 5.5h18.4M6.3 12h11.4M10 18.5h4'/%3E%3C/svg%3E"); }
+svg[data-icon="SlidersHorizontal"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.8 7.2h9.7M18.4 7.2h2.8M2.8 16.8h2.8M11.5 16.8h9.7M12.5 7.2a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0zM5.699999999999999 16.8a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0z'/%3E%3C/svg%3E"); }
+svg[data-icon="TextWrap"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5.5h18M3 12h14.8a3.3 3.3 0 0 1 0 6.5H13M15.8 15.7 13 18.5l2.8 2.8M3 18.5h5'/%3E%3C/svg%3E"); }
+svg[data-icon="Link"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E"); }
+svg[data-icon="Eye"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM9.1 12a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0z'/%3E%3C/svg%3E"); }
+svg[data-icon="EyeOff"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM9.1 12a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0zM3.5 3.5l17 17'/%3E%3C/svg%3E"); }
+svg[data-icon="File"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 2.5h6.4a2 2 0 0 1 1.4.6l4.1 4.1a2 2 0 0 1 .6 1.4V19a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5zM13.5 2.7V7A1.5 1.5 0 0 0 15 8.5h4.3'/%3E%3C/svg%3E"); }
+svg[data-icon="FileText"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 2.5h6.4a2 2 0 0 1 1.4.6l4.1 4.1a2 2 0 0 1 .6 1.4V19a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5zM13.5 2.7V7A1.5 1.5 0 0 0 15 8.5h4.3M8.3 13h7.4M8.3 17h4.6'/%3E%3C/svg%3E"); }
+svg[data-icon="FileDiff"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM12 6.8v5.6M9.2 9.6h5.6M9.2 16.2h5.6'/%3E%3C/svg%3E"); }
+svg[data-icon="Code"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.2 7 2.3 12l4.9 5M16.8 7l4.9 5-4.9 5M14 4.5l-4 15'/%3E%3C/svg%3E"); }
+svg[data-icon="Terminal"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM6.8 9l3 3-3 3M12.5 15.2h4.7'/%3E%3C/svg%3E"); }
+svg[data-icon="ComputerTerminal01"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM6.8 9l3 3-3 3M12.5 15.2h4.7'/%3E%3C/svg%3E"); }
+svg[data-icon="Folder"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4.2a2 2 0 0 1 1.5.7l1.5 1.7a1 1 0 0 0 .8.4H19a2.5 2.5 0 0 1 2.5 2.5v8.2A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 5 4z'/%3E%3C/svg%3E"); }
+svg[data-icon="Folder02"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4.2a2 2 0 0 1 1.5.7l1.5 1.7a1 1 0 0 0 .8.4H19a2.5 2.5 0 0 1 2.5 2.5v8.2A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 5 4z'/%3E%3C/svg%3E"); }
+svg[data-icon="FolderOpen"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 17.5v-11A2.5 2.5 0 0 1 5 4h4.2a2 2 0 0 1 1.5.7l1.5 1.7a1 1 0 0 0 .8.4h5A2.5 2.5 0 0 1 20.5 9.3v1M2.5 17.5l2.2-5.7a2.4 2.4 0 0 1 2.3-1.5h13a1.8 1.8 0 0 1 1.6 2.5l-2 5.6a2.5 2.5 0 0 1-2.4 1.6H5a2.5 2.5 0 0 1-2.5-2.5z'/%3E%3C/svg%3E"); }
+svg[data-icon="FolderPlus"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4.2a2 2 0 0 1 1.5.7l1.5 1.7a1 1 0 0 0 .8.4H19a2.5 2.5 0 0 1 2.5 2.5v8.2A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 5 4zM12 10.3v6M9 13.3h6'/%3E%3C/svg%3E"); }
+svg[data-icon="FolderGit"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4.2a2 2 0 0 1 1.5.7l1.5 1.7a1 1 0 0 0 .8.4H19a2.5 2.5 0 0 1 2.5 2.5v8.2A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 5 4zM10.1 12.4a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM12 14.3V20'/%3E%3C/svg%3E"); }
+svg[data-icon="Laptop"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 5h11a2 2 0 0 1 2 2v7.5h-15V7a2 2 0 0 1 2-2zM2.5 14.5h19v2.7a1.8 1.8 0 0 1-1.8 1.8H4.3a1.8 1.8 0 0 1-1.8-1.8z'/%3E%3C/svg%3E"); }
+svg[data-icon="Globe"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM2.5 12h19M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z'/%3E%3C/svg%3E"); }
+svg[data-icon="Clock"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM12 6.5V12l3.6 1.8'/%3E%3C/svg%3E"); }
+svg[data-icon="Calendar"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4.5h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3v-10a3 3 0 0 1 3-3zM2.5 9.8h19M8 2.5v4M16 2.5v4'/%3E%3C/svg%3E"); }
+svg[data-icon="MessageSquare"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9.2 8.8 0 1 1-4 16.7L3 21l1.5-4.4A8.8 8.8 0 0 1 12 3z'/%3E%3C/svg%3E"); }
+svg[data-icon="MessageSquarePlus"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9.2 8.8 0 1 1-4 16.7L3 21l1.5-4.4A8.8 8.8 0 0 1 12 3zM12 8.4v6.8M8.6 11.8h6.8'/%3E%3C/svg%3E"); }
+svg[data-icon="MessageCirclePlus"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9.2 8.8 0 1 1-4 16.7L3 21l1.5-4.4A8.8 8.8 0 0 1 12 3zM12 8.4v6.8M8.6 11.8h6.8'/%3E%3C/svg%3E"); }
+svg[data-icon="SideChat"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.6 7.6A7.7 7.7 0 1 0 4.6 15l-1.9 2.8h5.6M20.4 18.9l1.4 2.4h-5a4.9 4.9 0 1 1 3.6-2.4z'/%3E%3C/svg%3E"); }
+svg[data-icon="GitBranch"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3v12M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM18 9a9 9 0 0 1-9 9'/%3E%3C/svg%3E"); }
+svg[data-icon="Settings"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.5.3a2 2 0 0 1-2 0l-.1-.1a2 2 0 0 0-2.7.7l-.3.4a2 2 0 0 0 .8 2.7l.1.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.1.1a2 2 0 0 0-.8 2.7l.3.4a2 2 0 0 0 2.7.7l.1-.1a2 2 0 0 1 2 0l.5.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.5-.3a2 2 0 0 1 2 0l.1.1a2 2 0 0 0 2.7-.7l.3-.4a2 2 0 0 0-.8-2.7l-.1-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.1-.1a2 2 0 0 0 .8-2.7l-.3-.4a2 2 0 0 0-2.7-.7l-.1.1a2 2 0 0 1-2 0l-.5-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2zM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z'/%3E%3C/svg%3E"); }
+svg[data-icon="Plug02"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.6 6.4l9 9-1.9 1.9a5.7 5.7 0 0 1-8 0l-1-1a5.7 5.7 0 0 1 0-8zM11.2 8.6l5.3-5.3M15.4 12.8l5.3-5.3M7 17l-4.5 4.5'/%3E%3C/svg%3E"); }
+svg[data-icon="Zap"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.6 2.5 4 13.8h7.2l-.8 7.7L20 10.2h-7.2z'/%3E%3C/svg%3E"); }
+svg[data-icon="Lock"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 10.5h11A2.5 2.5 0 0 1 20 13v6a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19v-6a2.5 2.5 0 0 1 2.5-2.5zM7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5'/%3E%3C/svg%3E"); }
+svg[data-icon="UserRound"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.2 7.8a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0 -9.6 0zM3.5 21.2a8.6 8.6 0 0 1 17 0'/%3E%3C/svg%3E"); }
+svg[data-icon="ChartColumn"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v15a3 3 0 0 0 3 3h15M8.5 16.5V12M13.2 16.5V7M18 16.5V10'/%3E%3C/svg%3E"); }
+svg[data-icon="Info"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM12 11v5.8M12 7.3v.1'/%3E%3C/svg%3E"); }
+svg[data-icon="AlertCircle"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM12 7v6M12 16.7v.1'/%3E%3C/svg%3E"); }
+svg[data-icon="AlertTriangle"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.2 3.9a2.1 2.1 0 0 1 3.6 0l7.8 13.5a2.1 2.1 0 0 1-1.8 3.1H4.2a2.1 2.1 0 0 1-1.8-3.1zM12 9v5M12 17v.1'/%3E%3C/svg%3E"); }
+svg[data-icon="CircleQuestion"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM9.2 9.4a2.9 2.9 0 0 1 5.6.8c0 2-2.8 2.4-2.8 4M12 17.2v.1'/%3E%3C/svg%3E"); }
+svg[data-icon="CircleCheck"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM7.6 12.6l3.1 3.2 5.7-7'/%3E%3C/svg%3E"); }
+svg[data-icon="CircleX"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM8.7 8.7l6.6 6.6M15.3 8.7l-6.6 6.6'/%3E%3C/svg%3E"); }
+svg[data-icon="Loading"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8A9.2 9.2 0 1 1 2.8 12'/%3E%3C/svg%3E"); }
+svg[data-icon="Spinner"] { --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8A9.2 9.2 0 1 1 2.8 12'/%3E%3C/svg%3E"); }
+}
+/* icons:end */
