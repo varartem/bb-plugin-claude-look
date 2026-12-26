@@ -41,7 +41,8 @@ test("each picks the right threads, under the names of their sections, and count
   const asking = await start(world, "Asking one", "Ask me");
   try {
     await filter(page, "Input").click();
-    await expect(row(page, "Asking one")).toBeVisible();
+    // The first thread of a bb also starts the agent, which takes its time on a busy machine.
+    await expect(row(page, "Asking one")).toBeVisible({ timeout: 15_000 });
     await expect(row(page, "Busy one")).toHaveCount(0);
     await filter(page, "Active").click();
     await expect(row(page, "Busy one")).toBeVisible();

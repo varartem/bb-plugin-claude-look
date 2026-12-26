@@ -11,6 +11,7 @@ import { watchPalette } from "./src/palette";
 import { guardSheets } from "./src/phone";
 import { watchQuestions } from "./src/questions";
 import { watchSidebar } from "./src/sidebar-peek";
+import { ToldThreads, watchTold } from "./src/told";
 import "./app.css";
 
 export default definePluginApp((app) => {
@@ -37,6 +38,7 @@ export default definePluginApp((app) => {
   registerMessageActions(app);
 
   app.slots.experimental_threadHeaderRow({ id: "commands", component: CommandRunner });
+  app.slots.experimental_threadHeaderRow({ id: "told", component: ToldThreads });
 
   app.contentScripts.register({
     id: "composer-line",
@@ -71,6 +73,11 @@ export default definePluginApp((app) => {
   app.contentScripts.register({
     id: "sidebar-peek",
     mount: ({ signal }) => watchSidebar(signal),
+  });
+
+  app.contentScripts.register({
+    id: "told",
+    mount: ({ signal }) => watchTold(signal),
   });
 
   app.contentScripts.register({

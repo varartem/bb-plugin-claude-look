@@ -19,8 +19,8 @@ export interface World extends Stand {
   rpc: (pluginId: string, method: string, input: unknown) => unknown;
   /** A thread that keeps working, with messages that wait for it. Gone after the test. */
   queue: (texts?: string[]) => Promise<string>;
-  /** A thread with this title and first message. Gone after the test. */
-  start: (title: string, prompt: string) => Promise<`thr_${string}`>;
+  /** A thread with this title and first message, or a child of another. Gone after the test. */
+  start: (title: string, prompt: string, parentThreadId?: string) => Promise<`thr_${string}`>;
   /** Puts folders of sections into the sidebar for one test. Without a list: Work with the section Work, and an empty one. */
   folders: (list?: { id: string; name: string; sections: string[] }[]) => void;
   /** Changes one of bb's own preferences for one test. */
@@ -107,9 +107,16 @@ export const test = base.extend<{ app: App; world: World; errors: string[]; cove
         await bb.sdk.plugins.enable({ pluginId: id });
         undo.push(() => bb.sdk.plugins.disable({ pluginId: id }));
       },
-      async start(title, prompt, providerId = "claude-code") {
-        const { id } = await bb.sdk.threads.spawn({ projectId: stand.project, environment: { type: "project-default" }, providerId, title, prompt } as never);
-        undo.push(() => bb.cli("thread", "delete", id, "--yes"));
+      async start(title, prompt, parentThreadId) {
+        const { id } = await bb.sdk.threads.spawn({ projectId: stand.project, environment: { type: "project-default" }, providerId: "claude-code", title, prompt, ...(parentThreadId ? { parentThreadId } : {}) } as never);
+        undo.push(() => {
+          try {
+            bb.cli("thread", "delete", id, "--yes", "--confirm-child-threads");
+          } catch (error) {
+            // The test itself may have deleted it.
+            if (!/404|not found/i.test(String(error))) throw error;
+          }
+        });
         return id as `thr_${string}`;
       },
       folders(list = [{ id: "job", name: "Job", sections: [stand.sections.work, stand.sections.empty].map((id) => `section:${id}`) }, { id: "ideas", name: "Ideas", sections: [] }]) {

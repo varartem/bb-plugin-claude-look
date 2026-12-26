@@ -474,6 +474,21 @@ desktop("message-folded", async (stage) => {
   await away(stage.page);
 }, true);
 
+desktop("told", async ({ page, app }) => {
+  await app.thread("lead");
+  await expect(page.locator(".cl-told-line")).toContainText("Worked for");
+});
+desktop("told-several", async ({ page, app }) => {
+  await app.thread("team");
+  await expect(page.locator(".cl-told-list time")).toHaveCount(1);
+}, true);
+desktop("told-open", async ({ page, app }) => {
+  await app.thread("team");
+  await page.locator(".cl-told-line > button").click();
+  await expect(page.locator(".cl-told-list time")).toHaveCount(3);
+  await page.locator(".cl-told-list > button").first().hover();
+}, true);
+
 /* ------------------------------------------------------------------ phone */
 
 const write = async ({ page, app }: Stage) => {
@@ -574,6 +589,17 @@ phone("message-long", writeMuch);
 phone("message-folded", async (stage) => {
   await writeMuch(stage);
   await fold(stage.page).tap();
+}, true);
+
+phone("told", async ({ page, app }) => {
+  await app.thread("lead");
+  await page.locator(".cl-told-line > button").tap();
+  await expect(page.locator(".cl-told-list time")).toHaveCount(1);
+});
+phone("told-open", async ({ page, app }) => {
+  await app.thread("team");
+  await page.locator(".cl-told-line > button").tap();
+  await expect(page.locator(".cl-told-list time")).toHaveCount(3);
 }, true);
 
 phone("queue", async ({ page, app, world }) => {

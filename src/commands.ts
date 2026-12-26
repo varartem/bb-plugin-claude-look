@@ -4,6 +4,7 @@ import {
   useSdk,
 } from "@get-bb/plugin-sdk/app";
 import { createElement, useEffect, useRef } from "react";
+import { nearestOf } from "./nearest";
 
 /**
  * A Run button for shell commands where nothing else gives them one: in opened
@@ -76,12 +77,7 @@ async function prompt(sdk: ReturnType<typeof useSdk>, terminalId: string) {
 type Run = (command: string) => Promise<void>;
 const runners = new Map<Element, Run>();
 
-/** Of the threads side by side, the one this block is in: they share the nearest box. */
-function runnerOf(block: Element): Run | undefined {
-  for (let box = block.parentElement; box; box = box.parentElement) {
-    for (const [place, run] of runners) if (box.contains(place)) return run;
-  }
-}
+const runnerOf = (block: Element) => nearestOf(block, runners)?.[1];
 
 /**
  * Nothing to see: it stands in the header of a thread, which is there for as

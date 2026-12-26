@@ -413,6 +413,27 @@ body {
   padding-left: 14px;
 }
 
+/* A message of bb about threads that finished, and the work that follows it: both
+   are announced to src/told.tsx, which draws them as one line. */
+@keyframes cl-told-shown {
+  from {
+    outline-color: transparent;
+  }
+}
+[data-timeline-row-id*=":user-seed:"] .group\/timeline-row,
+[data-timeline-row-id*=":turn"] .group\/timeline-row {
+  animation: cl-told-shown 1ms;
+}
+[data-cl-told=""] > :first-child,
+[data-cl-told="work"] > div > .group\/timeline-row {
+  display: none;
+}
+/* What is left of the second is its steps, once they are open. */
+[data-timeline-items] > [data-cl-told="work"] {
+  margin-top: -8px;
+  padding-block: 0;
+}
+
 /* Thinking. */
 [data-timeline-row-id] .border-border-seam:has(> [data-markdown-preview].text-muted-foreground) {
   margin-inline: 0;

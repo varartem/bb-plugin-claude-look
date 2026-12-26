@@ -158,6 +158,11 @@ It has two lines.
 print("not a shell command")
 \`\`\``;
 
+/** As long as reports are: it begins with the outcome, and goes on for several screens. */
+export const REPORT = `**No blockers.** Two small remarks: old orders may still be [announced as new](docs/guide.md), and a comment in \`orders.py\` says more than is true.
+
+${["The problem", "What was done", "How it was checked", "What was not checked"].map((title) => `### ${title}\n\n${"Orders that were copied from the old shop have no record of their first sale, so they looked new to the robot. ".repeat(9)}`).join("\n\n")}`;
+
 const steps = (key: Key): ThreadDelta[] => [
   ...think(key("think"), "**Looking for the shared state**\n\nThe test passes alone and fails in parallel, so something is shared."),
   ...command(key("run"), "pytest tests/checkout -n 4", "1 failed, 23 passed in 4.21s\n", 1),
@@ -187,6 +192,11 @@ export function scriptFor(text: string, key: Key, env: Record<string, string>): 
   if (starts("Ask three things")) return { steps: ["ask-three", say(key("say"), "Then I know enough.")], used: 9_000 };
   if (starts("Ask me")) return { steps: ["ask", say(key("say"), "Then PostgreSQL it is.")], used: 9_000 };
   if (starts("Which effort")) return { steps: [say(key("say"), `effort: ${env.CLAUDE_CODE_EFFORT_LEVEL ?? "unset"}`)], used: 5_000 };
+  // Those of one parent end one after another, so that bb tells of them in the same order every time.
+  if (starts("Review")) return { steps: [read(key("read"), "/work/shop/orders.py"), starts("Review last") ? WORK_MS + 900 : WORK_MS, say(key("say"), REPORT)], used: 40_000 };
+  if (starts("Break off")) return { steps: [WORK_MS + 450, [{ kind: "provider.error", message: "The quota of the provider is used up until 21:40.", settlesTurn: true } as ThreadDelta]], used: 5_000 };
+  // What bb tells a thread whose child has finished.
+  if (starts("[bb system]")) return { steps: [command(key("run"), "git log --oneline -3", "62d910a Start\n"), WORK_MS, say(key("say"), "Everybody is done, and **nothing blocks the release**.\n\n- One small remark is left\n- The tests are green")], used: 21_000 };
   if (starts("Fail")) {
     return { steps: [[{ kind: "provider.error", message: "The connection was lost.", settlesTurn: true } as ThreadDelta]], used: 5_000 };
   }

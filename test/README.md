@@ -125,3 +125,4 @@ npm run test:coverage          # какие функции и правила CSS
 | Поле бесконечно прыгает между одной строкой и двумя | `markdown-composer` › a line that just does not fit; `composer` › whatever stands beside the text |
 | Стрелка сворачивания вплотную к скроллбару | `composer-fold` › the arrow is there only while the box is taller |
 | Опросник: галочка тоньше, чем в Claude, серая подложка у выбранных вариантов | `questions` › a chosen one of several has a bold check mark and no ground |
+| Уведомление о сабтреде говорит одно и то же дважды, большой отчёт, три сабтреда одной цитатой, стрелка справа | `told`; `told.phone`; `unit/told` |

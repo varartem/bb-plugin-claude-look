@@ -53,8 +53,8 @@ describe("rules that keep typing and scrolling fast", () => {
     expect(withHas.length).toBeLessThanOrEqual(15);
   });
   it("does not grow", () => {
-    expect(theme.length, "themes/claude.css").toBeLessThanOrEqual(145_100);
-    expect(app.length, "app.css").toBeLessThanOrEqual(32_600);
+    expect(theme.length, "themes/claude.css").toBeLessThanOrEqual(145_700);
+    expect(app.length, "app.css").toBeLessThanOrEqual(35_800);
   });
   it("watches the page only where that was decided", () => {
     const observers = sources.flatMap(([name, text]) => [...text.matchAll(/new (MutationObserver|ResizeObserver|IntersectionObserver)/g)].map(([, kind]) => `${name}: ${kind}`));
@@ -68,6 +68,7 @@ describe("rules that keep typing and scrolling fast", () => {
       "outline.ts: MutationObserver",
       "questions.ts: MutationObserver",
       "thread-lists.tsx: IntersectionObserver",
+      "told.tsx: MutationObserver",
     ]);
     expect(code).not.toMatch(/observe\((document\.body|document\.documentElement|document)\b/);
   });
@@ -146,9 +147,9 @@ describe("rules that keep opening threads and scrolling fast", () => {
 describe("animations that announce elements to the scripts", () => {
   const announced = [...new Set([...code.matchAll(/"(cl-[a-z-]+)"/g)].map(([, name]) => name))].filter((name) => new RegExp(`@keyframes ${name} `).test(theme + app));
 
-  it("has all ten", () =>
+  it("has all eleven", () =>
     expect(announced.sort()).toEqual([
-      "cl-code-shown", "cl-composer-mounted", "cl-context-card", "cl-group-mounted", "cl-list-mounted", "cl-md-opened", "cl-palette-shown", "cl-path-shown", "cl-question-shown", "cl-sidebar-collapsed",
+      "cl-code-shown", "cl-composer-mounted", "cl-context-card", "cl-group-mounted", "cl-list-mounted", "cl-md-opened", "cl-palette-shown", "cl-path-shown", "cl-question-shown", "cl-sidebar-collapsed", "cl-told-shown",
     ]));
   it.each(announced)("%s is used, lasts 1ms and changes nothing one can see", (name) => {
     const css = theme + app;

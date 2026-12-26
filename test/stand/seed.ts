@@ -20,7 +20,8 @@ export interface Stand {
 export type ThreadName =
   | "rich" | "commands" | "long" | "short" | "image" | "codex" | "page" | "ultracode" | "full"
   | "running" | "waiting" | "failed" | "pinned" | "section"
-  | "parent" | "child" | "grandchild" | "deepest" | "sibling" | "filling";
+  | "parent" | "child" | "grandchild" | "deepest" | "sibling" | "filling"
+  | "lead" | "team";
 
 const GUIDE = `# Ports in tests
 
@@ -182,6 +183,23 @@ async function fill(bb: Bb, root: string, plugin: string): Promise<Stand> {
   await add("waiting", "Choose a database", "Ask me", { settles: false });
   await add("running", "Search for the leak", "Keep working", { settles: false });
   await add("rich", "Fix the flaky checkout test", "Fix the flaky checkout test. Start with `conftest.py` and explain **why** it fails.");
+  // Two whose children have finished: one child, and three at once. Hidden, so that the sidebar stays as it is.
+  const hidden = (title: string, prompt: string, parentThreadId?: string) =>
+    sdk.threads.spawn({ projectId: project, environment: { type: "project-default" }, providerId: "claude-code", model: "opus", reasoningLevel: "high", title, prompt, visibility: "hidden", ...(parentThreadId ? { parentThreadId } : {}) } as never) as Promise<{ id: string }>;
+  const family = async (title: string, children: [string, string][]) => {
+    const { id } = await hidden(title, "ok");
+    await sdk.threads.wait({ threadId: id, status: "idle", timeoutMs: 20_000 });
+    await Promise.all(children.map(([name, prompt]) => hidden(name, prompt, id)));
+    for (let tries = 0; ; tries += 1) {
+      const { rows } = await sdk.threads.timeline({ threadId: id });
+      const last = rows.at(-1);
+      if (last?.kind === "conversation" && last.role === "assistant" && rows.some((row) => row.kind === "conversation" && row.role === "user" && row.initiator === "system")) return id;
+      if (tries > 100) throw new Error(`${title} was not told of its children`);
+      await new Promise((done) => setTimeout(done, 200));
+    }
+  };
+  const families = Promise.all([family("Lead a review", [["Reviewer 1", "Review it"]]), family("Lead a team", [["Reviewer 1", "Review it"], ["Reviewer 2", "Break off"], ["Developer", "Review last"]])]);
+  [threads.lead, threads.team] = await families;
   await Promise.all(settling);
   // Opening an unread thread marks it read, and later pictures would differ. One stays unread.
   for (const [name, threadId] of Object.entries(threads)) if (name !== "pinned") await sdk.threads.markRead({ threadId });

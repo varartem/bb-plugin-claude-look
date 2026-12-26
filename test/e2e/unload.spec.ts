@@ -38,3 +38,19 @@ test("switched on in an open thread it dresses what is already there", async ({ 
   await expect(page.locator(".cl-run").first()).toBeVisible({ timeout: 8_000 });
   void app;
 });
+
+test("what bb tells of finished threads goes back to its own look", async ({ page, app, world }) => {
+  await app.thread("team");
+  await expect(page.locator(".cl-told")).toHaveCount(1);
+  try {
+    await world.bb.sdk.plugins.disable({ pluginId: "claude-look" });
+    for (const left of [".cl-told", "[data-cl-told]"]) await expect(page.locator(left), left).toHaveCount(0, { timeout: 8_000 });
+    await expect(page.getByText("3 threads updated")).toBeVisible();
+    await expect(page.getByText(/^Worked for/).first()).toBeVisible();
+  } finally {
+    await world.bb.sdk.plugins.enable({ pluginId: "claude-look" });
+    world.bb.cli("theme", "set", "plugin:claude-look:claude");
+  }
+  await expect(page.locator(".cl-told"), "rows that were there before the plugin are drawn as well").toHaveCount(1, { timeout: 8_000 });
+  await expect(page.getByText("3 threads updated")).toBeHidden();
+});

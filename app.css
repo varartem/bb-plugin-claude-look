@@ -1254,6 +1254,114 @@
   }
 }
 
+/* ------------------------------------------------------ threads that finished */
+
+.cl-told {
+  color: var(--subtle-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+/* As in the rest of the chat, "Worked for" shows its arrow under the pointer. */
+@media (min-width: 768px) {
+  .cl-told-line > span .cl-told-chevron {
+    opacity: 0;
+  }
+  .cl-told-line > span button:is(:hover, :focus-visible, [aria-expanded="true"]) .cl-told-chevron {
+    opacity: 0.7;
+  }
+}
+.cl-told button {
+  text-align: left;
+}
+.cl-told-line button:hover,
+.cl-told-line > button[aria-expanded="true"] {
+  color: var(--foreground);
+}
+.cl-told-line > span {
+  white-space: nowrap;
+}
+.cl-told [data-outcome="failed"] {
+  color: var(--destructive-text);
+}
+.cl-told-chevron {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 4px;
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.7;
+  transition: rotate 0.15s;
+  vertical-align: -1px;
+}
+[aria-expanded="true"] > .cl-told-chevron {
+  rotate: 90deg;
+}
+/* The name, two lines, and the time the thread worked. */
+.cl-told-list {
+  display: grid;
+  grid-template-columns: fit-content(180px) minmax(0, 1fr) max-content;
+  margin: 4px -10px 6px;
+}
+.cl-told-list[data-one] {
+  grid-template-columns: minmax(0, 1fr) max-content;
+}
+.cl-told-list > button {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+  column-gap: 14px;
+  padding: 7px 10px;
+  border-radius: 10px;
+}
+.cl-told-list > button:enabled:hover {
+  background: var(--cl-hover, var(--accent));
+}
+.cl-told-list strong {
+  color: var(--foreground);
+  font-weight: 435;
+  overflow-wrap: anywhere;
+}
+.cl-told-list span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.cl-told-list time {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767px) {
+  .cl-told {
+    padding-inline: 8px;
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+  }
+  /* Rows of a phone are clipped at their sides, so nothing may stand out. */
+  .cl-told-list,
+  .cl-told-list[data-one] {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    margin-inline: 0;
+  }
+  .cl-told-list > button {
+    padding-inline: 0;
+    border-radius: 0;
+  }
+  .cl-told-list > button:enabled:hover {
+    background: none;
+  }
+  .cl-told-list > button:active {
+    opacity: 0.6;
+  }
+  .cl-told-list:not([data-one]) span {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
 /* --------------------------------------------------------------- greeting */
 
 /* Zero height: it hangs above the composer and cannot push it around.
