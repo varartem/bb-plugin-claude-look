@@ -119,6 +119,8 @@ bb plugin reload claude-look
 
 ## Тесты
 
+Любое изменение логики или внешнего вида закрепляется тестом, правила в [AGENTS.md](AGENTS.md).
+
 ```bash
 npm test                       # логика и браузер
 npm run test:pixels -- main    # попиксельно сравнить рабочую копию с другой версией

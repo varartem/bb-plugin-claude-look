@@ -66,6 +66,7 @@ npm run test:coverage          # какие функции и правила CSS
 | Жалоба | Тест |
 | --- | --- |
 | Ширина таблиц и вставок не совпадает с чатом | `chat` › the column, tables |
+| Синяя полоска у цитаты в сообщении и в поле ввода | `chat` › a quote, the quote in the message box; `markdown-composer` › a quote; `files` › a quote |
 | Серая рамка окна bb | `window` › has no frame |
 | Открытие тредов и прокрутка медленнее, чем в чистом bb | `unit/theme` › rules that keep opening threads and scrolling fast; `speed` |
 | Не те иконки, не те размеры в верхней строке | `home-menus` › every icon, the header; `window` › the title bar; `unit/theme` › icons |
