@@ -265,12 +265,12 @@ body {
 @media (min-width: 768px) {
   /* The transcript and the composer share one column. The Fonts plugin pins
      the same wrappers with !important, hence the !important here. */
-  [data-thread-window] [data-page-scroll-viewport] [class~="max-w-[760px]"],
+  [data-thread-window] [data-page-scroll-viewport] .max-w-\[760px\],
   [data-thread-window] [data-scroll-footer] .chat-prompt-box {
     max-width: var(--cl-chat-width) !important;
     --md-content-w: 100% !important;
   }
-  [data-thread-window] [data-page-scroll-viewport] [class~="max-w-[760px]"]:not(.chat-prompt-box) {
+  [data-thread-window] [data-page-scroll-viewport] .max-w-\[760px\]:not(.chat-prompt-box) {
     padding-inline: 20px;
   }
   /* bb insets text 8px from user messages. Here everything shares one edge. */
@@ -278,7 +278,7 @@ body {
   [data-thread-window] .group\/timeline-row > .px-2,
   [data-timeline-row-id] .group\/timeline-row + div > .overflow-hidden > .px-2,
   [data-timeline-row-id] > .text-muted-foreground > .px-2,
-  [data-timeline-row-id] [class*="before:bg-border-seam"] .group\/message.px-2,
+  [data-timeline-row-id] .before\:bg-border-seam .group\/message.px-2,
   [data-thread-window] [data-page-scroll-viewport] .px-2.min-h-7.text-muted-foreground {
     padding-inline: 0;
   }
@@ -394,14 +394,14 @@ body {
 
 /* Opened steps sit on the same edge as the chat. No rule beside them: the
    grey text already sets them apart, and only deeper levels step in. */
-[data-timeline-row-id] [class*="before:bg-border-seam"] {
+[data-timeline-row-id] .before\:bg-border-seam {
   margin-block: 8px;
   padding-inline: 0;
 }
-[data-timeline-row-id] [class*="before:bg-border-seam"]::before {
+[data-timeline-row-id] .before\:bg-border-seam::before {
   content: none;
 }
-[data-timeline-row-id] [class*="before:bg-border-seam"] [class*="before:bg-border-seam"] {
+[data-timeline-row-id] .before\:bg-border-seam .before\:bg-border-seam {
   margin-block: 4px;
   padding-left: 14px;
 }
@@ -609,9 +609,10 @@ body {
       height: 1.25rem;
     }
     /* As text, a long line flows around it. As a box, it would go below. */
-    .sh__line {
-      display: inline;
-    }
+    --cl-code-line: inline;
+  }
+  .sh__line {
+    display: var(--cl-code-line, inline-block);
   }
 }
 
@@ -1011,7 +1012,7 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
     pointer-events: auto;
   }
   [data-follow-up-composer-footer] > :first-child,
-  [data-new-thread-footer] > :first-child > :not([data-promptbox-project-control]),
+  [data-new-thread-footer] > .flex-1 > :not([data-promptbox-project-control]),
   :is([data-follow-up-composer-footer], [data-new-thread-footer]) button[aria-label="Permission mode"] {
     display: none;
   }
@@ -1087,7 +1088,7 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
     outline-color: transparent;
   }
 }
-[class~="@container/context-window"] {
+.\@container\/context-window {
   animation: cl-context-card 1ms;
 
   &,
@@ -1106,10 +1107,10 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
   background: var(--state-hover);
 }
 @media (min-width: 768px) {
-  [data-radix-popper-content-wrapper] > [role="dialog"]:has(> [class~="@container/context-window"]) {
+  [data-radix-popper-content-wrapper] > [role="dialog"]:has(> .\@container\/context-window) {
     border-radius: 14px;
   }
-  [role="dialog"] > [class~="@container/context-window"] {
+  [role="dialog"] > .\@container\/context-window {
     min-width: 272px;
     padding: 12px 14px;
     border-color: var(--cl-popover-ring);
@@ -1198,13 +1199,18 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
   color: var(--subtle-foreground);
   font-size: 0.8125rem;
 }
-[data-queued-messages-mode="collapsed"] + [data-queued-messages-scroll-frame],
-[data-queued-messages-scroll-frame] + div {
-  display: none;
-}
 [data-queued-messages-scroll-frame] {
   display: flex;
   flex-direction: column;
+
+  &[aria-hidden="true"] {
+    display: none;
+  }
+}
+/* The strip that folds it. Not as "+ div": that makes Chrome ask every div on
+   the page about its neighbours, and laying out messages costs twice as much. */
+[aria-label="Queued messages"] > .shrink-0:not(header) {
+  display: none;
 }
 [data-queued-messages-scroll] {
   height: auto;
@@ -1429,7 +1435,7 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
   background: none;
 
   /* One row: the path, then the view switch, then the file's buttons. */
-  > :first-child {
+  > .flex-1 {
     display: contents;
 
     > span:first-child {
@@ -1608,7 +1614,7 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
     background-color: var(--canvas);
   }
 
-  ::highlight(cl-folder) {
+  [aria-label="Copy file path"] span::highlight(cl-folder) {
     color: var(--muted-foreground);
   }
 
@@ -1731,8 +1737,10 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
     height: var(--bb-sidebar-row-height);
     border-radius: 8px;
   }
-  [data-sidebar="panel"] .space-y-px > * + * {
-    margin-top: 2px;
+  [data-sidebar="panel"] .space-y-px {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
   }
   [data-sidebar="panel"] [data-sidebar-rename-row].group\/thread-row:not(.bb-sidebar-selected-row):hover {
     background: var(--cl-hover);
@@ -2203,8 +2211,10 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
   animation-duration: 1ms;
 }
 
-/* Model picker: providers as a segmented row, one list, one calm surface. */
-[data-radix-popper-content-wrapper] > [role="dialog"]:has(> [aria-label="Providers"]) {
+/* bb's own model picker: providers as a segmented row, one list, one calm
+   surface. Known by its width: a :has() with anything after it, or a sibling
+   of something named, restyles the whole page when a thread is opened. */
+[data-radix-popper-content-wrapper] > [role="dialog"].min-w-64.max-w-80 {
   min-width: 264px;
   margin-right: 8px;
   padding: 6px;
@@ -2227,22 +2237,23 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
   background: var(--popover);
   box-shadow: var(--shadow-sm);
 }
-[role="dialog"] > [aria-label="Providers"] ~ div {
+[role="dialog"].min-w-64.max-w-80 > div:not([role="group"]) {
   padding-inline: 0;
   border: 0;
   background: none;
-}
-[role="dialog"] > [aria-label="Providers"] ~ div [role="listbox"] {
-  padding-inline: 0;
-}
-[role="dialog"] > [aria-label="Providers"] ~ div .sticky {
-  background: var(--popover);
-  color: var(--subtle-foreground);
-  font-weight: 380;
-}
-[role="dialog"] > [aria-label="Providers"] ~ div [role="option"],
-[role="dialog"] > [aria-label="Providers"] ~ div [role="listbox"] > button {
-  font-size: 0.8125rem;
+
+  [role="listbox"] {
+    padding-inline: 0;
+  }
+  .sticky {
+    background: var(--popover);
+    color: var(--subtle-foreground);
+    font-weight: 380;
+  }
+  [role="option"],
+  [role="listbox"] > button {
+    font-size: 0.8125rem;
+  }
 }
 
 /* ------------------------------------------------------------------ phone */
@@ -2382,7 +2393,7 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
 
   /* Below it only the project and the numbers. */
   [data-follow-up-composer-footer] > :first-child,
-  [data-new-thread-footer] > :first-child > :not([data-promptbox-project-control]),
+  [data-new-thread-footer] > .flex-1 > :not([data-promptbox-project-control]),
   [data-new-thread-footer] > :last-child:not(:first-child),
   [data-follow-up-composer-footer] button[aria-label="Permission mode"] {
     display: none;

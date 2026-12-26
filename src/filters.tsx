@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 const MOUNTED = "cl-filters-mounted";
 const SOURCE = ".project-section-filters__controls";
+/** What app.css hides: the originals, once their copies are drawn. */
+const MIRRORED = "data-cl-mirrored";
 
 interface Filter {
   label: string;
@@ -27,7 +29,7 @@ const read = (source: Element): Filter[] =>
  * the list and presses the originals, which app.css hides. It draws nothing
  * without that plugin. app.css announces the originals with a 1ms animation.
  */
-export function Filters() {
+export function Filters({ host }: { host: HTMLElement }) {
   const [filters, setFilters] = useState<Filter[]>([]);
   const source = useRef<Element | null>(null);
 
@@ -55,7 +57,19 @@ export function Filters() {
     };
   }, []);
 
-  if (filters.length === 0) return null;
+  // Marks, not :has() or :empty: those restyle the whole sidebar whenever a thread is opened.
+  const isShown = filters.length > 0;
+  const hidden = useRef<Element | null>(null);
+  useLayoutEffect(() => {
+    const original = (isShown && source.current?.closest(".project-section-filters")?.parentElement) || null;
+    if (hidden.current !== original) hidden.current?.removeAttribute(MIRRORED);
+    original?.setAttribute(MIRRORED, "");
+    hidden.current = original;
+    host.toggleAttribute("data-on", isShown);
+  });
+  useLayoutEffect(() => () => hidden.current?.removeAttribute(MIRRORED), []);
+
+  if (!isShown) return null;
   return (
     <div role="group" aria-label="Thread filters">
       {filters.map(({ label, count, title, isOn }, index) => (

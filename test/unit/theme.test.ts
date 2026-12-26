@@ -71,6 +71,76 @@ describe("rules that keep typing and scrolling fast", () => {
   });
 });
 
+/**
+ * Selectors that are cheap to match and yet slow everything down: each of them
+ * once made opening a thread or scrolling a long one twice as expensive.
+ * Chrome cannot tell what they are about, so it looks at half of the page.
+ */
+describe("rules that keep opening threads and scrolling fast", () => {
+  /** What a page is full of, or anything at all. */
+  const COMMON = /^(\*|a|button|code|div|i|img|li|ol|p|path|span|svg|td|ul)?(:|$)/;
+  /** The parts of a selector with what stands before each: "", " ", ">", "+" or "~". */
+  const partsOf = (selector: string) => {
+    const parts: { before: string; text: string }[] = [];
+    let depth = 0;
+    let before = "";
+    let text = "";
+    for (const char of `${selector.replace(/\s+/g, " ").replace(/ ?([>+~]) ?(?![^([]*[)\]])/g, "$1").trim()} `) {
+      if (char === "(" || char === "[") depth += 1;
+      if (char === ")" || char === "]") depth -= 1;
+      if (depth > 0 || !" >+~".includes(char)) text += char;
+      else {
+        if (text) parts.push({ before, text });
+        text = "";
+        before = char;
+      }
+    }
+    return parts;
+  };
+  /** Selectors in full: a nested one with its parents, a list one by one. */
+  const all = rules.flatMap(({ rule }) => {
+    const split = (list: string) => postcss.list.comma(list);
+    let found = split(rule.selector);
+    for (let up = rule.parent; up && up.type === "rule"; up = up.parent as never) {
+      found = split((up as Rule).selector).flatMap((parent) => found.map((own) => (own.includes("&") ? own.replaceAll("&", parent) : `${parent} ${own}`)));
+    }
+    return found.map((selector) => ({ selector, parts: partsOf(selector) }));
+  });
+
+  it("reads selectors the way it should", () => {
+    expect(partsOf('a[b="c d"] > .e:is(.f .g, h)+i  j')).toEqual([
+      { before: "", text: 'a[b="c d"]' },
+      { before: ">", text: ".e:is(.f .g, h)" },
+      { before: "+", text: "i" },
+      { before: " ", text: "j" },
+    ]);
+    expect(all.length).toBeGreaterThan(700);
+  });
+  it("looks into the class attribute only at its end", () => {
+    // Otherwise every change of a class restyles what is inside: \.name\:with-colon is the way.
+    for (const { selector, parts } of all) expect(parts.slice(0, -1).some(({ text }) => /\[class[~*^$|]?=/.test(text)), selector).toBe(false);
+  });
+  it("names what follows a sibling", () => {
+    // "+ div" makes Chrome ask every div of the page about its neighbours.
+    for (const { selector, parts } of all) {
+      const { before, text } = parts.at(-1)!;
+      if (before === "+" || before === "~") expect(text, selector).not.toMatch(COMMON);
+      expect(selector).not.toMatch(/\*\s*[+~]/);
+    }
+  });
+  it("puts nothing after :has() but the sidebar and the menu of a message", () => {
+    const after = all.filter(({ parts }) => parts.slice(0, -1).some(({ text }) => text.includes(":has("))).map(({ parts }) => parts.at(-1)?.text.replace(/:has\(.*/, ""));
+    expect([...new Set(after)].sort()).toEqual(['[data-sidebar="panel"]', '[role="menuitem"]']);
+  });
+  it("asks :has() only about small things", () => {
+    // Around the whole sidebar it cost 20ms on every opened thread.
+    for (const { selector, parts } of all) for (const { text } of parts) if (text.includes(":has(")) expect(text, selector).not.toMatch(/app-sidebar-body|data-thread-window|data-page-scroll-viewport|^main|^body/);
+  });
+  it("ties highlights to a place", () => {
+    for (const { selector } of all) if (selector.includes("::highlight(")) expect(selector).toMatch(/\S::highlight\(/);
+  });
+});
+
 describe("animations that announce elements to the scripts", () => {
   const announced = [...new Set([...code.matchAll(/"(cl-[a-z-]+)"/g)].map(([, name]) => name))].filter((name) => new RegExp(`@keyframes ${name} `).test(theme + app));
 

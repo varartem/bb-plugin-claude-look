@@ -545,7 +545,7 @@
 .project-section-filters__controls {
   animation: cl-filters-mounted 1ms;
 }
-[data-testid="app-sidebar-body"]:has(.cl-filters > div) > div:has(> .project-section-filters) {
+[data-testid="app-sidebar-body"] > [data-cl-mirrored] {
   position: absolute;
   height: 0;
   overflow: hidden;
@@ -564,14 +564,14 @@
 .cl-filters:empty {
   display: none;
 }
-.cl-filters:not(:empty) ~ * [data-sidebar-sticky-stack] {
+.cl-filters[data-on] ~ div [data-sidebar-sticky-stack] {
   --bb-sidebar-sticky-stack-padding-top: 44px;
 }
 /* With a filter on, the folders plugin shows a list of its own instead. */
-.cl-filters:not(:empty) ~ * > .project-section-filters__results {
+.cl-filters[data-on] ~ div > .project-section-filters__results {
   padding-top: var(--cl-filters-room, 44px);
 }
-.cl-filters:not(:empty) ~ * > .project-section-filters__results h3 {
+.cl-filters[data-on] ~ div > .project-section-filters__results h3 {
   top: calc(var(--cl-filters-room, 44px) - 4px);
 }
 .cl-filters > div {
@@ -614,7 +614,7 @@
 
 /* Settings and updates are rows now. bb's footer goes, unless another plugin
    has something in it; then only the doubles go. */
-[data-testid="app-sidebar-body"]:has(.cl-nav) > [data-sidebar="footer"] {
+[data-cl-rows] > [data-sidebar="footer"] {
   &:not(:has([data-footer-item]:not([data-footer-item="builtin:settings"], [data-footer-item^="plugin:bb--provider-usage/"]))) {
     display: none;
   }
@@ -881,10 +881,10 @@
   .cl-filters {
     --cl-filters: 48px;
   }
-  .cl-filters:not(:empty) ~ * {
+  [data-cl-rows] {
     --cl-filters-room: 52px;
   }
-  .cl-filters:not(:empty) ~ * [data-sidebar-sticky-stack] {
+  .cl-filters[data-on] ~ div [data-sidebar-sticky-stack] {
     --bb-sidebar-sticky-stack-padding-top: 52px;
   }
   .cl-filters > div {

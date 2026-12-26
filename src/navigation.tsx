@@ -100,7 +100,7 @@ const UPDATE = '[data-testid="sidebar-update-button"]';
 function useUpdate(): { label: string; isBusy: boolean } | null {
   const [update, setUpdate] = useState<{ label: string; isBusy: boolean } | null>(null);
   useLayoutEffect(() => {
-    const footer = document.querySelector('[data-testid="app-sidebar-body"] > [data-sidebar="footer"]');
+    const footer = document.querySelector(`${BODY} > [data-sidebar="footer"]`);
     if (!footer) return;
     const read = () => {
       const button = footer.querySelector<HTMLElement>(UPDATE);
@@ -335,7 +335,10 @@ function More(arrangement: Arrangement) {
 }
 
 const LIST_MOUNTED = "cl-list-mounted";
-const LIST = '[data-testid="app-sidebar-body"] > [data-sidebar="content"]';
+const BODY = '[data-testid="app-sidebar-body"]';
+const LIST = `${BODY} > [data-sidebar="content"]`;
+/** Marks bb's sidebar while the rows are in it. app.css hides its footer by that. */
+const WITH_ROWS = "data-cl-rows";
 
 /**
  * A place for the rows at the top of the thread list's scroll area, so they
@@ -352,12 +355,16 @@ function useListTop() {
     rows.className = "cl-nav-top";
     filters.className = "cl-filters";
     let list: HTMLElement | null = null;
+    let body: HTMLElement | null = null;
 
     const settle = () => {
       const found = document.querySelector<HTMLElement>(LIST);
       if (found === list && rows.isConnected) return;
       list = found;
       list?.prepend(rows, filters);
+      body?.removeAttribute(WITH_ROWS);
+      body = list?.parentElement ?? null;
+      body?.setAttribute(WITH_ROWS, "");
       setHosts(list ? { rows, filters } : null);
     };
     const onAnimation = (event: AnimationEvent) => {
@@ -368,6 +375,7 @@ function useListTop() {
     document.addEventListener("animationstart", onAnimation, true);
     return () => {
       document.removeEventListener("animationstart", onAnimation, true);
+      body?.removeAttribute(WITH_ROWS);
       rows.remove();
       filters.remove();
     };
@@ -400,7 +408,7 @@ export function NavigationRows() {
   return hosts ? (
     <>
       {createPortal(list, hosts.rows)}
-      {createPortal(<Filters />, hosts.filters)}
+      {createPortal(<Filters host={hosts.filters} />, hosts.filters)}
     </>
   ) : (
     list
