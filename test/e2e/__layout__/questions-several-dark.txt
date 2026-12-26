@@ -1,0 +1,46 @@
+body @ 0,0 1440x900 · bg rgb(25, 25, 25)
+div @ 0,0 320x900 · after "" 1pxx900px bg rgb(43, 43, 43)
+div @ 0,0 320x900 · bg rgb(31, 31, 31)
+main @ 320,0 1120x900 · bg rgb(25, 25, 25)
+header @ 320,0 1120x48 · bg rgb(25, 25, 25) · border 0px 0px 1px 0px oklab(0.289078 0.0000131428 0.00000579655 / 0.6)
+span @ 336,14 31x20 · "Asks" 14px/20px 435 system-ui rgb(240, 240, 240)
+button "Thread actions" @ 375,10 28x28
+icon MoreHorizontal @ 380,15 18x18 · rgb(240, 240, 240) shape mvumn9 line 1.6px
+button "Pin thread context" @ 1366,10 28x28
+icon LayoutList @ 1371,15 18x18 · rgb(240, 240, 240) shape 18uvvi8 line 1.6px
+button "Show right panel (⌘ J)" @ 1396,10 28x28
+icon PanelRight @ 1401,15 18x18 · rgb(240, 240, 240) shape rrqd5v line 1.6px
+div @ 320,600 1120x300 · bg rgb(25, 25, 25)
+section @ 400,600 960x277 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 16px · shadow 1fbo1q9
+div @ 407,836 750x34 · bg rgb(25, 25, 25)
+button @ 409,842 24x28 · before "" 16pxx16px bg rgb(179, 179, 179) mask 1h5ym88
+button @ 474.5,842 24x28 · before "" 16pxx16px bg rgb(179, 179, 179) mask 1h5ym88
+span @ 435,846 37.5x20 · "0 of 0" 14px/20px 400 system-ui rgb(179, 179, 179)
+div @ 407,607 946x229 · bg rgb(25, 25, 25)
+p @ 417,615 926x20 · "Which events are sent?" 14px/20px 435 system-ui rgb(240, 240, 240)
+button @ 407,643 946x53 · bg rgb(42, 42, 42) · round 11px
+span @ 421,651 18x18 · bg rgb(47, 121, 201) · border 1px 1px 1px 1px rgb(47, 121, 201) · round 5px
+icon Check @ 424,654 12x12 · rgb(255, 255, 255) shape qrd22g line 1.6px
+span @ 454,650 862x20 · "A new order" 14px/20px 400 system-ui rgb(240, 240, 240)
+span @ 454,672 862x17 · "Paid ones only." 13px/17px 400 system-ui rgb(179, 179, 179)
+kbd @ 1326,660.5 18x18 · "0" 0px/20px 400 ui-monospace rgb(148, 148, 148)
+button @ 407,696 946x53
+span @ 421,704 18x18 · border 1px 1px 1px 1px rgb(71, 71, 71) · round 5px
+span @ 454,703 862x20 · "A cancelled order" 14px/20px 400 system-ui rgb(240, 240, 240)
+span @ 454,725 862x17 · "By the buyer or by the shop." 13px/17px 400 system-ui rgb(179, 179, 179)
+kbd @ 1326,713.5 18x18 · "0" 0px/20px 400 ui-monospace rgb(148, 148, 148)
+button @ 407,749 946x53 · bg rgb(42, 42, 42) · round 11px
+span @ 421,757 18x18 · bg rgb(47, 121, 201) · border 1px 1px 1px 1px rgb(47, 121, 201) · round 5px
+icon Check @ 424,760 12x12 · rgb(255, 255, 255) shape qrd22g line 1.6px
+span @ 454,756 862x20 · "A refund" 14px/20px 400 system-ui rgb(240, 240, 240)
+span @ 454,778 862x17 · "In full or in part." 13px/17px 400 system-ui rgb(179, 179, 179)
+kbd @ 1326,766.5 18x18 · "0" 0px/20px 400 ui-monospace rgb(148, 148, 148)
+button @ 407,802 946x34
+span @ 421,810 18x18 · border 1px 1px 1px 1px rgb(71, 71, 71) · round 5px
+span @ 454,809 862x20 · "Other…" 0px/20px 400 system-ui rgb(240, 240, 240) · after "Something else" 99.5547pxx20px
+kbd @ 1326,810 18x18 · "0" 0px/20px 400 ui-monospace rgb(148, 148, 148)
+div @ 1157,836 196x34 · bg rgb(25, 25, 25) · before "2 selected" 58.9766pxx20px
+button @ 1230,842 64.5x28 · "Cancel" 14px/20px 435 system-ui rgb(240, 240, 240)
+button @ 1301,842 50x28 · "Next" 14px/20px 435 system-ui rgb(25, 25, 25) · bg rgb(240, 240, 240) · round 8px
+button "Toggle sidebar (⌘ \)" @ 10,10 28x28
+icon PanelLeft @ 16,16 16x16 · rgb(240, 240, 240) shape ma69o2 line 1.6px

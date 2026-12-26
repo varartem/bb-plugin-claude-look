@@ -85,8 +85,16 @@ export async function startBb(dir: string): Promise<Bb> {
     clearTimeout(timer);
   };
 
-  const { createBBSdk } = (await import(pathToFileURL(join(app, "dist/index.js")).href)) as { createBBSdk: (options: { baseUrl: string }) => Sdk };
-  const sdk = createBBSdk({ baseUrl: url });
+  const { createBBSdk } = (await import(pathToFileURL(join(app, "dist/index.js")).href)) as { createBBSdk: (options: { baseUrl: string; fetch: typeof fetch }) => Sdk };
+  // cli() below holds up this process. Meanwhile bb may close a connection that lay idle, and the
+  // next request would go into it. A turn of the event loop first, and the closing is noticed.
+  const sdk = createBBSdk({
+    baseUrl: url,
+    fetch: async (...request) => {
+      await new Promise((done) => setTimeout(done, 5));
+      return fetch(...request);
+    },
+  });
   const deadline = Date.now() + 30_000;
   for (;;) {
     if (child.exitCode !== null || Date.now() > deadline) {

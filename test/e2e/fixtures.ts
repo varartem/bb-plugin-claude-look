@@ -19,6 +19,8 @@ export interface World extends Stand {
   rpc: (pluginId: string, method: string, input: unknown) => unknown;
   /** A thread that keeps working, with messages that wait for it. Gone after the test. */
   queue: (texts?: string[]) => Promise<string>;
+  /** A thread with this title and first message. Gone after the test. */
+  start: (title: string, prompt: string) => Promise<`thr_${string}`>;
   /** Puts folders of sections into the sidebar for one test. Without a list: Work with the section Work, and an empty one. */
   folders: (list?: { id: string; name: string; sections: string[] }[]) => void;
   /** Changes one of bb's own preferences for one test. */
@@ -105,6 +107,11 @@ export const test = base.extend<{ app: App; world: World; errors: string[]; cove
         await bb.sdk.plugins.enable({ pluginId: id });
         undo.push(() => bb.sdk.plugins.disable({ pluginId: id }));
       },
+      async start(title, prompt, providerId = "claude-code") {
+        const { id } = await bb.sdk.threads.spawn({ projectId: stand.project, environment: { type: "project-default" }, providerId, title, prompt } as never);
+        undo.push(() => bb.cli("thread", "delete", id, "--yes"));
+        return id as `thr_${string}`;
+      },
       folders(list = [{ id: "job", name: "Job", sections: [stand.sections.work, stand.sections.empty].map((id) => `section:${id}`) }, { id: "ideas", name: "Ideas", sections: [] }]) {
         const { rpc } = this as World;
         const before = rpc("claude-look", "getFolders", {});
@@ -122,7 +129,8 @@ export const test = base.extend<{ app: App; world: World; errors: string[]; cove
         const { threads } = bb.sdk;
         const { id: threadId } = await threads.spawn({ projectId: stand.project, environment: { type: "project-default" }, providerId: "claude-code", model: "opus", reasoningLevel: "high", title: "Busy", prompt: "Keep working" } as never);
         undo.push(() => bb.cli("thread", "delete", threadId, "--yes"));
-        await expect.poll(async () => (await threads.get({ threadId })).status).toBe("active");
+        // The first thread of a bb also starts the agent, which takes its time on a busy machine.
+        await expect.poll(async () => (await threads.get({ threadId })).status, { timeout: 15_000 }).toBe("active");
         for (const [index, text] of texts.entries()) {
           const row = JSON.parse(bb.cli("thread", "queue", "create", threadId, text, ...(index === 1 ? ["--image", join(stand.dir, "picture.png")] : []), "--json")) as { id: string; updatedAt: number };
           if (index === 3) await threads.queuedMessages.update({ threadId, queuedMessageId: row.id, expectedUpdatedAt: row.updatedAt, sendAt: Date.parse("2026-03-02T14:15:00Z") } as never);
@@ -185,7 +193,7 @@ export const test = base.extend<{ app: App; world: World; errors: string[]; cove
       async thread(name) {
         await open(`/threads/${name.startsWith("thr_") ? name : world.threads[name as ThreadName]}`);
         // On a phone the message box is folded, and the model is in it.
-        await page.locator(".cl-model-button, form[data-promptbox-collapsed]").first().waitFor();
+        await page.locator(".cl-model-button:visible, form[data-promptbox-collapsed], [data-question-form]").first().waitFor();
         await page.locator("[data-timeline-row-id]").first().waitFor();
       },
       async dark() {

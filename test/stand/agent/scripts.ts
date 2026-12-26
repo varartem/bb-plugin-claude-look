@@ -1,7 +1,7 @@
 import type { DeltaPresentation, ThreadDelta } from "@get-bb/plugin-sdk/provider-bridge";
 
 /** Events to send, a pause in ms, a question to the user, or work that never ends by itself. */
-export type Step = ThreadDelta[] | number | "ask" | "hold";
+export type Step = ThreadDelta[] | number | "ask" | "ask-three" | "hold";
 type Key = (name: string) => string;
 interface Script {
   steps: Step[];
@@ -184,6 +184,7 @@ export function scriptFor(text: string, key: Key, env: Record<string, string>): 
     return { steps: [many, WORK_MS, say(key("say"), "All steps are done.")], used: 120_000 };
   }
   if (starts("Keep working")) return { steps: [steps(key), "hold"], used: 52_000 };
+  if (starts("Ask three things")) return { steps: ["ask-three", say(key("say"), "Then I know enough.")], used: 9_000 };
   if (starts("Ask me")) return { steps: ["ask", say(key("say"), "Then PostgreSQL it is.")], used: 9_000 };
   if (starts("Which effort")) return { steps: [say(key("say"), `effort: ${env.CLAUDE_CODE_EFFORT_LEVEL ?? "unset"}`)], used: 5_000 };
   if (starts("Fail")) {

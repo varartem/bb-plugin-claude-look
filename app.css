@@ -1171,6 +1171,88 @@
   margin: 0;
 }
 
+/* ------------------------------------------------------- a folded message */
+
+/* An arrow in the corner of the message box, and all of its one line when folded. */
+.cl-fold {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  display: none;
+  border-radius: 8px;
+  color: var(--subtle-foreground);
+}
+[data-cl-big] .cl-fold {
+  display: flex;
+}
+.cl-fold:hover {
+  color: var(--foreground);
+}
+.cl-fold::after {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6.25 4 4 4-4'/%3E%3C/svg%3E") center / 16px no-repeat;
+  content: "";
+}
+[data-cl-folded] .cl-fold {
+  position: static;
+  grid-row: 1;
+  grid-column: 2;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 43px;
+  padding-inline: 8px 2px;
+  color: var(--foreground);
+  text-align: left;
+}
+[data-cl-folded] .cl-fold::after {
+  color: var(--subtle-foreground);
+  background: var(--subtle-foreground);
+  rotate: 180deg;
+}
+.cl-fold > :first-child {
+  flex: 1;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cl-fold > :nth-child(2):not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.cl-fold > :nth-child(2):not(:empty)::before {
+  width: 16px;
+  height: 16px;
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m13 7.5-5.2 5.2a3 3 0 0 1-4.3-4.3l5.6-5.6a2 2 0 0 1 2.9 2.9l-5.5 5.5a1 1 0 0 1-1.4-1.4L10 4.9'/%3E%3C/svg%3E") center / contain no-repeat;
+  content: "";
+}
+@media (max-width: 767px) {
+  .cl-fold {
+    top: 6px;
+    right: 6px;
+  }
+  .cl-fold::after {
+    width: 40px;
+    height: 40px;
+  }
+  [data-cl-folded] .cl-fold {
+    height: 48px;
+    gap: 6px;
+    padding-right: 0;
+  }
+  .cl-fold > :first-child {
+    font-size: 1rem;
+  }
+}
+
 /* --------------------------------------------------------------- greeting */
 
 /* Zero height: it hangs above the composer and cannot push it around.

@@ -1,0 +1,45 @@
+body @ 0,0 402x780 · bg rgb(255, 255, 255)
+div "Sidebar" @ 0,0 345.5x780 · bg rgb(255, 255, 255) · border 0px 1px 0px 0px rgb(229, 229, 229)
+main @ 0,0 402x780 · bg rgb(255, 255, 255)
+header @ 0,0 402x48 · bg rgb(255, 255, 255) · border 0px 0px 1px 0px oklab(0.921906 0 0 / 0.6)
+button "Scroll to top" @ 0,0 402x47
+span @ 56,13 32.5x22 · "Asks" 15px/22px 400 system-ui rgb(25, 25, 25)
+button "Thread actions" @ 96.5,6 36x36
+icon MoreHorizontal @ 104.5,14 20x20 · rgb(25, 25, 25) shape mvumn9 line 1.6px
+button "Show right panel (⌘ J)" @ 350,6 36x36
+icon PanelRight @ 358,14 20x20 · oklab(0.565836 0 0 / 0.75) shape rrqd5v line 1.6px
+div @ 0,296.5 402x483.5 · bg rgb(255, 255, 255)
+div @ 0,272.5 402x24 · image 19es8gw
+section @ 16,296.5 370x451.5 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 22px · shadow qq5e5e
+div @ 25,693 127.5x46 · bg rgb(255, 255, 255)
+button @ 27,699 34x40 · before "" 16pxx16px bg rgb(102, 102, 102) mask 1h5ym88
+div @ 107.5,699 34x40 · opacity 0.4
+button @ 107.5,699 34x40 · before "" 16pxx16px bg rgb(102, 102, 102) mask 1h5ym88 · opacity 0.4
+span @ 63,708 42.5x22 · "0 of 0" 16px/22px 400 system-ui rgb(102, 102, 102)
+div @ 25,305.5 352x387.5 · bg rgb(255, 255, 255)
+p @ 35,313.5 332x22 · "How is the status shown?" 16px/22px 435 system-ui rgb(25, 25, 25)
+button @ 25,343.5 352x61 · bg rgb(242, 242, 242) · round 11px
+span @ 34,352.5 28x28 · bg rgb(229, 229, 229) · round 8px · before counter(cl-answer, upper 8.890625pxx22px
+span @ 72,352.5 268x22 · "Card" 16px/22px 400 system-ui rgb(25, 25, 25)
+span @ 72,376.5 268x19 · "All in one block." 14px/19px 400 system-ui rgb(102, 102, 102)
+kbd @ 350,365 18x18 · "0" 0px/22px 400 ui-monospace rgb(118, 118, 118) · bg rgb(37, 125, 224) · mask 1oznpu2
+pre @ 72,406.5 296x108.5 · "+----------------+ | Order 0 | | * O" 13px/21.125px 400 ui-monospace rgb(25, 25, 25) · bg rgb(242, 242, 242) · round 12px
+button @ 25,521 352x61
+span @ 34,530 28x28 · bg rgb(242, 242, 242) · round 8px · before counter(cl-answer, upper 8.59375pxx22px
+span @ 72,530 268x22 · "Steps" 16px/22px 400 system-ui rgb(25, 25, 25)
+span @ 72,554 268x19 · "The whole way." 14px/19px 400 system-ui rgb(102, 102, 102)
+kbd @ 350,542.5 18x18 · "0" 0px/22px 400 ui-monospace rgb(118, 118, 118)
+button @ 25,584 352x61
+span @ 34,593 28x28 · bg rgb(242, 242, 242) · round 8px · before counter(cl-answer, upper 9.328125pxx22px
+span @ 72,593 268x22 · "JSON" 16px/22px 400 system-ui rgb(25, 25, 25)
+span @ 72,617 268x19 · "As it is stored." 14px/19px 400 system-ui rgb(102, 102, 102)
+kbd @ 350,605.5 18x18 · "0" 0px/22px 400 ui-monospace rgb(118, 118, 118)
+button @ 25,647 352x46
+span @ 34,656 28x28 · bg rgb(242, 242, 242) · round 8px · before counter(cl-answer, upper 9.453125pxx22px
+span @ 72,659 268x22 · "Other…" 0px/22px 400 system-ui rgb(25, 25, 25) · after "Something else" 111.8125pxx22px
+kbd @ 350,661 18x18 · "0" 0px/22px 400 ui-monospace rgb(118, 118, 118)
+div @ 152.5,693 224.5x46 · bg rgb(255, 255, 255)
+button @ 154.5,699 78.5x40 · "Cancel" 16px/22px 435 system-ui rgb(25, 25, 25)
+button @ 239,699 136x40 · "Submit answer" 16px/22px 435 system-ui rgb(255, 255, 255) · bg rgb(25, 25, 25) · round 20px
+button "Toggle sidebar (⌘ \)" @ 12,6 36x36
+icon PanelLeft @ 20,14 20x20 · rgb(25, 25, 25) shape ma69o2 line 1.6px

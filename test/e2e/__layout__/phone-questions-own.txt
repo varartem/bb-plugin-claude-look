@@ -1,0 +1,45 @@
+body @ 0,0 402x780 · bg rgb(255, 255, 255)
+div "Sidebar" @ 0,0 345.5x780 · bg rgb(255, 255, 255) · border 0px 1px 0px 0px rgb(229, 229, 229)
+main @ 0,0 402x780 · bg rgb(255, 255, 255)
+header @ 0,0 402x48 · bg rgb(255, 255, 255) · border 0px 0px 1px 0px oklab(0.921906 0 0 / 0.6)
+button "Scroll to top" @ 0,0 402x47
+span @ 56,13 32.5x22 · "Asks" 15px/22px 400 system-ui rgb(25, 25, 25)
+button "Thread actions" @ 96.5,6 36x36
+icon MoreHorizontal @ 104.5,14 20x20 · rgb(25, 25, 25) shape mvumn9 line 1.6px
+button "Show right panel (⌘ J)" @ 350,6 36x36
+icon PanelRight @ 358,14 20x20 · oklab(0.565836 0 0 / 0.75) shape rrqd5v line 1.6px
+div @ 0,310 402x470 · bg rgb(255, 255, 255)
+div @ 0,286 402x24 · image 19es8gw
+section @ 16,310 370x438 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 22px · shadow qq5e5e
+div @ 25,693 202x46 · bg rgb(255, 255, 255)
+div @ 27,699 34x40 · opacity 0.4
+button @ 27,699 34x40 · before "" 16pxx16px bg rgb(102, 102, 102) mask 1h5ym88 · opacity 0.4
+button @ 105,699 34x40 · before "" 16pxx16px bg rgb(102, 102, 102) mask 1h5ym88
+span @ 63,708 40x22 · "0 of 0" 16px/22px 400 system-ui rgb(102, 102, 102)
+div @ 25,319 352x374 · bg rgb(255, 255, 255)
+p @ 35,327 332x44 · "How should events be sent, so that n" 16px/22px 435 system-ui rgb(25, 25, 25)
+button @ 25,379 352x118
+span @ 34,388 28x28 · bg rgb(242, 242, 242) · round 8px · before counter(cl-answer, upper 8.890625pxx22px
+span @ 72,388 268x22 · "Outbox table" 16px/22px 400 system-ui rgb(25, 25, 25) · after "Recommended" 91.890625pxx17px bg rgba(37, 125, 224, 0.14) round 9px
+span @ 72,412 268x76 · "The event is written in one transact" 14px/19px 400 system-ui rgb(102, 102, 102)
+kbd @ 350,429 18x18 · "0" 0px/22px 400 ui-monospace rgb(118, 118, 118)
+button @ 25,499 352x61
+span @ 34,508 28x28 · bg rgb(242, 242, 242) · round 8px · before counter(cl-answer, upper 8.59375pxx22px
+span @ 72,508 268x22 · "Celery with retries" 16px/22px 400 system-ui rgb(25, 25, 25)
+span @ 72,532 268x19 · "Easier to add, no new tables." 14px/19px 400 system-ui rgb(102, 102, 102)
+kbd @ 350,520.5 18x18 · "0" 0px/22px 400 ui-monospace rgb(118, 118, 118)
+button @ 25,562 352x61
+span @ 34,571 28x28 · bg rgb(242, 242, 242) · round 8px · before counter(cl-answer, upper 9.328125pxx22px
+span @ 72,571 268x22 · "Leave it" 16px/22px 400 system-ui rgb(25, 25, 25)
+span @ 72,595 268x19 · "As it is now." 14px/19px 400 system-ui rgb(102, 102, 102)
+kbd @ 350,583.5 18x18 · "0" 0px/22px 400 ui-monospace rgb(118, 118, 118)
+button @ 25,625 352x46
+span @ 34,634 28x28 · bg rgb(229, 229, 229) · round 8px · before counter(cl-answer, upper 9.453125pxx22px
+textarea "Delivery answer" @ 72,634 299x50 · "A new queue, but in the tables that " 16px/22px 400 system-ui rgb(25, 25, 25)
+button "Start voice input" @ 343,656 28x28
+icon Mic @ 349,662 16x16 · rgb(102, 102, 102) shape lsohqi line 1.6px
+div @ 227,693 150x46 · bg rgb(255, 255, 255)
+button @ 229,699 78.5x40 · "Cancel" 16px/22px 435 system-ui rgb(25, 25, 25)
+button @ 313,699 62x40 · "Next" 16px/22px 435 system-ui rgb(255, 255, 255) · bg rgb(25, 25, 25) · round 20px
+button "Toggle sidebar (⌘ \)" @ 12,6 36x36
+icon PanelLeft @ 20,14 20x20 · rgb(25, 25, 25) shape ma69o2 line 1.6px

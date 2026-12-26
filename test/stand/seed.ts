@@ -116,6 +116,8 @@ async function fill(bb: Bb, root: string, plugin: string): Promise<Stand> {
   for (const pluginId of ["provider-claude-code", "provider-codex", "provider-pi", "provider-acp", "bb-account", "bb--github-star"]) {
     await sdk.plugins.disable({ pluginId });
   }
+  // Off in a new bb. It asks the questions that have previews.
+  await sdk.plugins.enable({ pluginId: "ask-user-question" });
   const install = (path: string) => cli("plugin", "install", path, "--yes");
   install(writeAgent(dir, "claude"));
   install(writeAgent(dir, "codex"));

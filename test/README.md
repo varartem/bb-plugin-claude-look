@@ -118,3 +118,6 @@ npm run test:coverage          # какие функции и правила CSS
 | На телефоне лимиты видны только с клавиатурой, а пустое поле вырастает | `thread.phone` › shows the limits before one taps into it, grows with the message |
 | Главная страница и шрифт чуть не такие, как в Claude: текст тоньше, поле выше, подсказка бледнее | `measures`: размеры, насыщенность и расстояния сняты со скриншотов Claude |
 | На телефоне пустое поле на главной втрое выше, чем в треде | `home.phone` › has the message box of a thread |
+| Опросник не как в Claude; без шапки, без чёрточек с этапами, без поля ввода рядом | `questions`; `questions.phone` |
+| Большое поле закрывает чат, стрелка не должна быть всегда | `composer-fold`; `composer-fold.phone` |
+| Скроллбар вылезает за рамку поля | `composer-fold` и `composer-fold.phone` › the scrollbar of a long message stays inside |

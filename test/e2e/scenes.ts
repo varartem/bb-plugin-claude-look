@@ -1,4 +1,6 @@
 import type { Page } from "@playwright/test";
+import { attach, editor, fold, lines } from "./fold.ts";
+import { answer, askThree, card, own } from "./questions.ts";
 import { asDesktopApp, box, expect, settled, withUpdate, type App, type ThreadName, type World } from "./fixtures.ts";
 
 /**
@@ -46,6 +48,29 @@ async function openFile({ page, world }: Stage, path: string) {
   const others = page.locator("[data-tab-pill]", { hasNotText: name }).getByRole("button", { name: /^Close/ });
   while ((await others.count()) > 0) await others.first().dispatchEvent("click");
   await page.waitForTimeout(400);
+}
+
+/** The card alone: how long the turn took and the place of the new thread in the list are others every time. */
+async function questions(stage: Stage) {
+  await askThree(stage);
+  await stage.page.addStyleTag({ content: "[data-timeline-row-id], [data-sidebar=panel] * { visibility: hidden !important; }" });
+}
+/** To the third question, past two answers. */
+async function toPreview(stage: Stage) {
+  await questions(stage);
+  await answer(stage.page, "Celery").click();
+  await answer(stage.page, "A new order").click();
+  await card(stage.page).getByRole("button", { name: "Next" }).click();
+  await answer(stage.page, "Card").click();
+}
+async function writeMuch({ page, app }: Stage) {
+  await app.thread("short");
+  await attach(page, 2);
+  await editor(page).fill(lines(20));
+  await expect(fold(page)).toBeVisible();
+  // The editor brings its cursor into view a moment after the text.
+  await page.waitForTimeout(300);
+  await page.locator("[data-promptbox-editor-scroll]").evaluate((element) => void (element.scrollTop = 0));
 }
 
 /* ---------------------------------------------------------------- desktop */
@@ -428,6 +453,27 @@ desktop("with-inline-terminal", async ({ page, app, world }) => {
   await expect(page.locator("[data-inline-terminal-fence]").first()).toBeVisible();
 });
 
+desktop("questions", questions, true);
+desktop("questions-several", async (stage) => {
+  await questions(stage);
+  await answer(stage.page, "Celery").click();
+  await answer(stage.page, "A new order").click();
+  await answer(stage.page, "A refund").click();
+  await away(stage.page);
+}, true);
+desktop("questions-own", async (stage) => {
+  await questions(stage);
+  await own(stage.page).click();
+  await card(stage.page).locator("textarea").fill("A new queue, but in the tables that are there already");
+});
+desktop("questions-preview", toPreview, true);
+desktop("message-long", writeMuch);
+desktop("message-folded", async (stage) => {
+  await writeMuch(stage);
+  await fold(stage.page).click();
+  await away(stage.page);
+}, true);
+
 /* ------------------------------------------------------------------ phone */
 
 const write = async ({ page, app }: Stage) => {
@@ -516,6 +562,19 @@ phone("search", async (stage) => {
   await stage.page.locator(".cl-nav-more").getByRole("button", { name: "Search threads" }).tap();
   await expect(stage.page.locator("[data-palette-results-clip] [role=option]").first()).toBeVisible();
 });
+
+phone("questions", questions, true);
+phone("questions-own", async (stage) => {
+  await questions(stage);
+  await own(stage.page).tap();
+  await card(stage.page).locator("textarea").fill("A new queue, but in the tables that are there already");
+});
+phone("questions-preview", toPreview);
+phone("message-long", writeMuch);
+phone("message-folded", async (stage) => {
+  await writeMuch(stage);
+  await fold(stage.page).tap();
+}, true);
 
 phone("queue", async ({ page, app, world }) => {
   await app.thread((await world.queue()) as `thr_${string}`);

@@ -10,6 +10,7 @@
  * Nothing here polls or observes the page. The theme gives a composer's input
  * region a 1ms animation, and its start event announces a mounted composer.
  */
+import { forgetFolds, isFolded, offerFold, unfoldChanged } from "./composer-fold";
 import { phone } from "./phone";
 
 const REGION = "[data-promptbox-input-region]";
@@ -90,6 +91,8 @@ export function watchComposers(signal: AbortSignal): () => void {
   function update(region: HTMLElement) {
     const form = region.closest<HTMLElement>(FORM);
     if (!region.isConnected || !form) return forget(region);
+    // A folded message lies on the one line, whatever its length.
+    if (isFolded(form)) return void (form.hasAttribute(MULTI) && setMulti(form, region, false));
     if (form.querySelector(ATTACHMENTS)?.childElementCount) {
       if (!form.hasAttribute(MULTI)) setMulti(form, region, true);
     } else if (form.hasAttribute(MULTI)) {
@@ -97,6 +100,8 @@ export function watchComposers(signal: AbortSignal): () => void {
     } else if (region.offsetHeight > ONE_LINE_MAX) {
       setMulti(form, region, true);
     }
+    // On the start page there is no chat to look at.
+    if (form.closest(COMPOSER)) offerFold(form, () => update(region));
   }
 
   function watch(region: HTMLElement) {
@@ -109,7 +114,11 @@ export function watchComposers(signal: AbortSignal): () => void {
     // Runs right after the edit and before the frame is drawn, so the box
     // changes shape together with the text. The size observer above is left
     // with what no edit causes: resized panes and loaded images.
-    const edit = new MutationObserver(() => update(region));
+    const edit = new MutationObserver(() => {
+      const form = region.closest(FORM);
+      if (form) unfoldChanged(form);
+      update(region);
+    });
     edit.observe(region, { childList: true, characterData: true, subtree: true });
     const attachments = region.closest(FORM)?.querySelector(ATTACHMENTS);
     if (attachments) edit.observe(attachments, { childList: true });
@@ -124,6 +133,8 @@ export function watchComposers(signal: AbortSignal): () => void {
   }
 
   phone.addEventListener("change", () => regions.forEach(hold), { signal });
+  // What is big in a small window may not be so in a large one.
+  addEventListener("resize", () => regions.forEach(update), { signal });
   document.addEventListener(
     "animationstart",
     (event) => {
@@ -136,6 +147,7 @@ export function watchComposers(signal: AbortSignal): () => void {
   return () => {
     sizes.disconnect();
     for (const region of [...regions]) forget(region);
+    forgetFolds();
     for (const form of document.querySelectorAll(`[${MULTI}]`)) form.removeAttribute(MULTI);
     for (const mark of document.querySelectorAll(`.${HOLD}`)) mark.remove();
   };

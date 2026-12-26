@@ -34,6 +34,49 @@ interface Session {
 type Id = string | number;
 type Params = Record<string, any>;
 
+const DATABASE = {
+  id: "database",
+  shortLabel: "Database",
+  prompt: "Which database should the tests use?",
+  options: [{ value: "sqlite", label: "SQLite", description: "In memory." }, { value: "postgres", label: "PostgreSQL", description: "In a container." }],
+  multiSelect: false,
+  allowFreeText: true,
+  required: true,
+};
+/** In the words of the tool of bb's plugin "Ask User Question": the only questions with previews go through it. */
+const THREE = [
+  {
+    header: "Delivery",
+    question: "How should events be sent, so that none is lost when the other side is down?",
+    multiSelect: false,
+    options: [
+      { label: "Outbox table (Recommended)", description: "The event is written in one transaction with the order, and a worker of its own sends it. More reliable, but there is a new table and a process to look after." },
+      { label: "Celery with retries", description: "Easier to add, no new tables." },
+      { label: "Leave it", description: "As it is now." },
+    ],
+  },
+  {
+    header: "Events",
+    question: "Which events are sent?",
+    multiSelect: true,
+    options: [
+      { label: "A new order", description: "Paid ones only." },
+      { label: "A cancelled order", description: "By the buyer or by the shop." },
+      { label: "A refund", description: "In full or in part." },
+    ],
+  },
+  {
+    header: "Status",
+    question: "How is the status shown?",
+    multiSelect: false,
+    options: [
+      { label: "Card", description: "All in one block.", preview: "+----------------+\n| Order 1024     |\n| * On its way   |\n+----------------+" },
+      { label: "Steps", description: "The whole way.", preview: "[x] Paid\n[x] Packed\n[ ] Delivered" },
+      { label: "JSON", description: "As it is stored.", preview: '{ "id": 1024, "status": "sent" }' },
+    ],
+  },
+];
+
 const sessions = new Map<string, Session>();
 const questions = new Map<Id, Session>();
 const io = createBridgeIo<{ jsonrpc: "2.0" } & Record<string, unknown>>();
@@ -57,36 +100,17 @@ function play(session: Session, steps: readonly Step[]) {
   const [step, ...rest] = steps;
   if (step === undefined || !session.isRunning) return;
   if (step === "hold") return;
-  if (step === "ask") {
+  if (step === "ask" || step === "ask-three") {
     const id = `stand-${(count += 1)}`;
     questions.set(id, session);
     session.ask = () => play(session, rest);
+    const whose = { threadId: session.threadId, providerThreadId: session.providerThreadId, turnId: null };
     io.send({
       jsonrpc: "2.0",
       id,
-      method: BRIDGE_INBOUND_REQUEST_METHODS.interactionRequest,
-      params: {
-        threadId: session.threadId,
-        providerThreadId: session.providerThreadId,
-        turnId: null,
-        payload: {
-          kind: "user_question",
-          questions: [
-            {
-              id: `${id}:1`,
-              prompt: "Which database should the tests use?",
-              shortLabel: "Database",
-              multiSelect: false,
-              options: [
-                { value: "sqlite", label: "SQLite", description: "In memory." },
-                { value: "postgres", label: "PostgreSQL", description: "In a container." },
-              ],
-              allowFreeText: true,
-              required: true,
-            },
-          ],
-        },
-      },
+      ...(step === "ask"
+        ? { method: BRIDGE_INBOUND_REQUEST_METHODS.interactionRequest, params: { ...whose, payload: { kind: "user_question", questions: [DATABASE] } } }
+        : { method: BRIDGE_INBOUND_REQUEST_METHODS.toolCall, params: { ...whose, callId: id, tool: "AskUserQuestion", arguments: { questions: THREE } } }),
     });
     return;
   }

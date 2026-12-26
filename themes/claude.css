@@ -87,6 +87,7 @@
   --cl-clay: #c6613f;
   --cl-clay-hover: #d97757;
   --cl-blue: #257de0;
+  --cl-check: #257de0;
   --cl-hover: #f2f2f2;
   --cl-selected: #e5e5e5;
   --cl-bubble: #f3f3f3;
@@ -161,6 +162,7 @@
   --shadow-lift: 0 4px 20px rgb(0 0 0 / 16%);
 
   --cl-blue: #6aa9ee;
+  --cl-check: #2f79c9;
   --cl-hover: #2a2a2a;
   --cl-selected: #343434;
   --cl-bubble: #262626;
@@ -1042,6 +1044,9 @@ form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
   [data-promptbox-main] > * {
     grid-column: 1 / -1;
   }
+  [data-promptbox-main] > .cl-fold {
+    grid-column: 2;
+  }
   [data-promptbox-input-region] {
     grid-row: 1;
     grid-column: 2;
@@ -1077,6 +1082,31 @@ form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
       padding: 0;
     }
   }
+}
+
+/* A long message scrolls below the round corners and a little off the edge, so
+   that its scrollbar stays inside of the frame. */
+form[data-promptbox][data-cl-multi] {
+  --cl-corner: 8px;
+  --cl-edge: 3px;
+
+  [data-promptbox-layout],
+  [data-promptbox-main] {
+    border-radius: inherit;
+  }
+  [data-promptbox-main] [data-promptbox-editor-scroll][data-promptbox-editor-scroll] {
+    width: auto;
+    margin: var(--cl-corner) var(--cl-edge) 0 0;
+    padding-top: calc(var(--cl-top, 12px) - var(--cl-corner));
+    padding-right: calc(var(--cl-side, 15px) - var(--cl-edge));
+  }
+  /* The arrow that folds it, see src/composer-fold.ts. */
+  &[data-cl-big] [data-promptbox-main] [data-promptbox-editor-scroll][data-promptbox-editor-scroll] {
+    padding-right: 42px;
+  }
+}
+form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], [data-promptbox-expanded-only]) {
+  display: none;
 }
 
 @container promptbox-shell (width <= 34rem) {
@@ -1188,6 +1218,303 @@ form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
 }
 :is([data-follow-up-composer], [data-testid="root-compose-compact-composer"]) [data-promptbox-input-region] {
   animation: cl-composer-mounted 1ms;
+}
+
+/* ------------------------------------------------------------- questions */
+
+/* What the agent waits for lies on a card like the message box, in whose place
+   bb puts it. */
+:is([data-testid="user-question-banner"], [data-testid="plugin-interaction-shell"], [data-testid="approval-banner"], [data-testid="plan-review-banner"]):not([data-presentation="inline"]) {
+  border-color: var(--cl-ring);
+  border-radius: 16px;
+  background: var(--canvas);
+  box-shadow: var(--shadow-lift);
+}
+/* Announces a question to src/questions.ts. */
+@keyframes cl-question-shown {
+  from {
+    outline-color: transparent;
+  }
+}
+[data-question-form] > div > fieldset {
+  animation: cl-question-shown 1ms;
+}
+/* Questions have no head: which one it is stands at the foot. */
+:is([data-testid="user-question-banner"], [data-request-kind^="ask-user-question/"] > [data-testid])[data-expanded] {
+  > :first-child,
+  > :nth-child(2) > div > p {
+    display: none;
+  }
+  /* Off the edge, for a scrollbar must not cross the round corners. */
+  > :nth-child(2) {
+    max-height: min(36rem, 65dvh);
+    margin: 6px 4px 6px 0;
+    padding: 0 2px 0 6px;
+  }
+  [data-question-form] {
+    --text-xs: 0.875rem;
+    --text-xs--line-height: 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+
+    /* The answers, then one row with the number of the question and the buttons. */
+    > * {
+      position: sticky;
+      bottom: 0;
+      grid-row: 2;
+      margin: 0;
+      padding: 6px 2px 0;
+      background: var(--canvas);
+    }
+    > :nth-last-child(2) {
+      position: static;
+      grid-row: 1;
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 0;
+    }
+    > :first-child {
+      gap: 2px;
+    }
+    > :last-child {
+      grid-column: 2;
+      gap: 6px;
+    }
+    > [data-cl-picked]::before {
+      margin-right: 6px;
+      font-size: 0.75rem;
+      content: attr(data-cl-picked);
+    }
+    > :last-child button {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      color: var(--foreground);
+
+      &:last-child:not(:first-child),
+      &:only-child {
+        color: var(--background);
+      }
+    }
+    /* Back is the arrow of the number. */
+    > :last-child > div > button:not(:last-child) {
+      display: none;
+    }
+  }
+
+  /* bb's tabs of the questions: only the one before and the one after stay, as arrows. */
+  [data-question-form] > :first-child > .relative,
+  [data-question-tabs] {
+    display: contents;
+  }
+  [data-overflow-fade],
+  [data-question-tabs] > * {
+    display: none;
+  }
+  [data-question-tabs] > :has(+ .bg-muted),
+  [data-question-tabs] > .bg-muted + .relative,
+  [data-question-tabs] > .bg-muted:is(:first-child, :last-child) {
+    display: flex;
+    width: var(--cl-step, 24px);
+    border-radius: 7px;
+    color: var(--muted-foreground);
+  }
+  [data-question-tabs] > .bg-muted {
+    background: none;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  [data-question-tabs] > .bg-muted + .relative,
+  [data-question-tabs] > .bg-muted:last-child {
+    order: 2;
+    rotate: 180deg;
+  }
+  [data-question-tabs] button {
+    width: 100%;
+    padding: 0;
+    font-size: 0;
+
+    &::before {
+      width: 16px;
+      height: 16px;
+      margin: auto;
+      background: currentcolor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.75 4 5.75 8l4 4'/%3E%3C/svg%3E") center / contain no-repeat;
+      content: "";
+    }
+    > * {
+      display: none;
+    }
+  }
+  [data-question-form] > :first-child > .relative + .shrink-0 {
+    order: 1;
+  }
+
+  fieldset {
+    counter-reset: cl-answer;
+  }
+  legend + [data-markdown-preview] {
+    padding: 8px 10px;
+  }
+  .space-y-0\.5 {
+    margin: 0;
+  }
+  button[aria-keyshortcuts][aria-pressed] {
+    counter-increment: cl-answer;
+    gap: 10px;
+    padding: 7px 9px;
+    border-radius: 11px;
+    transition: none;
+
+    &:hover,
+    &[aria-pressed="true"] {
+      background: var(--cl-hover);
+    }
+    /* A letter for the only answer, a box for one of many. */
+    > .rounded-full {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--cl-hover);
+      color: var(--muted-foreground);
+      font-size: 0.8125rem;
+      font-weight: 480;
+
+      &::before {
+        content: counter(cl-answer, upper-alpha);
+      }
+      > svg {
+        display: none;
+      }
+    }
+    &:hover > .rounded-full,
+    &[aria-pressed="true"] > .rounded-full {
+      background: var(--cl-selected);
+    }
+    > .rounded {
+      width: 18px;
+      height: 18px;
+      margin: 1px 5px;
+      border-radius: 5px;
+    }
+    &[aria-pressed="true"] > .rounded {
+      border-color: var(--cl-check);
+      background: var(--cl-check);
+      color: #fff;
+    }
+    > .flex-1 {
+      align-self: center;
+    }
+    > .flex-1 > .leading-snug {
+      font-size: 0.8125rem;
+      line-height: 1.0625rem;
+    }
+    > kbd {
+      align-self: center;
+      width: 18px;
+      height: 18px;
+      font-size: 0;
+    }
+    &[aria-pressed="true"] > .rounded-full ~ kbd {
+      background: var(--cl-blue);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.25 8.5 3 3 6.5-7'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+  }
+  [data-cl-recommended]::after {
+    display: inline-block;
+    margin-left: 7px;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--surface-selected);
+    color: var(--file-accent);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.0625rem;
+    vertical-align: 1px;
+    content: "Recommended";
+  }
+
+  /* An answer of one's own is written right in its row. */
+  .space-y-0\.5 > button {
+    align-items: center;
+
+    &[aria-pressed="true"][aria-keyshortcuts][type] {
+      background: none;
+    }
+    .block {
+      display: flex;
+      font-size: 0;
+    }
+    .block::after {
+      color: var(--subtle-foreground);
+      font-size: 0.875rem;
+      content: "Something else";
+    }
+    &[aria-pressed="true"] :is(.block, kbd) {
+      visibility: hidden;
+    }
+  }
+  fieldset > .space-y-0\.5 + .relative {
+    margin: -42px 6px 0 47px;
+    padding-block: 7px;
+
+    textarea {
+      min-height: 28px !important;
+      height: auto !important;
+      margin: 0;
+      padding: 4px 36px 4px 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      line-height: var(--text-xs--line-height);
+      field-sizing: content;
+    }
+    textarea::placeholder {
+      color: var(--subtle-foreground);
+    }
+    > div {
+      right: 0;
+      bottom: 7px;
+    }
+    button {
+      width: 28px;
+      height: 28px;
+    }
+  }
+  pre {
+    margin: 2px 9px 6px 47px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--cl-hover);
+    font-size: 0.8125rem;
+    white-space: pre;
+  }
+}
+/* Beside the answers there is room for what the chosen one looks like. */
+@container (width > 34rem) {
+  [data-expanded] [data-question-form] .space-y-0\.5 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: repeat(5, auto) 1fr;
+
+    > div {
+      display: contents;
+    }
+    button {
+      grid-column: 1;
+    }
+    pre {
+      grid-row: 1 / -1;
+      grid-column: 2;
+      width: 57cqi;
+      margin: 0 0 0 6px;
+    }
+  }
 }
 
 /* ----------------------------------------------------------------- queue */
@@ -1438,7 +1765,8 @@ form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
     padding-top: max(56px, calc(var(--bb-shell-height, 100vh) / 2 - 59px - var(--bb-window-frame-top, 0px)));
   }
   [data-testid="root-compose-compact-home"] form[data-promptbox] [data-promptbox-editor-scroll] {
-    min-height: 63px !important;
+    --cl-top: 11px;
+    min-height: calc(63px - var(--cl-corner, 0px)) !important;
     padding: 11px 15px 4px;
   }
 }
@@ -2370,6 +2698,11 @@ form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
   [data-composer-box] > form[data-promptbox] {
     border-radius: 26px;
   }
+  form[data-promptbox][data-cl-multi] {
+    --cl-corner: 12px;
+    --cl-edge: 5px;
+    --cl-side: 16px;
+  }
   form[data-promptbox] [data-promptbox-action-row] {
     position: static;
     padding: 0 8px 8px;
@@ -2475,6 +2808,54 @@ form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
   [data-queued-message-group-divider] button {
     width: 20px;
     height: 20px;
+  }
+
+  /* Questions, with rows for a finger. */
+  :is([data-testid="user-question-banner"], [data-request-kind^="ask-user-question/"] > [data-testid])[data-expanded] {
+    border-radius: 22px;
+
+    > :nth-child(2) {
+      margin: 8px 6px 8px 0;
+      padding: 0 2px 0 8px;
+    }
+    [data-question-form] {
+      --text-xs: 1rem;
+      --text-xs--line-height: 1.375rem;
+
+      > :last-child button {
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 20px;
+      }
+    }
+    button[aria-keyshortcuts][aria-pressed] {
+      padding-block: 9px;
+
+      > .flex-1 > .leading-snug {
+        font-size: 0.875rem;
+        line-height: 1.1875rem;
+      }
+    }
+    [data-question-tabs] {
+      --cl-step: 34px;
+    }
+    [data-question-tabs] > .relative {
+      height: 40px;
+    }
+    .space-y-0\.5 > button .block::after {
+      font-size: 1rem;
+    }
+    fieldset > .space-y-0\.5 + .relative {
+      margin-top: -46px;
+      padding-block: 9px;
+
+      textarea {
+        padding-block: 3px;
+      }
+      > div {
+        bottom: 9px;
+      }
+    }
   }
 
   /* Below it only the project and the numbers. */
