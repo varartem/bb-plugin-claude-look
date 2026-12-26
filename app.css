@@ -862,8 +862,9 @@
 /* ------------------------------------------------------------------ phone */
 
 @media (max-width: 767px) {
-  .cl-nav {
-    padding-left: 10px;
+  .cl-nav,
+  .cl-nav-top > .cl-nav {
+    padding-inline: 10px 8px;
   }
   .cl-nav-row,
   .cl-nav-more .cl-nav-row {

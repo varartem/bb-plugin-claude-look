@@ -132,7 +132,7 @@ icon Play @ 1282,258 16x16 · rgb(25, 25, 25) shape 18r7we0 line 1.6px
 span @ 434,258.5 15.5x15 · "CI" 13px/20px 380 ui-monospace rgb(25, 25, 25)
 span @ 449.5,258.5 8x15 · "=" 13px/20px 380 ui-monospace rgb(25, 25, 25)
 span @ 457.5,258.5 8x15 · "0" 13px/20px 380 ui-monospace rgb(95, 95, 95)
-span @ 473,258.5 47x15 · "pytest" 13px/20px 380 ui-monospace rgb(95, 95, 95)
+span @ 473,258.5 47x15 · "pytest" 13px/20px 380 ui-monospace rgb(25, 25, 25)
 span @ 528,258.5 39x15 · "tests" 13px/20px 380 ui-monospace rgb(95, 95, 95)
 span @ 567,258.5 8x15 · "/" 13px/20px 380 ui-monospace rgb(95, 95, 95)
 span @ 575,258.5 62.5x15 · "checkout" 13px/20px 380 ui-monospace rgb(95, 95, 95)
@@ -188,7 +188,7 @@ icon Copy @ 784,332 16x16 · rgb(25, 25, 25) shape 1ed889y line 1.6px
 button "Run in this thread shell: # start the da" @ 748,326 28x28
 icon Play @ 754,332 16x16 · rgb(25, 25, 25) shape 18r7we0 line 1.6px
 span @ 434,332.5 203.5x15 · "# start the database first" 13px/20px 380 ui-monospace rgb(115, 115, 115)
-span @ 434,352.5 47x15 · "docker" 13px/20px 380 ui-monospace rgb(95, 95, 95)
+span @ 434,352.5 47x15 · "docker" 13px/20px 380 ui-monospace rgb(25, 25, 25)
 span @ 489,352.5 55x15 · "compose" 13px/20px 380 ui-monospace rgb(95, 95, 95)
 span @ 551.5,352.5 15.5x15 · "up" 13px/20px 380 ui-monospace rgb(95, 95, 95)
 span @ 575,352.5 8x15 · "-" 13px/20px 380 ui-monospace rgb(95, 95, 95)

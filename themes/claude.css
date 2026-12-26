@@ -278,6 +278,7 @@ body {
   [data-thread-window] .group\/timeline-row > .px-2,
   [data-timeline-row-id] .group\/timeline-row + div > .overflow-hidden > .px-2,
   [data-timeline-row-id] > .text-muted-foreground > .px-2,
+  [data-timeline-row-id] [class*="before:bg-border-seam"] .group\/message.px-2,
   [data-thread-window] [data-scroll-attached] .px-2.min-h-7.text-muted-foreground {
     padding-inline: 0;
   }
@@ -505,7 +506,7 @@ body {
 }
 
 /* Pictures you sent stand on their own, without bb's blue frame. */
-[data-thread-window] .group\/message .border-surface-selected-border {
+[data-thread-window] .group\/message .border-surface-selected-border:not(blockquote) {
   border-color: transparent;
   border-radius: 10px;
 }
@@ -745,8 +746,8 @@ body {
   .sh__line
     > :is(
       .sh__token--identifier:first-child,
-      .sh__token--space:first-child + .sh__token--identifier,
-      .sh__token--class:first-child + .sh__token--sign + .sh__token--identifier + .sh__token--space + .sh__token--identifier
+      :is(.sh__token--space, .sh__token--comment):first-child + .sh__token--identifier,
+      .sh__token--class:first-child + .sh__token--sign + :is(.sh__token--identifier, .sh__token--class, .sh__token--string) + .sh__token--space + .sh__token--identifier
     ) {
     --sh-identifier: var(--cl-command);
   }
@@ -2288,10 +2289,9 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
   }
 
   /* The message box: rounder, with quiet round buttons and a clay Send. */
-  form[data-promptbox] {
-    border-color: var(--cl-ring);
+  [data-composer-box] > * > form[data-promptbox],
+  [data-composer-box] > form[data-promptbox] {
     border-radius: 26px;
-    box-shadow: var(--shadow-lift);
   }
   form[data-promptbox] [data-promptbox-action-row] {
     position: static;
@@ -2358,6 +2358,7 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
   /* The queue, with rows for a finger. Its text is as large as the chat's. */
   [aria-label="Queued messages"] {
     max-height: 45dvh;
+    border-radius: 20px;
   }
   [data-queued-messages-mode] > button {
     min-height: 36px;

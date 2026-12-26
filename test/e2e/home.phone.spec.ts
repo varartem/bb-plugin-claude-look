@@ -93,7 +93,6 @@ test.describe("the sidebar", () => {
   });
 
   test("its rows keep clear of the right edge, like the threads", async ({ page, app }) => {
-    test.fail(true, "Known defect: the rows at the top run right to the edge, the threads end 8px before it");
     await app.home();
     await openSidebar(page);
     expect((await box(rows(page))).right).toBeCloseTo((await box(threadRow(page, "Migrate every suite"))).right, 0);
@@ -142,7 +141,6 @@ test.describe("More", () => {
   });
 
   test("a press beside it only closes it", async ({ page, app }) => {
-    test.fail(true, "Known defect: in Safari the dark ground does not take the press, and it reaches the row below");
     await app.home();
     await openSidebar(page);
     const url = page.url();

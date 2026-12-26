@@ -169,14 +169,12 @@ test.describe("colours of commands", () => {
   });
 
   test("the program after a variable with a number has its colour", async ({ page, app, world }) => {
-    test.fail(true, "Known defect: CI=1 pytest leaves pytest in the colour of an argument");
     await world.set({ commandColors: "ocean" });
     await app.thread("commands");
     expect(await css(token(page, LONG, "pytest"), "color")).toBe(PALETTES.ocean[0]);
   });
 
   test("the program on the line after a comment has its colour", async ({ page, app, world }) => {
-    test.fail(true, "Known defect: the highlighter starts that line with an empty comment, and docker is no longer first");
     await world.set({ commandColors: "ocean" });
     await app.thread("commands");
     expect(await css(token(page, SCRIPT, "docker"), "color")).toBe(PALETTES.ocean[0]);

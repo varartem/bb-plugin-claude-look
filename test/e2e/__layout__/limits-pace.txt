@@ -127,8 +127,9 @@ span @ 1193.5,873.5 11x11 · bg rgb(25, 25, 25) · mask 1let47
 header @ 954,640 286x26 · "Claude" 14px/20px 500 system-ui rgb(25, 25, 25)
 span @ 954,646 14x14 · bg rgb(25, 25, 25) · mask 1bxpceo
 span @ 1192.5,643 47.5x20 · "Max 0x" 12px/20px 380 system-ui rgb(92, 92, 92)
-span @ 954,668 86x20 · "Current session" 13px/20px 380 system-ui rgb(92, 92, 92)
+span @ 954,668 86x20 · "0 hours" 13px/20px 380 system-ui rgb(92, 92, 92)
 progress "Claude, Current session" @ 1040,675.5 112x5 · bg rgb(219, 219, 219) · round 3px
+i @ 1095,672.5 2x11 · bg rgb(25, 25, 25) · round 1px
 b @ 1152,668 34x20 · "0 %" 13px/20px 435 system-ui rgb(25, 25, 25)
 time @ 1186,668 54x20 · "0h 0m" 12px/20px 380 system-ui rgb(92, 92, 92)
 span @ 954,692 86x20 · "Week" 13px/20px 380 system-ui rgb(92, 92, 92)
@@ -138,13 +139,15 @@ b @ 1152,692 34x20 · "0 %" 13px/20px 435 system-ui rgb(25, 25, 25)
 time @ 1186,692 54x20 · "0d 0h" 12px/20px 380 system-ui rgb(92, 92, 92)
 span @ 954,716 86x20 · "Fable" 13px/20px 380 system-ui rgb(92, 92, 92)
 progress "Claude, Fable" @ 1040,723.5 112x5 · bg rgb(219, 219, 219) · round 3px
+i @ 1111,720.5 2x11 · bg rgb(25, 25, 25) · round 1px
 b @ 1152,716 34x20 · "0 %" 13px/20px 435 system-ui rgb(25, 25, 25)
 time @ 1186,716 54x20 · "0d 0h" 12px/20px 380 system-ui rgb(92, 92, 92)
 header @ 954,748 286x26 · "Codex" 14px/20px 500 system-ui rgb(25, 25, 25)
 span @ 954,754 14x14 · bg rgb(25, 25, 25) · mask 1let47
 span @ 1221,751 19x20 · "Pro" 12px/20px 380 system-ui rgb(92, 92, 92)
-span @ 954,776 86x20 · "Current session" 13px/20px 380 system-ui rgb(92, 92, 92)
+span @ 954,776 86x20 · "0 hours" 13px/20px 380 system-ui rgb(92, 92, 92)
 progress "Codex, Current session" @ 1040,783.5 112x5 · bg rgb(219, 219, 219) · round 3px
+i @ 1061.5,780.5 2x11 · bg rgb(25, 25, 25) · round 1px
 b @ 1152,776 34x20 · "0 %" 13px/20px 435 system-ui rgb(25, 25, 25)
 time @ 1186,776 54x20 · "0h 0m" 12px/20px 380 system-ui rgb(92, 92, 92)
 span @ 954,800 86x20 · "Week" 13px/20px 380 system-ui rgb(92, 92, 92)

@@ -6,24 +6,24 @@ icon ChevronLeft @ 268.5,14 20x20 · rgb(92, 92, 92) shape fgaejn line 1.6px · 
 button "Go forward" @ 300.5,6 36x36 · opacity 0.5
 icon ChevronRight @ 308.5,14 20x20 · rgb(92, 92, 92) shape 2nqef8 line 1.6px · opacity 0.5
 div @ 0,48 344.5x681 · bg rgb(255, 255, 255)
-.cl-nav-row @ 10,48 334.5x44
+.cl-nav-row @ 10,48 326.5x44
 icon Plus @ 18,60 20x20 · rgb(25, 25, 25) shape 1gnf4c7 line 1.6px
-.cl-nav-label @ 52,60 284.5x20 · "New thread" 16px/20px 380 system-ui rgb(25, 25, 25)
-.cl-nav-row @ 10,92 334.5x44
+.cl-nav-label @ 52,60 276.5x20 · "New thread" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-row @ 10,92 326.5x44
 icon Settings @ 18,104 20x20 · rgb(25, 25, 25) shape 1s7fd1h line 1.6px
-.cl-nav-label @ 52,104 284.5x20 · "Settings" 16px/20px 380 system-ui rgb(25, 25, 25)
-.cl-nav-row @ 10,136 334.5x44
+.cl-nav-label @ 52,104 276.5x20 · "Settings" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-row @ 10,136 326.5x44
 icon Plug02 @ 18,148 20x20 · rgb(25, 25, 25) shape 1br775t line 1.6px
-.cl-nav-label @ 52,148 284.5x20 · "Plugins" 16px/20px 380 system-ui rgb(25, 25, 25)
-.cl-nav-row @ 10,180 334.5x44
+.cl-nav-label @ 52,148 276.5x20 · "Plugins" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-row @ 10,180 326.5x44
 icon Zap @ 18,192 20x20 · rgb(25, 25, 25) shape 1w39vbo line 1.6px
-.cl-nav-label @ 52,192 284.5x20 · "Skills" 16px/20px 380 system-ui rgb(25, 25, 25)
-.cl-nav-row @ 10,224 334.5x44
+.cl-nav-label @ 52,192 276.5x20 · "Skills" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-row @ 10,224 326.5x44
 icon Repeat @ 18,236 20x20 · rgb(25, 25, 25) shape lts5yy line 1.6px
-.cl-nav-label @ 52,236 284.5x20 · "Automations" 16px/20px 380 system-ui rgb(25, 25, 25)
-.cl-nav-row @ 10,268 334.5x44
+.cl-nav-label @ 52,236 276.5x20 · "Automations" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-row @ 10,268 326.5x44
 icon MoreHorizontal @ 18,280 20x20 · rgb(25, 25, 25) shape mvumn9 line 1.6px
-.cl-nav-label @ 52,280 284.5x20 · "More" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-label @ 52,280 276.5x20 · "More" 16px/20px 380 system-ui rgb(25, 25, 25)
 div @ 0,330 344.5x450 · before "" 328.71875pxx8px bg rgb(255, 255, 255)
 div @ 8,338 328.5x24 · bg rgb(255, 255, 255) · round 6px · before "" 328.71875pxx8px bg rgb(255, 255, 255) · after "" 328.71875pxx4px bg rgb(255, 255, 255)
 span @ 16,340 45.5x20 · "Pinned" 14px/20px 500 system-ui rgb(92, 92, 92)
@@ -131,7 +131,7 @@ span @ 74,317 180.5x20 · "pytest tests/checkout -n 0" 15px/20px 380 system-ui r
 span @ 24,367.5 69x22 · "Working..." 15px/22px 380 system-ui rgb(92, 92, 92) · mask 1ukqmqa
 div @ 0,469 402x311 · bg rgb(255, 255, 255)
 div @ 0,445 402x24 · image 19es8gw
-section "Queued messages" @ 16,469 370x237 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 14px · shadow ppmhnm
+section "Queued messages" @ 16,469 370x237 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 20px · shadow ppmhnm
 button "Toggle queued messages" @ 21,474 360x36 · after "" 14pxx14px bg rgb(115, 115, 115) mask 1n8f8rm
 span @ 33,482 42.5x20 · "Queue" 14px/20px 380 system-ui rgb(92, 92, 92)
 span @ 81.5,485.5 8x13 · "0" 13px/13px 380 system-ui rgb(115, 115, 115)
@@ -163,7 +163,7 @@ span @ 49,673 127.5x15 · "Scheduled for 0:0 PM" 12px/15px 380 system-ui rgb(115
 span @ 180.5,673 35x15 · "· in 0h" 12px/15px 380 system-ui rgb(115, 115, 115)
 button @ 347,652.5 32x32 · bg rgb(242, 242, 242) · round 6px · before "" 16pxx32px image x87tml
 icon MoreHorizontal @ 355,660.5 16x16 · rgb(92, 92, 92) shape mvumn9 line 1.6px
-form @ 16,714 370x50 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 14px · shadow qq5e5e
+form @ 16,714 370x50 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 26px · shadow qq5e5e
 button "Start voice input" @ 293,719 40x40
 icon Mic @ 305,731 16x16 · rgb(25, 25, 25) shape lsohqi line 1.6px
 button "Stop run" @ 337,719 40x40

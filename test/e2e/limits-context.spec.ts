@@ -121,10 +121,10 @@ test.describe("the card of the limits", () => {
     await expect(lines(page)).toHaveCount(5);
     expect(await names(card(page).locator("header"))).toEqual([expect.stringMatching(/Claude\s*Max 20x/), expect.stringMatching(/Codex\s*Pro/)]);
     expect((await names(lines(page))).map((line) => line.split(/\s*\n\s*/).join(" | "))).toEqual([
-      "Current session | 36% | 2h 30m",
+      "5 hours | 36% | 2h 30m",
       "Week | 62% | 2d 12h",
       "Fable | 88% | 2d 12h",
-      "Current session | 12% | 4h 0m",
+      "5 hours | 12% | 4h 0m",
       "Week | 97% | 20h 0m",
     ]);
     for (const line of await lines(page).all()) expect((await box(line)).height).toBe(24);
@@ -141,7 +141,7 @@ test.describe("the card of the limits", () => {
     await rings(page).hover();
     await expect(lines(page)).toHaveCount(5);
     const cut = await lines(page).locator("span:first-child").evaluateAll((list) => list.filter((name) => name.scrollWidth > name.clientWidth).map((name) => name.textContent));
-    expect(cut).toEqual(KNOWN_CUT);
+    expect(cut).toEqual([]);
   });
 
   test("with the pace on, a line says how much time has passed", async ({ page, app, world }) => {
@@ -167,8 +167,6 @@ test.describe("the card of the limits", () => {
     await expect(lines(page).nth(1)).not.toHaveAttribute("data-level");
   });
 });
-/** Known defect: the column is made for "5 hours", and bb calls that limit "Current session". */
-const KNOWN_CUT = ["Current session", "Current session"];
 
 test.describe("plan limits as bars", () => {
   test.beforeEach(async ({ world }) => world.set({ limitsStyle: "bars" }));
@@ -205,7 +203,8 @@ test.describe("plan limits as bars", () => {
     await world.set({ limitsPace: true });
     await app.thread("short");
     await rings(page).hover();
-    await expect(card(page).locator(".cl-column > i").first()).toBeVisible();
+    // Every limit has one, also those bb calls "Current session" and "Fable".
+    await expect(card(page).locator(".cl-column > i")).toHaveCount(5);
   });
 });
 

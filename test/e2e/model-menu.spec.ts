@@ -149,7 +149,6 @@ test.describe("the menu", () => {
   });
 
   test("right goes into Effort", async ({ page, app }) => {
-    test.fail(true, "Known defect: Effort opens, but the focus lands on the first provider tab");
     await app.thread("short");
     await open(page);
     await effortRow(page).focus();

@@ -112,7 +112,6 @@ test.describe("text", () => {
   });
 
   test("a quote has a grey rule, not a blue one", async ({ page, app }) => {
-    test.fail(true, "Known defect: the rule that takes bb's blue frame off pictures hides this one as well");
     await app.thread("rich");
     expect(await css(answer(page).locator("> blockquote"), "border-left-color")).toBe(await paint(page, "var(--cl-ring)"));
   });
@@ -347,7 +346,6 @@ test.describe("finished work", () => {
   });
 
   test("what a helper found stands on the edge of its steps", async ({ page, app }) => {
-    test.fail(true, "Known defect: the last line is 8px further in than the steps above it");
     await app.thread("rich");
     await unfold(page);
     await page.locator("[data-timeline-items] .group\\/timeline-row > button", { hasText: "Ran agent" }).first().click();

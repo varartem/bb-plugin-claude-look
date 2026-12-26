@@ -178,7 +178,7 @@ span @ 509,516 145.5x20 · "Check the other suites" 14px/20px 380 system-ui rgb(
 button @ 434,546 906x20
 span @ 434,546 199x20 · "Ran 0 command, explored 0 file" 14px/20px 380 system-ui rgb(115, 115, 115)
 p @ 434,578 864x21 · "Two tests share a port." 15px/21px 380 system-ui rgb(25, 25, 25)
-p @ 442,613 864x21 · "Two tests share a port." 15px/21px 380 system-ui rgb(25, 25, 25)
+p @ 434,613 864x21 · "Two tests share a port." 15px/21px 380 system-ui rgb(25, 25, 25)
 button @ 420,647 920x22
 icon Terminal @ 420,650 14x14 · rgb(115, 115, 115) shape 13pgktc line 1.6px
 span @ 440,647 24.5x20 · "Ran" 14px/20px 380 system-ui rgb(115, 115, 115)

@@ -127,7 +127,7 @@ span @ 1193.5,873.5 11x11 · bg rgb(25, 25, 25) · mask 1let47
 header @ 954,664 286x26 · "Claude" 14px/20px 500 system-ui rgb(25, 25, 25)
 span @ 954,670 14x14 · bg rgb(25, 25, 25) · mask 1bxpceo
 span @ 1192.5,667 47.5x20 · "Max 0x" 12px/20px 380 system-ui rgb(92, 92, 92)
-span @ 954,692 86x20 · "Current session" 13px/20px 380 system-ui rgb(92, 92, 92)
+span @ 954,692 86x20 · "0 hours" 13px/20px 380 system-ui rgb(92, 92, 92)
 progress "Claude, Current session" @ 1040,699.5 112x5 · bg rgb(219, 219, 219) · round 3px
 b @ 1152,692 34x20 · "0 %" 13px/20px 435 system-ui rgb(25, 25, 25)
 time @ 1186,692 54x20 · "0h 0m" 12px/20px 380 system-ui rgb(92, 92, 92)
@@ -142,7 +142,7 @@ time @ 1186,740 54x20 · "0d 0h" 12px/20px 380 system-ui rgb(92, 92, 92)
 header @ 954,772 286x26 · "Codex" 14px/20px 500 system-ui rgb(25, 25, 25)
 span @ 954,778 14x14 · bg rgb(25, 25, 25) · mask 1let47
 span @ 1221,775 19x20 · "Pro" 12px/20px 380 system-ui rgb(92, 92, 92)
-span @ 954,800 86x20 · "Current session" 13px/20px 380 system-ui rgb(92, 92, 92)
+span @ 954,800 86x20 · "0 hours" 13px/20px 380 system-ui rgb(92, 92, 92)
 progress "Codex, Current session" @ 1040,807.5 112x5 · bg rgb(219, 219, 219) · round 3px
 b @ 1152,800 34x20 · "0 %" 13px/20px 435 system-ui rgb(25, 25, 25)
 time @ 1186,800 54x20 · "0h 0m" 12px/20px 380 system-ui rgb(92, 92, 92)

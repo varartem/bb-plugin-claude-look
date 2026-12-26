@@ -42,16 +42,7 @@ npm run test:coverage          # какие функции и правила CSS
 
 Тесты с пометкой `Known defect` описывают, как должно быть, и пока ожидаемо не проходят. Когда дефект исправлен, такой тест сам об этом скажет: уберите из него `test.fail` или `it.fails`.
 
-| Дефект | Тест |
-| --- | --- |
-| Нет отметки темпа у пятичасового лимита и у лимита на модель: bb зовёт их «Current session» и «Fable», и период по названию не угадывается | `unit/usage` › periodOf |
-| У цитат в чате нет полоски слева | `chat` › a quote has a grey rule |
-| Программа не выделена цветом после `CI=1` и на строке после комментария | `commands` › colours of commands |
-| Итог помощника на 8 px правее его шагов | `chat` › what a helper found |
-| Стрелка вправо открывает Effort, но фокус остаётся в главном меню | `model-menu` › right goes into Effort |
-| Телефон: касание мимо шторки нажимает и то, что под ней (WebKit) | `home.phone` › More, `thread.phone` › the sheet of the models |
-| Телефон: верхние строки сайдбара упираются в правый край | `home.phone` › its rows keep clear |
-| Телефон: углы поля ввода 14 px вместо 26 | `thread.phone` › its corners are rounder |
+Сейчас таких нет.
 
 ## Чего тесты не видят
 

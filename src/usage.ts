@@ -45,7 +45,9 @@ export function periodOf(label: string): number | null {
   const hours = /^(five|\d+)[- ]?h(ou)?r/i.exec(label)?.[1];
   if (hours) return (hours.toLowerCase() === "five" ? 5 : Number(hours)) * HOUR;
   if (/^(daily|day)\b/i.test(label)) return 24 * HOUR;
-  if (/^week/i.test(label)) return 7 * 24 * HOUR;
+  // bb's names for the five hours of a plan and for the week of a single model.
+  if (/^current session\b/i.test(label)) return 5 * HOUR;
+  if (/^(week|fable|opus|sonnet|haiku)/i.test(label)) return 7 * 24 * HOUR;
   return null;
 }
 
@@ -129,7 +131,7 @@ export function runsOut(limit: Limit): boolean {
 
 export const shortLabel = (label: string) =>
   label
-    .replace(/^five-hour limit$/i, "5 hours")
+    .replace(/^(five-hour limit|current session)$/i, "5 hours")
     .replace(/^weekly limit$/i, "Week")
     .replace(/^weekly\b/i, "Week")
     .replace(/ limit$/i, "");

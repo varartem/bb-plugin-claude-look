@@ -34,13 +34,11 @@ describe("periodOf", () => {
     ["Monthly limit", null],
     ["Credits", null],
     ["", null],
-  ])("%j", (label, period) => expect(periodOf(label)).toBe(period));
-
-  // Known defect: this is what bb calls these two, so they get no mark of the pace.
-  it.fails.each([
+    // What bb calls the five hours of a plan, and the week of a single model.
     ["Current session", 5 * HOUR],
     ["Fable", 7 * DAY],
-  ])("%j, as bb names it", (label, period) => expect(periodOf(label)).toBe(period));
+    ["Sessions", null],
+  ])("%j", (label, period) => expect(periodOf(label)).toBe(period));
 });
 
 describe("levelOf", () => {
@@ -92,6 +90,7 @@ describe("runsOut", () => {
 describe("shortLabel", () => {
   it.each([
     ["Five-hour limit", "5 hours"],
+    ["Current session", "5 hours"],
     ["Weekly limit", "Week"],
     ["Weekly · Fable", "Week · Fable"],
     ["Weekly Opus limit", "Week Opus"],

@@ -8,6 +8,7 @@ import { ModelMenu } from "./src/model-menu";
 import { NavigationRows } from "./src/navigation";
 import { watchFiles } from "./src/outline";
 import { watchPalette } from "./src/palette";
+import { guardSheets } from "./src/phone";
 import { watchSidebar } from "./src/sidebar-peek";
 import "./app.css";
 
@@ -54,6 +55,11 @@ export default definePluginApp((app) => {
   app.contentScripts.register({
     id: "palette",
     mount: ({ signal }) => watchPalette(signal),
+  });
+
+  app.contentScripts.register({
+    id: "sheets",
+    mount: ({ signal }) => guardSheets(signal),
   });
 
   app.contentScripts.register({

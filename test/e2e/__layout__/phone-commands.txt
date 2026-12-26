@@ -6,24 +6,24 @@ icon ChevronLeft @ 268.5,14 20x20 · rgb(92, 92, 92) shape fgaejn line 1.6px · 
 button "Go forward" @ 300.5,6 36x36 · opacity 0.5
 icon ChevronRight @ 308.5,14 20x20 · rgb(92, 92, 92) shape 2nqef8 line 1.6px · opacity 0.5
 div @ 0,48 344.5x681 · bg rgb(255, 255, 255)
-.cl-nav-row @ 10,48 334.5x44
+.cl-nav-row @ 10,48 326.5x44
 icon Plus @ 18,60 20x20 · rgb(25, 25, 25) shape 1gnf4c7 line 1.6px
-.cl-nav-label @ 52,60 284.5x20 · "New thread" 16px/20px 380 system-ui rgb(25, 25, 25)
-.cl-nav-row @ 10,92 334.5x44
+.cl-nav-label @ 52,60 276.5x20 · "New thread" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-row @ 10,92 326.5x44
 icon Settings @ 18,104 20x20 · rgb(25, 25, 25) shape 1s7fd1h line 1.6px
-.cl-nav-label @ 52,104 284.5x20 · "Settings" 16px/20px 380 system-ui rgb(25, 25, 25)
-.cl-nav-row @ 10,136 334.5x44
+.cl-nav-label @ 52,104 276.5x20 · "Settings" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-row @ 10,136 326.5x44
 icon Plug02 @ 18,148 20x20 · rgb(25, 25, 25) shape 1br775t line 1.6px
-.cl-nav-label @ 52,148 284.5x20 · "Plugins" 16px/20px 380 system-ui rgb(25, 25, 25)
-.cl-nav-row @ 10,180 334.5x44
+.cl-nav-label @ 52,148 276.5x20 · "Plugins" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-row @ 10,180 326.5x44
 icon Zap @ 18,192 20x20 · rgb(25, 25, 25) shape 1w39vbo line 1.6px
-.cl-nav-label @ 52,192 284.5x20 · "Skills" 16px/20px 380 system-ui rgb(25, 25, 25)
-.cl-nav-row @ 10,224 334.5x44
+.cl-nav-label @ 52,192 276.5x20 · "Skills" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-row @ 10,224 326.5x44
 icon Repeat @ 18,236 20x20 · rgb(25, 25, 25) shape lts5yy line 1.6px
-.cl-nav-label @ 52,236 284.5x20 · "Automations" 16px/20px 380 system-ui rgb(25, 25, 25)
-.cl-nav-row @ 10,268 334.5x44
+.cl-nav-label @ 52,236 276.5x20 · "Automations" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-row @ 10,268 326.5x44
 icon MoreHorizontal @ 18,280 20x20 · rgb(25, 25, 25) shape mvumn9 line 1.6px
-.cl-nav-label @ 52,280 284.5x20 · "More" 16px/20px 380 system-ui rgb(25, 25, 25)
+.cl-nav-label @ 52,280 276.5x20 · "More" 16px/20px 380 system-ui rgb(25, 25, 25)
 div @ 0,330 344.5x450 · before "" 328.71875pxx8px bg rgb(255, 255, 255)
 div @ 8,338 328.5x24 · bg rgb(255, 255, 255) · round 6px · before "" 328.71875pxx8px bg rgb(255, 255, 255) · after "" 328.71875pxx4px bg rgb(255, 255, 255)
 span @ 16,340 45.5x20 · "Pinned" 14px/20px 500 system-ui rgb(92, 92, 92)
@@ -121,7 +121,7 @@ icon Copy @ 350,133 16x16 · rgb(25, 25, 25) shape 1ed889y line 1.6px
 span @ 38,133.5 16x15.5 · "CI" 13px/20px 380 ui-monospace rgb(25, 25, 25)
 span @ 54,133.5 8x15.5 · "=" 13px/20px 380 ui-monospace rgb(25, 25, 25)
 span @ 62,133.5 8x15.5 · "0" 13px/20px 380 ui-monospace rgb(95, 95, 95)
-span @ 78,133.5 48x15.5 · "pytest" 13px/20px 380 ui-monospace rgb(95, 95, 95)
+span @ 78,133.5 48x15.5 · "pytest" 13px/20px 380 ui-monospace rgb(25, 25, 25)
 span @ 134.5,133.5 40x15.5 · "tests" 13px/20px 380 ui-monospace rgb(95, 95, 95)
 span @ 174.5,133.5 8x15.5 · "/" 13px/20px 380 ui-monospace rgb(95, 95, 95)
 span @ 182.5,133.5 64.5x15.5 · "checkout" 13px/20px 380 ui-monospace rgb(95, 95, 95)
@@ -177,7 +177,7 @@ icon Play @ 320,267 16x16 · rgb(25, 25, 25) shape 18r7we0 line 1.6px
 button "Copy code" @ 344,261 28x28
 icon Copy @ 350,267 16x16 · rgb(25, 25, 25) shape 1ed889y line 1.6px
 span @ 38,267.5 209x15.5 · "# start the database first" 13px/20px 380 ui-monospace rgb(115, 115, 115)
-span @ 38,287.5 48x15.5 · "docker" 13px/20px 380 ui-monospace rgb(95, 95, 95)
+span @ 38,287.5 48x15.5 · "docker" 13px/20px 380 ui-monospace rgb(25, 25, 25)
 span @ 94.5,287.5 56.5x15.5 · "compose" 13px/20px 380 ui-monospace rgb(95, 95, 95)
 span @ 158.5,287.5 16x15.5 · "up" 13px/20px 380 ui-monospace rgb(95, 95, 95)
 span @ 182.5,287.5 8x15.5 · "-" 13px/20px 380 ui-monospace rgb(95, 95, 95)
@@ -249,7 +249,7 @@ button "Reply in side chat" @ 172,646 40x40
 icon SideChat @ 184,658 16x16 · rgb(92, 92, 92) shape hsyxpr line 1.6px
 div @ 0,706 402x74 · bg rgb(255, 255, 255)
 div @ 0,682 402x24 · image 19es8gw
-form @ 16,714 370x50 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 14px · shadow qq5e5e
+form @ 16,714 370x50 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 26px · shadow qq5e5e
 button "Start voice input" @ 337,719 40x40
 icon Mic @ 349,731 16x16 · rgb(25, 25, 25) shape lsohqi line 1.6px
 button "Toggle sidebar (⌘ \)" @ 12,6 36x36

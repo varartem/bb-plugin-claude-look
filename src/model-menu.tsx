@@ -113,7 +113,7 @@ function onArrows(event: KeyboardEvent<HTMLElement>) {
     case "ArrowRight": {
       if (rows[at]?.getAttribute("aria-haspopup") !== "menu") return;
       rows[at].click();
-      popover.querySelector<HTMLElement>("[popover]:popover-open button")?.focus();
+      popover.querySelector<HTMLElement>(":scope [popover]:popover-open button")?.focus();
       break;
     }
     case "ArrowLeft": {

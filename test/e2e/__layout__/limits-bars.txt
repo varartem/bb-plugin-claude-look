@@ -128,35 +128,38 @@ span @ 1138,872.5 13x13 · bg rgb(25, 25, 25) · mask 1bxpceo
 span @ 1182,872.5 13x13 · bg rgb(25, 25, 25) · mask 1let47
 .cl-column @ 1200,872 4x14 · bg rgb(219, 219, 219) · round 2px · before "" 4pxx1.95312px bg rgb(37, 125, 224)
 .cl-column @ 1206,872 4x14 · bg rgb(219, 219, 219) · round 2px · before "" 4pxx13.5781px bg rgb(208, 73, 61)
-.cl-pop "Plan limits" @ 809,643 446x216 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgba(0, 0, 0, 0.12) · round 14px · shadow 1l2fpso
-header @ 824,654 227x26 · "Claude" 14px/20px 500 system-ui rgb(25, 25, 25)
-span @ 824,660 14x14 · bg rgb(25, 25, 25) · mask 1bxpceo
-div @ 824,686 70.5x136 · "Current session" 13px/18px 380 system-ui rgb(25, 25, 25)
-b @ 845,686 28.5x18 · "0 %" 13px/18px 435 system-ui rgb(25, 25, 25)
-.cl-column "Claude, Current session" @ 846,708 26x72 · bg rgb(219, 219, 219) · round 7px · before "" 26pxx25.9141px bg rgb(37, 125, 224) round 7px
-time @ 837.5,804 43x18 · "0h 0m" 12px/18px 380 system-ui rgb(92, 92, 92)
-div @ 902,686 70.5x136 · "Week" 13px/18px 380 system-ui rgb(25, 25, 25)
-b @ 923,686 28.5x18 · "0 %" 13px/18px 435 system-ui rgb(25, 25, 25)
-.cl-column "Claude, Weekly limit" @ 924.5,708 26x72 · bg rgb(219, 219, 219) · round 7px · before "" 26pxx44.6328px bg rgb(37, 125, 224) round 7px
-i @ 920.5,732.5 34x2 · bg rgb(25, 25, 25) · round 1px
-time @ 918.5,804 37.5x18 · "0d 0h" 12px/18px 380 system-ui rgb(92, 92, 92)
-div @ 980.5,686 70.5x136 · "Fable" 13px/18px 380 system-ui rgb(25, 25, 25)
-b @ 1001.5,686 28.5x18 · "0 %" 13px/18px 435 system-ui rgb(25, 25, 25)
-.cl-column "Claude, Fable" @ 1003,708 26x72 · bg rgb(219, 219, 219) · round 7px · before "" 26pxx63.3594px bg rgb(229, 165, 49) round 7px
-time @ 997,804 37.5x18 · "0d 0h" 12px/18px 380 system-ui rgb(92, 92, 92)
-header @ 1079,654 161x26 · "Codex" 14px/20px 500 system-ui rgb(25, 25, 25)
-span @ 1079,660 14x14 · bg rgb(25, 25, 25) · mask 1let47
-div @ 1079,686 76.5x136 · "Current session" 13px/18px 380 system-ui rgb(25, 25, 25)
-b @ 1103,686 28.5x18 · "0 %" 13px/18px 435 system-ui rgb(25, 25, 25)
-.cl-column "Codex, Current session" @ 1104,708 26x72 · bg rgb(219, 219, 219) · round 7px · before "" 26pxx8.63281px bg rgb(37, 125, 224) round 7px
-time @ 1099,804 36x18 · "0h 0m" 12px/18px 380 system-ui rgb(92, 92, 92)
-div @ 1163.5,686 76.5x136 · "Week" 13px/18px 380 system-ui rgb(25, 25, 25)
-b @ 1187.5,686 28.5x18 · "0 %" 13px/18px 435 system-ui rgb(25, 25, 25)
-.cl-column "Codex, Weekly limit" @ 1188.5,708 26x72 · bg rgb(219, 219, 219) · round 7px · before "" 26pxx69.8359px bg rgb(208, 73, 61) round 7px
-i @ 1184.5,715.5 34x2 · bg rgb(25, 25, 25) · round 1px
-time @ 1180,804 43x18 · "0h 0m" 12px/18px 380 system-ui rgb(92, 92, 92)
-.cl-key @ 824,830 416x16 · "Time passed. Past it, the limit won’" 12px/16px 380 system-ui rgb(92, 92, 92)
-i @ 824,833.5 2x10 · bg rgb(25, 25, 25) · round 1px
+.cl-pop "Plan limits" @ 883,643 372x216 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgba(0, 0, 0, 0.12) · round 14px · shadow 1l2fpso
+header @ 898,654 190x26 · "Claude" 14px/20px 500 system-ui rgb(25, 25, 25)
+span @ 898,660 14x14 · bg rgb(25, 25, 25) · mask 1bxpceo
+div @ 898,686 58x136 · "0 hours" 13px/18px 380 system-ui rgb(25, 25, 25)
+b @ 912.5,686 28.5x18 · "0 %" 13px/18px 435 system-ui rgb(25, 25, 25)
+.cl-column "Claude, Current session" @ 914,708 26x72 · bg rgb(219, 219, 219) · round 7px · before "" 26pxx25.9141px bg rgb(37, 125, 224) round 7px
+i @ 910,743 34x2 · bg rgb(25, 25, 25) · round 1px
+time @ 905.5,804 43x18 · "0h 0m" 12px/18px 380 system-ui rgb(92, 92, 92)
+div @ 964,686 58x136 · "Week" 13px/18px 380 system-ui rgb(25, 25, 25)
+b @ 978.5,686 28.5x18 · "0 %" 13px/18px 435 system-ui rgb(25, 25, 25)
+.cl-column "Claude, Weekly limit" @ 980,708 26x72 · bg rgb(219, 219, 219) · round 7px · before "" 26pxx44.6328px bg rgb(37, 125, 224) round 7px
+i @ 976,732.5 34x2 · bg rgb(25, 25, 25) · round 1px
+time @ 974,804 37.5x18 · "0d 0h" 12px/18px 380 system-ui rgb(92, 92, 92)
+div @ 1030,686 58x136 · "Fable" 13px/18px 380 system-ui rgb(25, 25, 25)
+b @ 1044.5,686 28.5x18 · "0 %" 13px/18px 435 system-ui rgb(25, 25, 25)
+.cl-column "Claude, Fable" @ 1046,708 26x72 · bg rgb(219, 219, 219) · round 7px · before "" 26pxx63.3594px bg rgb(229, 165, 49) round 7px
+i @ 1042,732.5 34x2 · bg rgb(25, 25, 25) · round 1px
+time @ 1040,804 37.5x18 · "0d 0h" 12px/18px 380 system-ui rgb(92, 92, 92)
+header @ 1116,654 124x26 · "Codex" 14px/20px 500 system-ui rgb(25, 25, 25)
+span @ 1116,660 14x14 · bg rgb(25, 25, 25) · mask 1let47
+div @ 1116,686 58x136 · "0 hours" 13px/18px 380 system-ui rgb(25, 25, 25)
+b @ 1130.5,686 28.5x18 · "0 %" 13px/18px 435 system-ui rgb(25, 25, 25)
+.cl-column "Codex, Current session" @ 1132,708 26x72 · bg rgb(219, 219, 219) · round 7px · before "" 26pxx8.63281px bg rgb(37, 125, 224) round 7px
+i @ 1128,764.5 34x2 · bg rgb(25, 25, 25) · round 1px
+time @ 1127,804 36x18 · "0h 0m" 12px/18px 380 system-ui rgb(92, 92, 92)
+div @ 1182,686 58x136 · "Week" 13px/18px 380 system-ui rgb(25, 25, 25)
+b @ 1196.5,686 28.5x18 · "0 %" 13px/18px 435 system-ui rgb(25, 25, 25)
+.cl-column "Codex, Weekly limit" @ 1198,708 26x72 · bg rgb(219, 219, 219) · round 7px · before "" 26pxx69.8359px bg rgb(208, 73, 61) round 7px
+i @ 1194,715.5 34x2 · bg rgb(25, 25, 25) · round 1px
+time @ 1189.5,804 43x18 · "0h 0m" 12px/18px 380 system-ui rgb(92, 92, 92)
+.cl-key @ 898,830 342x16 · "Time passed. Past it, the limit won’" 12px/16px 380 system-ui rgb(92, 92, 92)
+i @ 898,833.5 2x10 · bg rgb(25, 25, 25) · round 1px
 .cl-meter-cover @ 1316,867 32x24
 .cl-model-button @ 1215,865 103x28
 .cl-item-label @ 1222,869.5 55x19.5 · "Opus 0.0" 13px/19.5px 435 system-ui rgb(25, 25, 25)

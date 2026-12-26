@@ -50,7 +50,6 @@ test.describe("the message box of an open thread", () => {
   });
 
   test("its corners are rounder than on the wide screen", async ({ page, app }) => {
-    test.fail(true, "Known defect: the rule for the wide screen is stronger, so they stay at 14px");
     await app.thread("short");
     expect(await css(page.locator("form[data-promptbox]"), "border-radius")).toBe("26px");
   });
@@ -131,7 +130,6 @@ test.describe("the sheet of the models", () => {
   });
 
   test("a press beside it lands on nothing else", async ({ page, app }) => {
-    test.fail(true, "Known defect: in Safari the dark ground does not take the press, and it reaches the page below");
     await write(page, app);
     const below = await box(page.locator('header button[aria-label="Thread actions"]'));
     await button(page).tap();
