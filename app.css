@@ -751,14 +751,21 @@
   display: flex;
   flex-direction: column;
 }
+/* Closed sections stand close together, an open one ends with some room. */
 [data-cl-groups] > div {
-  margin-block: 0 8px;
+  margin-block: 0;
+}
+[data-cl-groups] [data-sidebar="group-label"] + .mt-1 {
+  padding-bottom: 8px;
 }
 [data-cl-in] {
   position: relative;
 }
-[data-cl-groups] > [data-cl-in]:not([data-cl-last]) {
-  margin-bottom: 0;
+[data-cl-groups] > .cl-folder {
+  margin-top: 6px;
+}
+[data-cl-groups] > [data-cl-last] {
+  margin-bottom: 6px;
 }
 [data-cl-groups] > [data-cl-shut]:not(.cl-folder) {
   display: none;

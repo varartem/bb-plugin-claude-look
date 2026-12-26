@@ -68,56 +68,53 @@ a "Open Things to remember" @ 16,402 276.5x40
 span @ 17,415 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
 span @ 40,411 138x22 · "Things to remember" 15px/22px 380 system-ui rgb(25, 25, 25)
 span "Unread thread succeeded" @ 315.5,419 6x6 · bg oklab(0.47478 0 0 / 0.6) · round 340282001837565597733306976381245063168px
-.cl-folder @ 8,450 328.5x48 · after "" 336.71875pxx48px bg rgb(25, 25, 25) round 12px 12px 0px 0px
-.cl-folder-name @ 8,454 328.5x44
-.cl-folder-title @ 16,465 228.5x22 · "Job" 16px/22px 600 system-ui rgb(25, 25, 25)
-.cl-folder-count @ 252.5,465 16x22 · "0" 12px/22px 400 system-ui rgb(115, 115, 115)
-icon ChevronRight @ 276.5,470 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
-.cl-folder-more "Job folder actions" @ 296.5,454 44x44
-icon MoreHorizontal @ 310.5,468 16x16 · rgb(92, 92, 92) shape mvumn9 line 1.6px
-div @ 8,498 328.5x28 · after "" 336.71875pxx28px bg rgb(25, 25, 25)
-div @ 8,498 328.5x24 · bg rgb(255, 255, 255) · round 6px · before "" 328.71875pxx8px bg rgb(255, 255, 255) · after "" 328.71875pxx4px bg rgb(255, 255, 255)
-span @ 16,500 34x20 · "Later" 14px/20px 500 system-ui rgb(92, 92, 92)
-button "Collapse Later section" @ 54,498 24x24
-icon ChevronRight @ 60,504 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
-button "New thread in Later section" @ 268.5,492 32x36
-icon MessageSquarePlus @ 276.5,502 16x16 · bg rgb(115, 115, 115) · mask 1o5gwb8 · rgb(115, 115, 115) shape 1y5z3xu line 1.6px
-button "Later section actions" @ 300.5,492 36x36
-icon MoreHorizontal @ 310.5,502 16x16 · rgb(115, 115, 115) shape mvumn9 line 1.6px
-div @ 8,526 328.5x72 · after "" 336.71875pxx72px bg rgb(25, 25, 25) round 0px 0px 12px 12px
-div @ 8,526 328.5x24 · bg rgb(255, 255, 255) · round 6px · before "" 328.71875pxx8px bg rgb(255, 255, 255) · after "" 328.71875pxx4px bg rgb(255, 255, 255)
-span @ 16,528 34.5x20 · "Work" 14px/20px 500 system-ui rgb(92, 92, 92)
-button "Collapse Work section" @ 54.5,526 24x24
-icon ChevronRight @ 60.5,532 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
-button "New thread in Work section" @ 268.5,520 32x36
-icon MessageSquarePlus @ 276.5,530 16x16 · bg rgb(115, 115, 115) · mask 1o5gwb8 · rgb(115, 115, 115) shape 1y5z3xu line 1.6px
-button "Work section actions" @ 300.5,520 36x36
-icon MoreHorizontal @ 310.5,530 16x16 · rgb(115, 115, 115) shape mvumn9 line 1.6px
-a "Open Update the changelog" @ 16,554 276.5x40
-span @ 17,567 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,563 152x22 · "Update the changelog" 15px/22px 380 system-ui rgb(25, 25, 25)
-.cl-folder @ 8,606 328.5x79 · after "" 336.71875pxx79px bg rgb(25, 25, 25) round 12px
-.cl-folder-name @ 8,610 328.5x44
-.cl-folder-title @ 16,621 228.5x22 · "Ideas" 16px/22px 600 system-ui rgb(25, 25, 25)
-.cl-folder-count @ 252.5,621 16x22 · "0" 12px/22px 400 system-ui rgb(115, 115, 115)
-icon ChevronRight @ 276.5,626 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
-.cl-folder-more "Ideas folder actions" @ 296.5,610 44x44
-icon MoreHorizontal @ 310.5,624 16x16 · rgb(92, 92, 92) shape mvumn9 line 1.6px
-p @ 16,656 312.5x19 · "Choose its sections in the menu." 14px/19px 380 system-ui rgb(115, 115, 115)
-div @ 8,693 328.5x24 · bg rgb(255, 255, 255) · round 6px · before "" 328.71875pxx8px bg rgb(255, 255, 255) · after "" 328.71875pxx4px bg rgb(255, 255, 255)
-span @ 16,695 54x20 · "Threads" 14px/20px 500 system-ui rgb(92, 92, 92)
-button "Collapse Threads section" @ 74,693 24x24
-icon ChevronRight @ 80,699 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
-button "New thread in Threads" @ 268.5,687 32x36
-icon MessageSquarePlus @ 276.5,697 16x16 · bg rgb(115, 115, 115) · mask 1o5gwb8 · rgb(115, 115, 115) shape 1y5z3xu line 1.6px
-button "Threads actions" @ 300.5,687 36x36
-icon MoreHorizontal @ 310.5,697 16x16 · rgb(115, 115, 115) shape mvumn9 line 1.6px
-a "Open Fix the flaky checkout test" @ 16,721 276.5x40
-span @ 17,734 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,730 179x22 · "Fix the flaky checkout test" 15px/22px 380 system-ui rgb(25, 25, 25)
-a "Open Migrate every suite" @ 16,763 276.5x17
-span @ 17,776 14x4 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,772 130.5x8 · "Migrate every suite" 15px/22px 380 system-ui rgb(25, 25, 25)
+.cl-folder @ 8,456 328.5x48 · after "" 336.71875pxx48px bg rgb(25, 25, 25) round 12px 12px 0px 0px
+.cl-folder-name @ 8,460 328.5x44
+.cl-folder-title @ 16,471 228.5x22 · "Job" 16px/22px 600 system-ui rgb(25, 25, 25)
+.cl-folder-count @ 252.5,471 16x22 · "0" 12px/22px 400 system-ui rgb(115, 115, 115)
+icon ChevronRight @ 276.5,476 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
+.cl-folder-more "Job folder actions" @ 296.5,460 44x44
+icon MoreHorizontal @ 310.5,474 16x16 · rgb(92, 92, 92) shape mvumn9 line 1.6px
+div @ 8,504 328.5x36 · after "" 336.71875pxx36px bg rgb(25, 25, 25)
+div @ 8,504 328.5x24 · bg rgb(255, 255, 255) · round 6px · before "" 328.71875pxx8px bg rgb(255, 255, 255) · after "" 328.71875pxx4px bg rgb(255, 255, 255)
+span @ 16,506 34x20 · "Later" 14px/20px 500 system-ui rgb(92, 92, 92)
+button "Collapse Later section" @ 54,504 24x24
+icon ChevronRight @ 60,510 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
+button "New thread in Later section" @ 268.5,498 32x36
+icon MessageSquarePlus @ 276.5,508 16x16 · bg rgb(115, 115, 115) · mask 1o5gwb8 · rgb(115, 115, 115) shape 1y5z3xu line 1.6px
+button "Later section actions" @ 300.5,498 36x36
+icon MoreHorizontal @ 310.5,508 16x16 · rgb(115, 115, 115) shape mvumn9 line 1.6px
+div @ 8,540 328.5x80 · after "" 336.71875pxx80px bg rgb(25, 25, 25) round 0px 0px 12px 12px
+div @ 8,540 328.5x24 · bg rgb(255, 255, 255) · round 6px · before "" 328.71875pxx8px bg rgb(255, 255, 255) · after "" 328.71875pxx4px bg rgb(255, 255, 255)
+span @ 16,542 34.5x20 · "Work" 14px/20px 500 system-ui rgb(92, 92, 92)
+button "Collapse Work section" @ 54.5,540 24x24
+icon ChevronRight @ 60.5,546 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
+button "New thread in Work section" @ 268.5,534 32x36
+icon MessageSquarePlus @ 276.5,544 16x16 · bg rgb(115, 115, 115) · mask 1o5gwb8 · rgb(115, 115, 115) shape 1y5z3xu line 1.6px
+button "Work section actions" @ 300.5,534 36x36
+icon MoreHorizontal @ 310.5,544 16x16 · rgb(115, 115, 115) shape mvumn9 line 1.6px
+a "Open Update the changelog" @ 16,568 276.5x40
+span @ 17,581 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,577 152x22 · "Update the changelog" 15px/22px 380 system-ui rgb(25, 25, 25)
+.cl-folder @ 8,632 328.5x79 · after "" 336.71875pxx79px bg rgb(25, 25, 25) round 12px
+.cl-folder-name @ 8,636 328.5x44
+.cl-folder-title @ 16,647 228.5x22 · "Ideas" 16px/22px 600 system-ui rgb(25, 25, 25)
+.cl-folder-count @ 252.5,647 16x22 · "0" 12px/22px 400 system-ui rgb(115, 115, 115)
+icon ChevronRight @ 276.5,652 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
+.cl-folder-more "Ideas folder actions" @ 296.5,636 44x44
+icon MoreHorizontal @ 310.5,650 16x16 · rgb(92, 92, 92) shape mvumn9 line 1.6px
+p @ 16,682 312.5x19 · "Choose its sections in the menu." 14px/19px 380 system-ui rgb(115, 115, 115)
+div @ 8,717 328.5x24 · bg rgb(255, 255, 255) · round 6px · before "" 328.71875pxx8px bg rgb(255, 255, 255) · after "" 328.71875pxx4px bg rgb(255, 255, 255)
+span @ 16,719 54x20 · "Threads" 14px/20px 500 system-ui rgb(92, 92, 92)
+button "Collapse Threads section" @ 74,717 24x24
+icon ChevronRight @ 80,723 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
+button "New thread in Threads" @ 268.5,711 32x36
+icon MessageSquarePlus @ 276.5,721 16x16 · bg rgb(115, 115, 115) · mask 1o5gwb8 · rgb(115, 115, 115) shape 1y5z3xu line 1.6px
+button "Threads actions" @ 300.5,711 36x36
+icon MoreHorizontal @ 310.5,721 16x16 · rgb(115, 115, 115) shape mvumn9 line 1.6px
+a "Open Fix the flaky checkout test" @ 16,745 276.5x35
+span @ 17,758 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,754 179x22 · "Fix the flaky checkout test" 15px/22px 380 system-ui rgb(25, 25, 25)
 div @ 0,721 344.5x8 · image 19es8gw
 a "Mobile apps" @ 7,737 36x36
 icon Smartphone @ 15,745 20x20 · rgb(92, 92, 92) shape w2bn4r line 1.5px · opacity 0.8

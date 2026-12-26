@@ -69,6 +69,22 @@ test.describe("folders", () => {
     expect((await box(name.locator("svg"))).right).toBeLessThan((await box(panel(page))).right);
   });
 
+  test("closed sections stand as close outside of a folder as in it, an open one ends with room", async ({ page }) => {
+    const top = async (name: string) => (await box(title(page, name))).y;
+    for (const name of ["Later", "Work"]) await title(page, name).locator("[title]").click();
+    const step = (await top("Work")) - (await top("Later"));
+    expect(step).toBe(32);
+    await openMenu(page, "Job");
+    await press(page, "Delete folder");
+    await press(page, "Delete folder");
+    await expect(page.locator(".cl-folder")).toHaveCount(1);
+    expect((await top("Work")) - (await top("Later"))).toBe(step);
+    await title(page, "Later").locator("[title]").click();
+    await title(page, "Work").locator("[title]").click();
+    await expect(threadRow(page, "Update the changelog")).toBeVisible();
+    expect((await box(folder(page, "Ideas"))).y - (await box(threadRow(page, "Update the changelog"))).bottom).toBeGreaterThanOrEqual(8);
+  });
+
   test("have no ground at rest, one around all of it under the mouse", async ({ page }) => {
     const parts = page.locator('[data-cl-in="job"]');
     await page.mouse.move(900, 500);

@@ -41,62 +41,59 @@ a "Open Things to remember" @ 16,338 257x32
 span @ 17,347 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
 span @ 40,344 130x20 · "Things to remember" 14px/20px 380 system-ui rgb(25, 25, 25)
 span "Unread thread succeeded" @ 292.5,351.5 5x5 · bg oklab(0.474777 0.0000215322 0.00000950694 / 0.6) · round 1.67772e+07px
-.cl-folder @ 8,378 301x36 · after "" 309pxx36px bg rgb(25, 25, 25) round 12px 12px 0px 0px
-.cl-field "Folder name" @ 8,382 301x32 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(37, 125, 224) · round 8px
-div @ 8,414 301x32 · after "" 309pxx32px bg rgb(25, 25, 25)
-div @ 8,414 301x28 · bg rgb(255, 255, 255) · round 6px · before "" 301pxx8px bg rgb(255, 255, 255) · after "" 301pxx4px bg rgb(255, 255, 255)
-span @ 16,418 30x20 · "Later" 12px/20px 500 system-ui rgb(92, 92, 92)
-button "Collapse Later section" @ 49,418 20x20
-icon ChevronRight @ 53,422 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px
-div @ 8,446 301x68 · after "" 309pxx68px bg rgb(25, 25, 25) round 0px 0px 12px 12px
-div @ 8,446 301x28 · bg rgb(255, 255, 255) · round 6px · before "" 301pxx8px bg rgb(255, 255, 255) · after "" 301pxx4px bg rgb(255, 255, 255)
-span @ 16,450 30x20 · "Work" 12px/20px 500 system-ui rgb(92, 92, 92)
-button "Collapse Work section" @ 49,450 20x20
-icon ChevronRight @ 53,454 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px
-a "Open Update the changelog" @ 16,478 257x32
-span @ 17,487 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,484 143x20 · "Update the changelog" 14px/20px 380 system-ui rgb(25, 25, 25)
-.cl-folder @ 8,522 301x82 · after "" 309pxx82px bg rgb(25, 25, 25) round 12px
-.cl-folder-name @ 8,526 301x32
-.cl-folder-title @ 16,532 241x20 · "Ideas" 14px/20px 600 system-ui rgb(25, 25, 25)
-.cl-folder-count @ 265,532 16x20 · "0" 12px/20px 400 system-ui rgb(115, 115, 115)
-icon ChevronRight @ 289,536 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
-p @ 16,560 285x34 · "Drag sections here, or choose them i" 12px/17px 380 system-ui rgb(115, 115, 115)
-div @ 8,612 301x28 · bg rgb(255, 255, 255) · round 6px · before "" 301pxx8px bg rgb(255, 255, 255) · after "" 301pxx4px bg rgb(255, 255, 255)
-span @ 16,616 47.5x20 · "Threads" 12px/20px 500 system-ui rgb(92, 92, 92)
-button "Collapse Threads section" @ 66.5,616 20x20
-icon ChevronRight @ 70.5,620 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px
-a "Open Fix the flaky checkout test" @ 16,644 257x32
-span @ 17,653 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,650 169x20 · "Fix the flaky checkout test" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Migrate every suite" @ 16,678 257x32
-span @ 17,687 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,684 123x20 · "Migrate every suite" 14px/20px 380 system-ui rgb(25, 25, 25)
-div @ 8,712 301x32 · bg rgb(255, 255, 255) · round 8px · before "" 301pxx0px bg rgb(255, 255, 255) · after "" 301pxx2px bg rgb(255, 255, 255)
-a "Open Split the release" @ 16,712 257x32
-span @ 17,721 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,718 103.5x20 · "Split the release" 14px/20px 380 system-ui rgb(25, 25, 25)
-div @ 8,746 301x32 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(207, 207, 207) round 0px 0px 0px 8px · after "" 1.5pxx35px border 0px 0px 0px 1.5px rgb(207, 207, 207)
-a "Open Release the frontend" @ 40,746 233x32
-span @ 41,755 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 64,752 134x20 · "Release the frontend" 14px/20px 380 system-ui rgb(25, 25, 25)
-div @ 8,780 301x100 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(207, 207, 207) round 0px 0px 0px 8px
-div @ 8,780 301x32 · bg rgb(255, 255, 255) · round 8px · before "" 301pxx0px bg rgb(255, 255, 255) · after "" 301pxx2px bg rgb(255, 255, 255)
-a "Open Release the backend" @ 40,780 233x32
-span @ 41,789 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 64,786 134x20 · "Release the backend" 14px/20px 380 system-ui rgb(25, 25, 25)
-div @ 8,814 301x66 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(207, 207, 207) round 0px 0px 0px 8px
-div @ 8,814 301x32 · bg rgb(255, 255, 255) · round 8px · before "" 301pxx0px bg rgb(255, 255, 255) · after "" 301pxx2px bg rgb(255, 255, 255)
-a "Open Write the migration" @ 64,814 209x32
-span @ 65,823 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 88,820 123x20 · "Write the migration" 14px/20px 380 system-ui rgb(25, 25, 25)
-div @ 8,848 301x32 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(207, 207, 207) round 0px 0px 0px 8px
-a "Open Check the migration" @ 88,848 185x32
-span @ 89,857 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 112,854 130x20 · "Check the migration" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open How to run the checks" @ 16,882 257x18
-span @ 17,891 14x9 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,888 144.5x12 · "How to run the checks" 14px/20px 380 system-ui rgb(25, 25, 25)
+.cl-folder @ 8,384 301x36 · after "" 309pxx36px bg rgb(25, 25, 25) round 12px 12px 0px 0px
+.cl-field "Folder name" @ 8,388 301x32 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(37, 125, 224) · round 8px
+div @ 8,420 301x40 · after "" 309pxx40px bg rgb(25, 25, 25)
+div @ 8,420 301x28 · bg rgb(255, 255, 255) · round 6px · before "" 301pxx8px bg rgb(255, 255, 255) · after "" 301pxx4px bg rgb(255, 255, 255)
+span @ 16,424 30x20 · "Later" 12px/20px 500 system-ui rgb(92, 92, 92)
+button "Collapse Later section" @ 49,424 20x20
+icon ChevronRight @ 53,428 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px
+div @ 8,460 301x76 · after "" 309pxx76px bg rgb(25, 25, 25) round 0px 0px 12px 12px
+div @ 8,460 301x28 · bg rgb(255, 255, 255) · round 6px · before "" 301pxx8px bg rgb(255, 255, 255) · after "" 301pxx4px bg rgb(255, 255, 255)
+span @ 16,464 30x20 · "Work" 12px/20px 500 system-ui rgb(92, 92, 92)
+button "Collapse Work section" @ 49,464 20x20
+icon ChevronRight @ 53,468 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px
+a "Open Update the changelog" @ 16,492 257x32
+span @ 17,501 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,498 143x20 · "Update the changelog" 14px/20px 380 system-ui rgb(25, 25, 25)
+.cl-folder @ 8,548 301x82 · after "" 309pxx82px bg rgb(25, 25, 25) round 12px
+.cl-folder-name @ 8,552 301x32
+.cl-folder-title @ 16,558 241x20 · "Ideas" 14px/20px 600 system-ui rgb(25, 25, 25)
+.cl-folder-count @ 265,558 16x20 · "0" 12px/20px 400 system-ui rgb(115, 115, 115)
+icon ChevronRight @ 289,562 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
+p @ 16,586 285x34 · "Drag sections here, or choose them i" 12px/17px 380 system-ui rgb(115, 115, 115)
+div @ 8,636 301x28 · bg rgb(255, 255, 255) · round 6px · before "" 301pxx8px bg rgb(255, 255, 255) · after "" 301pxx4px bg rgb(255, 255, 255)
+span @ 16,640 47.5x20 · "Threads" 12px/20px 500 system-ui rgb(92, 92, 92)
+button "Collapse Threads section" @ 66.5,640 20x20
+icon ChevronRight @ 70.5,644 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px
+a "Open Fix the flaky checkout test" @ 16,668 257x32
+span @ 17,677 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,674 169x20 · "Fix the flaky checkout test" 14px/20px 380 system-ui rgb(25, 25, 25)
+a "Open Migrate every suite" @ 16,702 257x32
+span @ 17,711 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,708 123x20 · "Migrate every suite" 14px/20px 380 system-ui rgb(25, 25, 25)
+div @ 8,736 301x32 · bg rgb(255, 255, 255) · round 8px · before "" 301pxx0px bg rgb(255, 255, 255) · after "" 301pxx2px bg rgb(255, 255, 255)
+a "Open Split the release" @ 16,736 257x32
+span @ 17,745 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,742 103.5x20 · "Split the release" 14px/20px 380 system-ui rgb(25, 25, 25)
+div @ 8,770 301x32 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(207, 207, 207) round 0px 0px 0px 8px · after "" 1.5pxx35px border 0px 0px 0px 1.5px rgb(207, 207, 207)
+a "Open Release the frontend" @ 40,770 233x32
+span @ 41,779 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 64,776 134x20 · "Release the frontend" 14px/20px 380 system-ui rgb(25, 25, 25)
+div @ 8,804 301x96 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(207, 207, 207) round 0px 0px 0px 8px
+div @ 8,804 301x32 · bg rgb(255, 255, 255) · round 8px · before "" 301pxx0px bg rgb(255, 255, 255) · after "" 301pxx2px bg rgb(255, 255, 255)
+a "Open Release the backend" @ 40,804 233x32
+span @ 41,813 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 64,810 134x20 · "Release the backend" 14px/20px 380 system-ui rgb(25, 25, 25)
+div @ 8,838 301x62 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(207, 207, 207) round 0px 0px 0px 8px
+div @ 8,838 301x32 · bg rgb(255, 255, 255) · round 8px · before "" 301pxx0px bg rgb(255, 255, 255) · after "" 301pxx2px bg rgb(255, 255, 255)
+a "Open Write the migration" @ 64,838 209x32
+span @ 65,847 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 88,844 123x20 · "Write the migration" 14px/20px 380 system-ui rgb(25, 25, 25)
+div @ 8,872 301x28 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(207, 207, 207) round 0px 0px 0px 8px
+a "Open Check the migration" @ 88,872 185x28
+span @ 89,881 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 112,878 130x20 · "Check the migration" 14px/20px 380 system-ui rgb(25, 25, 25)
 div @ 0,848 320x8 · image 19es8gw
 div @ 0,856 320x44 · border 1px 0px 0px 0px rgb(229, 229, 229)
 a "Mobile apps" @ 9,865 28x28
