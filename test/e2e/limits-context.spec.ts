@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { box, css, expect, names, paint, test } from "./fixtures.ts";
+import { box, css, expect, names, paint, SHOWN_AT, test } from "./fixtures.ts";
 
 const rings = (page: Page) => page.locator(".cl-rings > button");
 const card = (page: Page) => page.locator(".cl-limits-card");
@@ -71,6 +71,41 @@ test.describe("plan limits as rings", () => {
     ]);
     await app.thread("short");
     await expect(rings(page)).toHaveAttribute("aria-label", "Plan limits: Claude 100%, Codex 0%");
+  });
+
+  test("are read anew every 30 seconds, but not in a hidden window", async ({ page, app }) => {
+    const asked: boolean[] = [];
+    let used = 40;
+    await page.clock.install({ time: SHOWN_AT });
+    await page.route("**/bb--provider-usage/rpc/getUsage", (route) => {
+      const { force, providerIds } = route.request().postDataJSON() as { force: boolean; providerIds: string[] };
+      // bb's own panel asks once as well, for all providers.
+      if (providerIds.length) asked.push(force);
+      return route.fulfill({ json: { ok: true, result: { machines: [{ id: "m", displayName: "m", status: "connected", error: null, providers: [plan("claude-code", [{ label: "Weekly limit", usedPercent: used, resetsAt: null }])] }] } } });
+    });
+    const hide = (isHidden: boolean) =>
+      page.evaluate((isHidden) => {
+        Object.defineProperty(document, "hidden", { configurable: true, get: () => isHidden });
+        document.dispatchEvent(new Event("visibilitychange"));
+      }, isHidden);
+    await app.thread("short");
+    await expect(rings(page)).toHaveAttribute("aria-label", "Plan limits: Claude 40%");
+    // The first is what bb remembers, for speed.
+    expect(asked).toEqual([false]);
+    used = 55;
+    await page.clock.runFor(31_000);
+    await expect(rings(page)).toHaveAttribute("aria-label", "Plan limits: Claude 55%");
+    expect(asked).toEqual([false, true]);
+    for (const count of [3, 4]) {
+      await page.clock.runFor(30_000);
+      await expect.poll(() => asked.length).toBe(count);
+    }
+    await hide(true);
+    await page.clock.runFor(120_000);
+    expect(asked.length).toBe(4);
+    used = 70;
+    await hide(false);
+    await expect(rings(page)).toHaveAttribute("aria-label", "Plan limits: Claude 70%");
   });
 
   test("keep the message box working when the numbers fail", async ({ page, app }) => {

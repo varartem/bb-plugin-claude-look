@@ -1,12 +1,12 @@
 import { useEffect, useSyncExternalStore } from "react";
 
 /**
- * Plan limits of every provider, read and cached by bb's Provider usage
- * plugin. One store serves all composers; while one is on screen the numbers
- * are refreshed every few minutes and when the window comes back to front.
+ * Plan limits of every provider, read by bb's Provider usage plugin. One store
+ * serves all composers; while one is on screen in a visible window the numbers
+ * are read anew every 30 seconds, and when the window comes back to front.
  */
 const URL = "/api/v1/plugins/bb--provider-usage/rpc/getUsage";
-const FRESH_MS = 2 * 60_000;
+const REFRESH_MS = 30_000;
 
 export interface Limit {
   label: string;
@@ -52,18 +52,23 @@ export function periodOf(label: string): number | null {
 }
 
 let plans: readonly Plan[] = [];
-let loadedAt = 0;
+let askedAt = 0;
 let loading = false;
 const listeners = new Set<() => void>();
 
 async function load(providerIds: string[]) {
-  if (loading || document.hidden || Date.now() - loadedAt < FRESH_MS) return;
+  // A second less: a timer may fire a moment early, and must not skip its turn.
+  if (loading || document.hidden || Date.now() - askedAt < REFRESH_MS - 1000) return;
+  // What bb remembers is enough to draw the first rings at once. It may be a
+  // minute old, though, so later reads go past it.
+  const force = askedAt > 0;
+  askedAt = Date.now();
   loading = true;
   try {
     const response = await fetch(URL, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ force: false, machineIds: null, maxAgeMs: FRESH_MS, providerIds }),
+      body: JSON.stringify({ force, machineIds: null, maxAgeMs: REFRESH_MS, providerIds }),
     });
     if (!response.ok) return;
     const { result } = (await response.json()) as Response;
@@ -81,7 +86,6 @@ async function load(providerIds: string[]) {
         }));
         return [{ providerId, name: displayName.replace(" Code", ""), plan: usage.planLabel ?? null, limits }];
       });
-    loadedAt = Date.now();
     for (const listener of listeners) listener();
   } catch {
     // Offline or without the plugin: keep what is on screen.
@@ -101,7 +105,7 @@ export function usePlans(providerIds: string[]): readonly Plan[] {
     if (!wanted) return;
     const refresh = () => void load(wanted.split(","));
     refresh();
-    const timer = setInterval(refresh, FRESH_MS + 1000);
+    const timer = setInterval(refresh, REFRESH_MS);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       clearInterval(timer);
