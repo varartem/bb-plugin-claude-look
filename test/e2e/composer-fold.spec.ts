@@ -1,4 +1,4 @@
-import { box, css, expect, test } from "./fixtures.ts";
+import { box, expect, test } from "./fixtures.ts";
 import { attach, editor, fold, form, lines } from "./fold.ts";
 import { cornerRoom } from "./questions.ts";
 
@@ -56,7 +56,8 @@ test("pictures count, and one line is left of it all", async ({ page }) => {
   expect(plus.right).toBeLessThanOrEqual(at.x);
   expect(at.right).toBeLessThanOrEqual(mic.x);
   expect(at.centerY).toBeCloseTo(send.centerY, 0);
-  expect(await css(form(page).locator("[data-promptbox-send-menu]"), "background-color")).toBe("rgb(198, 97, 63)");
+  // It takes its colour in a short transition.
+  await expect(form(page).locator("[data-promptbox-send-menu]").first()).toHaveCSS("background-color", "rgb(198, 97, 63)");
 });
 
 test("a click on the line opens it as it was, to write on", async ({ page }) => {

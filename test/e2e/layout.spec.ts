@@ -76,6 +76,7 @@ for (const scene of scenes) {
   for (const scheme of scene.dark ? (["light", "dark"] as const) : (["light"] as const)) {
     const name = scheme === "dark" ? `${scene.name}-dark` : scene.name;
     test(name, async ({ page, app, world }) => {
+      test.skip(name.includes("markdown-composer") && !world.plugins.composer, "Markdown Composer is not at hand");
       if (scheme === "dark") await app.dark();
       await scene.show({ page, app, world });
       await rest(page);
