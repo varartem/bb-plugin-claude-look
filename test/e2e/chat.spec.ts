@@ -262,6 +262,15 @@ test.describe("what one can do with an answer", () => {
     expect((await box(row.locator("button:visible svg"))).x, "the first icon is on the edge of the text, give or take its own padding").toBeLessThan(EDGE + 8);
   });
 
+  test("the quote in the message box has a grey rule, too", async ({ page, app }) => {
+    await app.thread("short");
+    await actions(page, "its").hover();
+    await actions(page, "its").locator('button[aria-label="Add to chat"]').click();
+    const quote = page.locator("form[data-promptbox] blockquote");
+    expect(await css(quote, "border-left-color")).toBe(await paint(page, "var(--cl-ring)"));
+    expect(await css(quote, "border-left-width")).toBe("2px");
+  });
+
   test("Add to chat puts the answer into the message box", async ({ page, app }) => {
     await app.thread("short");
     await actions(page, "its").locator('button[aria-label="Add to chat"]').click();

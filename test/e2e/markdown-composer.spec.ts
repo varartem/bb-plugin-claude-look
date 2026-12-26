@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { box, css, expect, SANS, test } from "./fixtures.ts";
+import { box, css, expect, paint, SANS, test } from "./fixtures.ts";
 
 /** The user's own message box, markdown-composer, has to go on working inside of this look. */
 const form = (page: Page) => page.locator("form[data-promptbox]");
@@ -39,6 +39,12 @@ test("inline code does not make the line taller", async ({ page }) => {
   await page.keyboard.type("`npm test` now");
   await expect(editor(page).locator("code")).toHaveText("npm test");
   expect((await box(form(page))).height).toBe(before);
+});
+
+test("a quote has a grey rule, not a blue one", async ({ page }) => {
+  await editor(page).click();
+  await page.keyboard.type("> quoted");
+  expect(await css(editor(page).locator("blockquote"), "border-left-color")).toBe(await paint(page, "var(--cl-ring)"));
 });
 
 test("its button for the source fits the row", async ({ page }) => {

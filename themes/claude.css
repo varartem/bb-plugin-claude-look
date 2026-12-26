@@ -773,7 +773,8 @@ body {
 [data-markdown-preview] a svg[data-icon="ExternalLink"] {
   display: none;
 }
-[data-markdown-preview] blockquote {
+[data-markdown-preview] blockquote,
+form[data-promptbox] .ProseMirror blockquote {
   border-color: var(--cl-ring);
 }
 
