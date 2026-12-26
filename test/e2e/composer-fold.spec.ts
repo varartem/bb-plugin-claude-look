@@ -19,7 +19,10 @@ test("the arrow is there only while the box is taller than a third of the window
   expect((await box(form(page))).height).toBeGreaterThan(300);
   await expect(fold(page)).toBeVisible();
   const [at, arrow] = [await box(form(page)), await box(fold(page))];
-  expect(at.right - arrow.right).toBeLessThan(14);
+  // The complaint: the arrow and the scrollbar stood side by side. A scrollbar that is always shown takes 11px at the edge.
+  expect(at.right - arrow.right).toBeGreaterThanOrEqual(18);
+  expect(at.right - arrow.right).toBeLessThan(26);
+  expect(await editor(page).evaluate((element) => element.getBoundingClientRect().right)).toBeLessThanOrEqual(arrow.x + 4);
   expect(arrow.y - at.y).toBeLessThan(12);
   // A little shorter, and it does not flicker away; much shorter, and it is gone.
   await editor(page).fill(lines(11));

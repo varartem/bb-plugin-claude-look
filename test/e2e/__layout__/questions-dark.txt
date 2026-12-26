@@ -12,7 +12,7 @@ button "Show right panel (⌘ J)" @ 1396,10 28x28
 icon PanelRight @ 1401,15 18x18 · rgb(240, 240, 240) shape rrqd5v line 1.6px
 div @ 320,575 1120x325 · bg rgb(25, 25, 25)
 section @ 400,575 960x302 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 16px · shadow 1fbo1q9
-div @ 407,836 821x34 · bg rgb(25, 25, 25)
+div @ 407,836 91.5x34 · bg rgb(25, 25, 25)
 div @ 409,842 24x28 · opacity 0.4
 button @ 409,842 24x28 · before "" 16pxx16px bg rgb(179, 179, 179) mask 1h5ym88 · opacity 0.4
 button @ 472.5,842 24x28 · before "" 16pxx16px bg rgb(179, 179, 179) mask 1h5ym88
@@ -38,7 +38,7 @@ button @ 407,794 946x42
 span @ 416,801 28x28 · bg rgb(42, 42, 42) · round 8px · before counter(cl-answer, upper 9.44531pxx20px
 span @ 454,805 862x20 · "Other…" 0px/20px 400 system-ui rgb(240, 240, 240) · after "Something else" 99.5547pxx20px
 kbd @ 1326,806 18x18 · "0" 0px/20px 400 ui-monospace rgb(148, 148, 148)
-div @ 1228,836 125x34 · bg rgb(25, 25, 25)
+div @ 498.5,836 854.5x34 · bg rgb(25, 25, 25)
 button @ 1230,842 64.5x28 · "Cancel" 14px/20px 435 system-ui rgb(240, 240, 240)
 button @ 1301,842 50x28 · "Next" 14px/20px 435 system-ui rgb(25, 25, 25) · bg rgb(240, 240, 240) · round 8px
 button "Toggle sidebar (⌘ \)" @ 10,10 28x28

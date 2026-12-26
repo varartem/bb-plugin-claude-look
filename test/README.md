@@ -121,3 +121,7 @@ npm run test:coverage          # какие функции и правила CSS
 | Опросник не как в Claude; без шапки, без чёрточек с этапами, без поля ввода рядом | `questions`; `questions.phone` |
 | Большое поле закрывает чат, стрелка не должна быть всегда | `composer-fold`; `composer-fold.phone` |
 | Скроллбар вылезает за рамку поля | `composer-fold` и `composer-fold.phone` › the scrollbar of a long message stays inside |
+| Много текста на главной: страница прокручивается, поле уходит за край окна | `measures` › a very long message scrolls in its box, what a plugin puts below the box |
+| Поле бесконечно прыгает между одной строкой и двумя | `markdown-composer` › a line that just does not fit; `composer` › whatever stands beside the text |
+| Стрелка сворачивания вплотную к скроллбару | `composer-fold` › the arrow is there only while the box is taller |
+| Опросник: галочка тоньше, чем в Claude, серая подложка у выбранных вариантов | `questions` › a chosen one of several has a bold check mark and no ground |

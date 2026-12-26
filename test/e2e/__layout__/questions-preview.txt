@@ -12,18 +12,19 @@ button "Show right panel (⌘ J)" @ 1396,10 28x28
 icon PanelRight @ 1401,15 18x18 · rgb(25, 25, 25) shape rrqd5v line 1.6px
 div @ 320,592 1120x308 · bg rgb(255, 255, 255)
 section @ 400,592 960x285 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 16px · shadow qq5e5e
-div @ 407,836 755x34 · bg rgb(255, 255, 255)
+div @ 407,836 94x34 · bg rgb(255, 255, 255)
 button @ 409,842 24x28 · before "" 16pxx16px bg rgb(102, 102, 102) mask 1h5ym88
 div @ 475,842 24x28 · opacity 0.4
 button @ 475,842 24x28 · before "" 16pxx16px bg rgb(102, 102, 102) mask 1h5ym88 · opacity 0.4
 span @ 435,846 38x20 · "0 of 0" 14px/20px 400 system-ui rgb(102, 102, 102)
 div @ 407,599 946x237 · bg rgb(255, 255, 255)
 p @ 417,607 926x20 · "How is the status shown?" 14px/20px 435 system-ui rgb(25, 25, 25)
-button @ 407,635 394x53 · bg rgb(242, 242, 242) · round 11px
-span @ 416,642 28x28 · bg rgb(229, 229, 229) · round 8px · before counter(cl-answer, upper 8.89062pxx20px
+button @ 407,635 394x53
+span @ 416,642 28x28 · bg rgb(229, 229, 229) · round 8px · before counter(cl-answer, upper 8.89062pxx20px · after "" 393.945pxx53px bg rgb(242, 242, 242) round 11px
+icon Check @ 775,653.5 16x16 · rgb(23, 87, 172) shape akpzem line 1.85px
 span @ 454,642 310x20 · "Card" 14px/20px 400 system-ui rgb(25, 25, 25)
 span @ 454,664 310x17 · "All in one block." 13px/17px 400 system-ui rgb(102, 102, 102)
-kbd @ 774,652.5 18x18 · "0" 0px/20px 400 ui-monospace rgb(118, 118, 118) · bg rgb(37, 125, 224) · mask 1oznpu2
+kbd @ 774,652.5 18x18 · "0" 0px/20px 400 ui-monospace rgb(118, 118, 118)
 pre @ 807,635 546x201 · "+----------------+ | Order 0 | | * O" 13px/21.125px 400 ui-monospace rgb(25, 25, 25) · bg rgb(242, 242, 242) · round 12px
 button @ 407,688 394x53
 span @ 416,695 28x28 · bg rgb(242, 242, 242) · round 8px · before counter(cl-answer, upper 8.60156pxx20px
@@ -39,7 +40,7 @@ button @ 407,794 394x42
 span @ 416,801 28x28 · bg rgb(242, 242, 242) · round 8px · before counter(cl-answer, upper 9.44531pxx20px
 span @ 454,805 310x20 · "Other…" 0px/20px 400 system-ui rgb(25, 25, 25) · after "Something else" 99.5547pxx20px
 kbd @ 774,806 18x18 · "0" 0px/20px 400 ui-monospace rgb(118, 118, 118)
-div @ 1162,836 191x34 · bg rgb(255, 255, 255)
+div @ 501,836 852x34 · bg rgb(255, 255, 255)
 button @ 1164,842 64.5x28 · "Cancel" 14px/20px 435 system-ui rgb(25, 25, 25)
 button @ 1235,842 116x28 · "Submit answer" 14px/20px 435 system-ui rgb(255, 255, 255) · bg rgb(25, 25, 25) · round 8px
 button "Toggle sidebar (⌘ \)" @ 10,10 28x28

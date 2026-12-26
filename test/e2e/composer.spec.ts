@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { box, css, expect, names, paint, SANS, settled, test } from "./fixtures.ts";
+import { jumps } from "./fold.ts";
 
 const form = (page: Page) => page.locator("form[data-promptbox]");
 const editor = (page: Page) => form(page).locator(".ProseMirror");
@@ -105,8 +106,15 @@ test.describe("the box in a thread", () => {
     await editor(page).click();
     await page.evaluate(() => {
       const form = document.querySelector("form[data-promptbox]")!;
-      (window as never as { flips: number }).flips = 0;
-      new MutationObserver(() => ((window as never as { flips: number }).flips += 1)).observe(form, { attributes: true, attributeFilter: ["data-cl-multi"] });
+      const seen = window as never as { flips: number };
+      seen.flips = 0;
+      // Whether the other shape would fit is tried out and taken back at once, which nobody sees.
+      let isMulti = form.hasAttribute("data-cl-multi");
+      new MutationObserver(() => {
+        if (form.hasAttribute("data-cl-multi") === isMulti) return;
+        isMulti = !isMulti;
+        seen.flips += 1;
+      }).observe(form, { attributes: true, attributeFilter: ["data-cl-multi"] });
     });
     for (let index = 0; index < 160; index += 1) await page.keyboard.insertText("w ");
     expect(await page.evaluate(() => (window as never as { flips: number }).flips)).toBe(1);
@@ -123,6 +131,27 @@ test.describe("the box in a thread", () => {
     expect(model.x).toBeGreaterThanOrEqual(shell.x);
     expect(model.right).toBeLessThanOrEqual(shell.right);
   });
+});
+
+test("whatever stands beside the text, the box finds its shape and keeps it", async ({ page, app }) => {
+  await app.thread("short");
+  await editor(page).click();
+  // Another plugin may put a button of any width there.
+  await form(page).locator("[data-promptbox-submit-group]").evaluate((element) => {
+    const other = document.createElement("span");
+    other.style.cssText = "width: 120px; height: 28px; flex: none";
+    element.before(other);
+  });
+  const shapes = new Set<boolean>();
+  for (let length = 90; length <= 124; length += 2) {
+    await editor(page).fill(WORDS.repeat(4).slice(0, length));
+    expect(await jumps(page, 120), `${length} letters`).toBe(0);
+    const isMulti = (await form(page).getAttribute("data-cl-multi")) !== null;
+    shapes.add(isMulti);
+    // On one line the text has not been broken.
+    if (!isMulti) expect((await box(form(page))).height).toBe(45);
+  }
+  expect(shapes.size, "both shapes were seen").toBe(2);
 });
 
 test.describe("with something attached", () => {

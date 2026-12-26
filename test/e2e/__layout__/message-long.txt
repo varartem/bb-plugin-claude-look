@@ -120,26 +120,26 @@ p @ 1306.5,78 16.5x21 · "ok" 15px/21px 400 system-ui rgb(25, 25, 25)
 p @ 420,159 864x21 · "Done." 15px/21px 400 system-ui rgb(25, 25, 25)
 div @ 320,324 1120x576 · bg rgb(255, 255, 255)
 form @ 400,332 960x528 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 14px · shadow qq5e5e
-p @ 416,345 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,366 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,387 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,408 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,429 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,450 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,471 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,492 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,513 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,534 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,555 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,576 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,597 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,618 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,639 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,660 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,681 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,702 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,723 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
-p @ 416,744 898x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,345 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,366 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,387 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,408 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,429 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,450 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,471 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,492 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,513 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,534 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,555 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,576 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,597 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,618 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,639 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,660 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,681 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,702 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,723 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
+p @ 416,744 896x21 · "Line 0 of the message" 15px/21px 400 system-ui rgb(25, 25, 25)
 button @ 416,747 98x66 · bg rgba(0, 0, 0, 0.04) · border 1px 1px 1px 1px rgb(224, 224, 224) · round 6px
 button @ 494,751 16x16
 span @ 494,751 16x16 · bg oklab(0 0 0 / 0.55) · round 1.67772e+07px
@@ -164,7 +164,7 @@ button "Submit (Enter)" @ 1299,823 28x28
 icon CornerDownLeft @ 1305,829 16x16 · bg rgb(255, 255, 255) · mask 1wpwt66 · rgb(255, 255, 255) shape cldxj1 line 1.6px
 button "Send options" @ 1327,823 24x28
 icon ChevronDown @ 1331,829 16x16 · rgb(255, 255, 255) shape 1315aun line 1.6px · opacity 0.5
-.cl-fold "Fold the message" @ 1323,339 28x28 · after "" 28pxx28px bg rgb(118, 118, 118) mask 1n8f8rm
+.cl-fold "Fold the message" @ 1312,339 28x28 · after "" 28pxx28px bg rgb(118, 118, 118) mask 1n8f8rm
 button @ 1316,867 32x24
 svg @ 1320,874 24x10 · bg rgb(229, 229, 229) · round 5px
 button "Toggle sidebar (⌘ \)" @ 10,10 28x28

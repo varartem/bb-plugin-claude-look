@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { box, css, expect, paint, SANS, test } from "./fixtures.ts";
+import { jumps } from "./fold.ts";
 
 /** The user's own message box, markdown-composer, has to go on working inside of this look. */
 const form = (page: Page) => page.locator("form[data-promptbox]");
@@ -45,6 +46,20 @@ test("a quote has a grey rule, not a blue one", async ({ page }) => {
   await editor(page).click();
   await page.keyboard.type("> quoted");
   expect(await css(editor(page).locator("blockquote"), "border-left-color")).toBe(await paint(page, "var(--cl-ring)"));
+});
+
+test("a line that just does not fit beside the buttons keeps the box still", async ({ page }) => {
+  // The complaint: with this very text the box went to and fro between one line and two, without end.
+  // The button for the source took room that was not counted.
+  await expect(form(page).locator("[data-promptbox-markdown-toggle]")).toBeAttached();
+  await editor(page).fill("давай снова. но мне надо больше текста. в каждом варианте рандомно где-то делать побольше текст, где");
+  expect(await jumps(page, 1_000)).toBe(0);
+  const text = await editor(page).innerText();
+  // Around it as well, one letter at a time.
+  for (let length = text.length - 4; length <= text.length + 6; length += 1) {
+    await editor(page).fill(`${text}, а где-то`.slice(0, length));
+    expect(await jumps(page, 200), `${length} letters`).toBe(0);
+  }
 });
 
 test("its button for the source fits the row", async ({ page }) => {

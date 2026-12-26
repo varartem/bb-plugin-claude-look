@@ -118,26 +118,26 @@ icon SideChat @ 184,182 16x16 · rgb(102, 102, 102) shape hsyxpr line 1.6px
 div @ 0,232 402x548 · bg rgb(255, 255, 255)
 div @ 0,208 402x24 · image 19es8gw
 form @ 16,240 370x480 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 26px · shadow qq5e5e
-p @ 33,253 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,277 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,301 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,325 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,349 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,373 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,397 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,421 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,445 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,469 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,493 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,517 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,541 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,565 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,589 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,613 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,637 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,661 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,685 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
-p @ 33,709 305x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,253 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,277 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,301 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,325 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,349 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,373 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,397 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,421 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,445 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,469 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,493 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,517 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,541 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,565 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,589 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,613 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,637 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,661 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,685 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
+p @ 33,709 303x24 · "Line 0 of the message" 16px/24px 400 system-ui rgb(25, 25, 25)
 button @ 29,599 98x66 · bg rgba(0, 0, 0, 0.04) · border 1px 1px 1px 1px rgb(224, 224, 224) · round 6px
 button @ 103,595 28x28
 span @ 109,601 16x16 · bg oklab(0 0 0 / 0.55) · round 340282001837565597733306976381245063168px
@@ -158,7 +158,7 @@ button "Start voice input" @ 297,671 40x40
 icon Mic @ 309,683 16x16 · rgb(25, 25, 25) shape lsohqi line 1.6px
 button "Submit (Enter)" @ 337,671 40x40 · bg rgb(198, 97, 63) · round 20px
 icon CornerDownLeft @ 349,683 16x16 · bg rgb(255, 255, 255) · mask 1wpwt66 · rgb(255, 255, 255) shape cldxj1 line 1.6px
-.cl-fold "Fold the message" @ 339,247 40x40 · after "" 40pxx40px bg rgb(118, 118, 118) mask 1n8f8rm
+.cl-fold "Fold the message" @ 335,247 40x40 · after "" 40pxx40px bg rgb(118, 118, 118) mask 1n8f8rm
 button @ 334,724 44x36
 svg @ 342,736.5 28x11 · bg rgb(229, 229, 229) · round 5px
 button "Toggle sidebar (⌘ \)" @ 12,6 36x36

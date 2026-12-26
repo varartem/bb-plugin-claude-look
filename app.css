@@ -1177,7 +1177,8 @@
 .cl-fold {
   position: absolute;
   top: 7px;
-  right: 9px;
+  /* Clear of the scrollbar, also of one that is always shown. */
+  right: 20px;
   display: none;
   border-radius: 8px;
   color: var(--subtle-foreground);
@@ -1237,7 +1238,7 @@
 @media (max-width: 767px) {
   .cl-fold {
     top: 6px;
-    right: 6px;
+    right: 10px;
   }
   .cl-fold::after {
     width: 40px;

@@ -6,6 +6,8 @@ const composer = (page: Page) => page.locator("[data-follow-up-composer] form[da
 const button = (page: Page, name: string) => card(page).getByRole("button", { name, exact: true });
 /** The arrows are named by the questions they lead to. */
 const arrow = (page: Page, question: string) => card(page).locator("[data-question-tabs]").getByRole("button", { name: question });
+/** What an answer to choose alone lies on. Its letter draws it, for a row of several has none. */
+const ground = (page: Page, name: string) => css(answer(page, name).locator("> .rounded-full"), "background-color", "::after");
 const FIRST = "How should events be sent";
 const SECOND = "Which events are sent?";
 const THIRD = "How is the status shown?";
@@ -45,7 +47,7 @@ test.describe("the card with questions", () => {
     expect((await box(button(page, "Next"))).height).toBe(28);
     // A row under the pointer, and one that is chosen.
     await answer(page, "Celery").hover();
-    await expect(answer(page, "Celery")).toHaveCSS("background-color", "rgb(242, 242, 242)");
+    expect(await ground(page, "Celery")).toBe("rgb(242, 242, 242)");
   });
 
   test("tells what is recommended with a badge", async ({ page }) => {
@@ -90,10 +92,15 @@ test.describe("the card with questions", () => {
     await answer(page, "A new order").click();
     await answer(page, "A refund").click();
     await expect.poll(picked).toBe("2 selected");
+    // Beside the number of the question, as in Claude.
+    const footer = card(page).locator("[data-question-form] > :last-child");
+    expect((await box(footer)).x - (await box(arrow(page, THIRD))).right).toBeLessThan(6);
     await page.waitForTimeout(400);
     await expect(step(page)).toHaveText("2 of 3");
     const mark = answer(page, "A refund").locator("> .rounded");
     expect([(await box(mark)).width, await css(mark, "background-color")]).toEqual([18, "rgb(37, 125, 224)"]);
+    // As in Claude: the box is in the middle of its row, the number of answers beside that of the question.
+    expect((await box(mark)).centerY).toBeCloseTo((await box(answer(page, "A refund"))).centerY, 0);
     await answer(page, "A refund").click();
     await expect.poll(picked).toBe("1 selected");
     await answer(page, "A new order").click();
@@ -102,6 +109,34 @@ test.describe("the card with questions", () => {
     await button(page, "Next").click();
     await expect(card(page)).toContainText(THIRD);
     await expect.poll(picked).toBeNull();
+  });
+
+  test("a chosen one of several has a bold check mark and no ground", async ({ page }) => {
+    // The complaint: the mark was thinner than Claude's, and the grey rectangles were one sign too many.
+    await arrow(page, SECOND).click();
+    await answer(page, "A refund").click();
+    const grounds = (name: string) => answer(page, name).evaluate((element) => [getComputedStyle(element).backgroundColor, ...[...element.children].flatMap((part) => ["::before", "::after"].map((pseudo) => getComputedStyle(part, pseudo)).filter(({ content, width }) => content !== "none" && parseFloat(width) > 40).map((style) => style.backgroundColor))]);
+    for (const name of ["A new order", "A refund"]) {
+      await answer(page, name).hover();
+      expect(await grounds(name)).toEqual(["rgba(0, 0, 0, 0)"]);
+    }
+    const mark = answer(page, "A refund").locator("> .rounded");
+    const shape = (row: string) => answer(page, row).locator("svg").evaluate((element) => { const { width, color } = getComputedStyle(element), { d, strokeWidth } = getComputedStyle(element.querySelector("path")!) as CSSStyleDeclaration & { d: string }; return { width, color, d, line: (parseFloat(strokeWidth) * parseFloat(width)) / 24 }; });
+    const check = await shape("A refund");
+    expect(check).toMatchObject({ width: "14px", color: "rgb(255, 255, 255)" });
+    expect(check.line).toBeCloseTo(1.23, 1);
+    // One of one still has its ground.
+    await arrow(page, FIRST).click();
+    await answer(page, "Celery").hover();
+    expect(await grounds("Celery")).toEqual(["rgba(0, 0, 0, 0)", "rgb(242, 242, 242)"]);
+    // Its check mark is the same one a size larger, in blue at the end of the row.
+    await arrow(page, SECOND).click();
+    await arrow(page, THIRD).click();
+    await answer(page, "Card").click();
+    expect(await shape("Card")).toMatchObject({ width: "16px", color: "rgb(23, 87, 172)", d: check.d });
+    const [row, tick] = [await box(answer(page, "Card")), await box(answer(page, "Card").locator("svg"))];
+    expect(tick.centerY).toBeCloseTo(row.centerY, 0);
+    expect(row.right - tick.right).toBeCloseTo(10, 0);
   });
 
   test("letters choose, in any layout, and digits still do", async ({ page }) => {
@@ -131,6 +166,8 @@ test.describe("the card with questions", () => {
     expect(at.centerY).toBeCloseTo(now.centerY, 0);
     expect(at.x).toBeCloseTo((await box(answer(page, "Celery").getByText("Celery with retries"))).x, 0);
     await expect(own(page).locator(".block")).toBeHidden();
+    // The microphone stands where the check mark would be.
+    await expect(own(page).locator("svg")).toBeHidden();
     // Letters are letters here.
     await page.keyboard.type("abc");
     await expect(field).toHaveValue("abc");
@@ -210,5 +247,5 @@ test("is dark in the dark", async ({ page, app, world }) => {
   await askThree({ page, app, world });
   expect(await css(card(page), "background-color")).toBe("rgb(25, 25, 25)");
   await answer(page, "Celery").hover();
-  await expect(answer(page, "Celery")).toHaveCSS("background-color", "rgb(42, 42, 42)");
+  expect(await ground(page, "Celery")).toBe("rgb(42, 42, 42)");
 });

@@ -51,23 +51,18 @@ function hold(region: HTMLElement) {
 /** Heights of the input region: 43px on one line (48px on a phone), 37px (40px) once it is stacked. */
 const ONE_LINE_MAX = 54;
 const STACKED_ONE_LINE_MAX = 44;
-/** Buttons and padding beside the text while it shares their line. */
-const BESIDE_TEXT = 190;
 
+/**
+ * Tried out rather than reckoned: what stands beside the text is not known, for
+ * other plugins put their buttons there. A guess that is too good sends the box
+ * from one shape to the other and back, for ever. Nothing of this is painted.
+ */
 function fitsBesideButtons(form: HTMLElement, region: HTMLElement): boolean {
-  const editor = region.querySelector(EDITOR);
-  if (!editor || region.offsetHeight > STACKED_ONE_LINE_MAX) return false;
-  // One line, so the text nodes sit side by side and their widths add up.
-  const range = document.createRange();
-  const texts = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
-  let width = 0;
-  while (texts.nextNode()) {
-    range.selectNodeContents(texts.currentNode);
-    width += range.getBoundingClientRect().width;
-  }
-  // Client rects include bb's zoom, offsetWidth does not.
-  const zoom = form.getBoundingClientRect().width / form.offsetWidth || 1;
-  return width / zoom < form.offsetWidth - BESIDE_TEXT;
+  if (!region.querySelector(EDITOR) || region.offsetHeight > STACKED_ONE_LINE_MAX) return false;
+  form.removeAttribute(MULTI);
+  const fits = region.offsetHeight <= ONE_LINE_MAX;
+  form.setAttribute(MULTI, "");
+  return fits;
 }
 
 export function watchComposers(signal: AbortSignal): () => void {

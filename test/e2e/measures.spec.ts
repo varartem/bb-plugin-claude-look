@@ -7,6 +7,7 @@ import { asDesktopApp, box, css, expect, paint, panel, test, threadRow } from ".
  * labels 500, bold is 580. Greys are #666 and #767676.
  */
 const type = async (target: Locator, pseudo?: string) => `${await css(target, "font-size", pseudo)}/${await css(target, "font-weight", pseudo)}`;
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
 const nav = (page: Page) => page.locator(".cl-nav-row").first();
 
 test("text and controls have the weights of Claude", async ({ page, app }) => {
@@ -63,6 +64,63 @@ test.describe("the start page", () => {
     expect((await box(form(page))).height).toBe(105);
     await form(page).locator(".ProseMirror").fill("Add a retry to the payment client. ".repeat(12));
     expect((await box(form(page))).height).toBeGreaterThan(105);
+    expect((await box(form(page))).y).toBe(y);
+  });
+
+  for (const { width, height } of [{ width: 1440, height: 900 }, { width: 1100, height: 520 }]) {
+    test(`a very long message scrolls in its box, and the page stands still at ${width}x${height}`, async ({ page, app }) => {
+      // The complaint: with much text the page itself could be scrolled, and the box went below the window.
+      await page.setViewportSize({ width, height });
+      await app.home();
+      const greeting = page.locator(".cl-greeting h1");
+      const [before, title] = [await box(form(page)), await box(greeting)];
+      const moving = () =>
+        form(page).evaluate((element) => {
+          const found: string[] = [];
+          for (let outer = element.parentElement; outer; outer = outer.parentElement) {
+            outer.scrollTop = 50;
+            if (outer.scrollTop > 0 || (outer.scrollHeight > outer.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(outer).overflowY))) found.push(outer.className);
+            outer.scrollTop = 0;
+          }
+          return found;
+        });
+      await form(page).locator(".ProseMirror").fill("текст ".repeat(1_500));
+      expect(await moving()).toEqual([]);
+      const long = await box(form(page));
+      expect(long.y).toBe(before.y);
+      expect(long.height).toBeGreaterThan(before.height + 50);
+      expect((await box(greeting)).y).toBe(title.y);
+      // The row below it is there as well, with a little air.
+      const { project } = parts(page);
+      expect((await box(project)).bottom).toBeLessThanOrEqual(height - 8);
+      expect((await box(project)).bottom).toBeGreaterThan(height - 40);
+      const text = form(page).locator("[data-promptbox-editor-scroll]");
+      expect(await text.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeGreaterThan(100);
+      // Pictures take their room from the text, not from the page.
+      await form(page).locator("input[type=file]").setInputFiles({ name: "shot.png", mimeType: "image/png", buffer: PNG });
+      await expect(form(page).locator("img")).toBeVisible();
+      expect(await moving()).toEqual([]);
+      const full = await box(form(page));
+      expect(full.bottom).toBeCloseTo(long.bottom, 0);
+      expect((await box(form(page).locator("img"))).bottom).toBeLessThan((await box(parts(page).send)).y);
+      await page.mouse.move(width / 2, long.y - 40);
+      await page.mouse.wheel(0, 400);
+      await page.waitForTimeout(150);
+      expect((await box(form(page))).y).toBe(before.y);
+    });
+  }
+
+  test("what a plugin puts below the box can still be reached", async ({ page, app }) => {
+    await app.home();
+    await page.locator('[data-testid="root-compose-compact-home"]').evaluate((home) => {
+      const section = document.createElement("section");
+      section.id = "other";
+      section.innerHTML = '<div style="height: 1500px"></div><p>The last line</p>';
+      home.append(section);
+    });
+    const { y } = await box(form(page));
+    await page.getByText("The last line").scrollIntoViewIfNeeded();
+    expect((await box(page.getByText("The last line"))).bottom).toBeLessThanOrEqual(900);
     expect((await box(form(page))).y).toBe(y);
   });
 

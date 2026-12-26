@@ -1102,7 +1102,7 @@ form[data-promptbox][data-cl-multi] {
   }
   /* The arrow that folds it, see src/composer-fold.ts. */
   &[data-cl-big] [data-promptbox-main] [data-promptbox-editor-scroll][data-promptbox-editor-scroll] {
-    padding-right: 42px;
+    padding-right: 44px;
   }
 }
 form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], [data-promptbox-expanded-only]) {
@@ -1255,7 +1255,7 @@ form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], 
     --text-xs: 0.875rem;
     --text-xs--line-height: 1.25rem;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
     margin: 0;
     padding: 0;
     box-shadow: none;
@@ -1281,10 +1281,11 @@ form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], 
     }
     > :last-child {
       grid-column: 2;
+      justify-content: end;
       gap: 6px;
     }
     > [data-cl-picked]::before {
-      margin-right: 6px;
+      margin: 0 auto 0 16px;
       font-size: 0.75rem;
       content: attr(data-cl-picked);
     }
@@ -1364,14 +1365,25 @@ form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], 
   }
   button[aria-keyshortcuts][aria-pressed] {
     counter-increment: cl-answer;
+    position: relative;
+    isolation: isolate;
     gap: 10px;
     padding: 7px 9px;
     border-radius: 11px;
+    background: none;
     transition: none;
 
-    &:hover,
-    &[aria-pressed="true"] {
-      background: var(--cl-hover);
+    /* Claude's own check mark, bolder than that of the menus: 1.25px at 14px and at 16px. */
+    svg[data-icon="Check"] {
+      --cl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 11.2 9.9 17.7 19.75 4.75'/%3E%3C/svg%3E");
+      flex: none;
+      width: 14px;
+      height: 14px;
+
+      > path {
+        d: path("M3.6 11.2 9.9 17.7 19.75 4.75");
+        stroke-width: 2.1px;
+      }
     }
     /* A letter for the only answer, a box for one of many. */
     > .rounded-full {
@@ -1388,18 +1400,42 @@ form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], 
         content: counter(cl-answer, upper-alpha);
       }
       > svg {
-        display: none;
+        position: absolute;
+        top: calc(50% - 8px);
+        right: 10px;
+        width: 16px;
+        height: 16px;
+        color: var(--file-accent);
+
+        > path {
+          stroke-width: 1.85px;
+        }
       }
     }
     &:hover > .rounded-full,
     &[aria-pressed="true"] > .rounded-full {
       background: var(--cl-selected);
+
+      /* The ground of the row, which a row with a box does not have. */
+      &::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border-radius: 11px;
+        background: var(--cl-hover);
+        content: "";
+      }
     }
+    /* As in Claude, a box is in the middle of its row, and says enough by itself. */
     > .rounded {
+      align-self: center;
       width: 18px;
       height: 18px;
-      margin: 1px 5px;
+      margin: 0 5px;
       border-radius: 5px;
+    }
+    &:hover > .rounded {
+      border-color: var(--subtle-foreground);
     }
     &[aria-pressed="true"] > .rounded {
       border-color: var(--cl-check);
@@ -1418,10 +1454,6 @@ form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], 
       width: 18px;
       height: 18px;
       font-size: 0;
-    }
-    &[aria-pressed="true"] > .rounded-full ~ kbd {
-      background: var(--cl-blue);
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.25 8.5 3 3 6.5-7'/%3E%3C/svg%3E") center / contain no-repeat;
     }
   }
   [data-cl-recommended]::after {
@@ -1442,8 +1474,8 @@ form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], 
   .space-y-0\.5 > button {
     align-items: center;
 
-    &[aria-pressed="true"][aria-keyshortcuts][type] {
-      background: none;
+    &[aria-pressed="true"] > .rounded-full.rounded-full::after {
+      content: none;
     }
     .block {
       display: flex;
@@ -1454,7 +1486,7 @@ form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], 
       font-size: 0.875rem;
       content: "Something else";
     }
-    &[aria-pressed="true"] :is(.block, kbd) {
+    &[aria-pressed="true"] :is(.block, .rounded-full > svg) {
       visibility: hidden;
     }
   }
@@ -1761,12 +1793,43 @@ form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], 
 @media (min-width: 768px) {
   [data-testid="root-compose-compact-home"] {
     max-width: calc(var(--cl-home-width) + 32px);
+    /* As tall as the page, which so has nothing to scroll. */
+    --cl-page: calc(var(--bb-shell-height, 100vh) - var(--bb-window-frame-top, 0px));
     /* The empty box is in the middle of the window, title bar included. */
-    padding-top: max(56px, calc(var(--bb-shell-height, 100vh) / 2 - 59px - var(--bb-window-frame-top, 0px)));
+    --cl-above: max(56px, calc(var(--bb-shell-height, 100vh) / 2 - 59px - var(--bb-window-frame-top, 0px)));
+    height: var(--cl-page);
+    padding-top: var(--cl-above);
+
+    /* What other plugins put below the box scrolls by itself. */
+    > :not([data-testid]) {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    > [data-testid] {
+      flex: none;
+    }
+    /* The box ends above the row with the project and the model. Text gives way to pictures. */
+    :is(form[data-promptbox], [data-promptbox-layout], [data-promptbox-main]) {
+      max-height: calc(var(--cl-page) - var(--cl-above) - 59px);
+    }
+    [data-promptbox-main],
+    [data-promptbox-input-region] {
+      display: flex;
+      flex-direction: column;
+    }
+    [data-promptbox-main] > * {
+      flex: none;
+    }
+    [data-promptbox-main] > [data-promptbox-input-region] {
+      flex: 0 1 auto;
+      min-height: 0;
+    }
   }
   [data-testid="root-compose-compact-home"] form[data-promptbox] [data-promptbox-editor-scroll] {
     --cl-top: 11px;
     min-height: calc(63px - var(--cl-corner, 0px)) !important;
+    max-height: none !important;
     padding: 11px 15px 4px;
   }
 }
