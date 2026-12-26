@@ -158,6 +158,25 @@ It has two lines.
 print("not a shell command")
 \`\`\``;
 
+/** For the pictures in the README and in the store. */
+export const SHOWCASE = `The test fails because **two workers share one port**. Each of them starts the payment server on 8080, and whoever is second gets the answers of the first.
+
+I moved the port into a fixture in \`conftest.py\`: every worker now asks the system for a free one and keeps it for the whole session. The retries that hid the problem are gone.
+
+| Test | Before | After |
+| --- | --- | --- |
+| \`test_checkout\` | fails 1 in 6 | stable in 50 runs |
+| \`test_refund\` | 4.2 s | 1.1 s |
+| \`test_delivery\` | 3.8 s | 0.9 s |
+
+To see for yourself:
+
+\`\`\`bash
+pytest tests/checkout -n 4 --count 50
+\`\`\`
+
+Two more suites start servers of their own, \`refund\` and \`delivery\`. They were lucky so far. Shall I move their ports as well?`;
+
 /** As long as reports are: it begins with the outcome, and goes on for several screens. */
 export const REPORT = `**No blockers.** Two small remarks: old orders may still be [announced as new](docs/guide.md), and a comment in \`orders.py\` says more than is true.
 
@@ -196,6 +215,14 @@ export function scriptFor(text: string, key: Key, env: Record<string, string>): 
   // Those of one parent end one after another, so that bb tells of them in the same order every time.
   if (starts("Review")) return { steps: [read(key("read"), "/work/shop/orders.py"), starts("Review last") ? WORK_MS + 900 : WORK_MS, say(key("say"), REPORT)], used: 40_000 };
   if (starts("Break off")) return { steps: [WORK_MS + 450, [{ kind: "provider.error", message: "The quota of the provider is used up until 21:40.", settlesTurn: true } as ThreadDelta]], used: 5_000 };
+  if (starts("Why is the checkout test flaky")) return { steps: [steps(key), WORK_MS, say(key("say"), SHOWCASE)], used: 84_000 };
+  if (starts("Is port 8080 free")) return { steps: [say(key("say"), "It should be, now that every worker asks the system for a port of its own. Have a look yourself:\n\n```bash\nlsof -i :8080 || echo \"nobody listens on port 8080\"\n```\n\nIf something turns up, stop it and run the suite again:\n\n```bash\npytest tests/checkout -n 4 --durations=5\n```")], used: 21_000 };
+  if (starts("Send events about orders")) return { steps: [say(key("say"), "Before I write the migration, three things are yours to decide."), "ask-three"], used: 32_000 };
+  if (starts("Get the release reviewed")) return { steps: [say(key("say"), "Three are on it: two reviewers and a developer for the remarks. I will come back when they are done.")], used: 26_000 };
+  // What came of a command that was run from the chat.
+  if (starts("[inline-terminal]") && text.includes(":8080")) return { steps: [say(key("say"), "Port 8080 is free, so the two workers no longer meet there. You can run the whole suite.")], used: 22_000 };
+  if (starts("[inline-terminal]")) return { steps: [say(key("say"), `The command ended with ${/Exit code: (\d+)/.exec(text)?.[1]} and said “${/Output:\n`+\n([\s\S]*?)\n`+$/.exec(text)?.[1]}”.`)], used: 6_000 };
+  if (starts("Give me a command")) return { steps: [say(key("say"), "Here it is:\n\n```bash\necho one; echo two\n```\n\n```bash\nread name; echo \"hi $name\"; exit 3\n```")], used: 6_000 };
   // What bb tells a thread whose child has finished.
   if (starts("[bb system]")) return { steps: [command(key("run"), "git log --oneline -3", "62d910a Start\n"), WORK_MS, say(key("say"), "Everybody is done, and **nothing blocks the release**.\n\n- One small remark is left\n- The tests are green")], used: 21_000 };
   if (starts("Fail")) {

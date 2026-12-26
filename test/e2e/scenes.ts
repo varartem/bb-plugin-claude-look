@@ -446,12 +446,16 @@ desktop("with-markdown-composer", async ({ page, app, world }) => {
   await page.keyboard.press("Shift+Enter");
   await page.waitForTimeout(200);
 });
-desktop("with-inline-terminal", async ({ page, app, world }) => {
-  if (!world.plugins.terminal) return;
-  await world.use("inline-terminal");
-  await app.thread("commands");
-  await expect(page.locator("[data-inline-terminal-fence]").first()).toBeVisible();
-});
+
+desktop("terminal", async ({ page, app, world }) => {
+  await world.set({ autoSendResult: false });
+  await app.thread(await world.start("Commands", "Give me a command"));
+  // Another time and another place in the list with every run.
+  await page.addStyleTag({ content: "[data-sidebar=panel] *, [data-timeline-row-id]:not(:last-child) { visibility: hidden !important; }" });
+  await page.locator("[data-inline-terminal-fence] .cl-run").first().click();
+  await expect(page.locator(".cl-terminal .xterm-rows")).toContainText("two", { timeout: 10_000 });
+  await page.waitForTimeout(500);
+}, true);
 
 desktop("questions", questions, true);
 desktop("questions-several", async (stage) => {
@@ -622,7 +626,8 @@ export async function rest(page: Page) {
   });
   await page.evaluate(() => document.fonts.ready);
   await settled(page);
-  await page.waitForLoadState("networkidle").catch(() => {});
+  // An open terminal asks for its output all the time.
+  await page.waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => {});
   await page.waitForTimeout(250);
   await settled(page);
 }

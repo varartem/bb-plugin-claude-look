@@ -120,7 +120,6 @@ test.describe("the card with questions", () => {
       await answer(page, name).hover();
       expect(await grounds(name)).toEqual(["rgba(0, 0, 0, 0)"]);
     }
-    const mark = answer(page, "A refund").locator("> .rounded");
     const shape = (row: string) => answer(page, row).locator("svg").evaluate((element) => { const { width, color } = getComputedStyle(element), { d, strokeWidth } = getComputedStyle(element.querySelector("path")!) as CSSStyleDeclaration & { d: string }; return { width, color, d, line: (parseFloat(strokeWidth) * parseFloat(width)) / 24 }; });
     const check = await shape("A refund");
     expect(check).toMatchObject({ width: "14px", color: "rgb(255, 255, 255)" });

@@ -121,7 +121,7 @@ p @ 1179.5,78 143.5x21 · "Show the commands" 15px/21px 400 system-ui rgb(25, 25
 p @ 420,159 864x21 · "Run it like this:" 15px/21px 400 system-ui rgb(25, 25, 25)
 div @ 416,191 167.5x42 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(229, 229, 229) · round 10px
 div @ 519.5,200 58x24 · shadow 4inmc3
-.cl-run "Run in a terminal" @ 519.5,198 28x28
+.cl-run "Run: npm test" @ 519.5,198 28x28
 icon Play @ 525.5,204 16x16 · rgb(25, 25, 25) shape 18r7we0 line 1.6px
 button "Copy code" @ 549.5,198 28x28
 icon Copy @ 555.5,204 16x16 · rgb(25, 25, 25) shape 1ed889y line 1.6px
@@ -129,7 +129,7 @@ span @ 434,204.5 23.5x15 · "npm" 13px/20px 400 ui-monospace rgb(25, 25, 25)
 span @ 465.5,204.5 31.5x15 · "test" 13px/20px 400 ui-monospace rgb(95, 95, 95)
 div @ 416,245 924x62 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(229, 229, 229) · round 10px
 div @ 1276,254 58x24 · shadow 4inmc3
-.cl-run "Run in a terminal" @ 1276,252 28x28
+.cl-run @ 1276,252 28x28
 icon Play @ 1282,258 16x16 · rgb(25, 25, 25) shape 18r7we0 line 1.6px
 button "Copy code" @ 1306,252 28x28
 icon Copy @ 1312,258 16x16 · rgb(25, 25, 25) shape 1ed889y line 1.6px
@@ -187,7 +187,8 @@ span @ 833,278.5 8x15 · "=" 13px/20px 400 ui-monospace rgb(95, 95, 95)
 span @ 841,278.5 15.5x15 · "0" 13px/20px 400 ui-monospace rgb(95, 95, 95)
 div @ 416,319 396x82 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(229, 229, 229) · round 10px
 div @ 748,328 58x24 · shadow 4inmc3
-.cl-run "Run in a terminal" @ 748,326 28x28
+.cl-run "Run: # start the database first
+docker c" @ 748,326 28x28
 icon Play @ 754,332 16x16 · rgb(25, 25, 25) shape 18r7we0 line 1.6px
 button "Copy code" @ 778,326 28x28
 icon Copy @ 784,332 16x16 · rgb(25, 25, 25) shape 1ed889y line 1.6px
@@ -216,7 +217,7 @@ span @ 504.5,446.5 47x15 · "origin" 13px/20px 400 ui-monospace rgb(95, 95, 95)
 span @ 559,446.5 31.5x15 · "main" 13px/20px 400 ui-monospace rgb(95, 95, 95)
 div @ 416,487 199x62 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(229, 229, 229) · round 10px
 div @ 551,496 58x24 · shadow 4inmc3
-.cl-run "Run in a terminal" @ 551,494 28x28
+.cl-run "Run: echo hello" @ 551,494 28x28
 icon Play @ 557,500 16x16 · rgb(25, 25, 25) shape 18r7we0 line 1.6px
 button "Copy code" @ 581,494 28x28
 icon Copy @ 587,500 16x16 · rgb(25, 25, 25) shape 1ed889y line 1.6px

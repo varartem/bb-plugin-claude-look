@@ -11,6 +11,8 @@ import { watchPalette } from "./src/palette";
 import { guardSheets } from "./src/phone";
 import { watchQuestions } from "./src/questions";
 import { watchSidebar } from "./src/sidebar-peek";
+import { SHELL_LANGUAGES } from "./src/terminal/command";
+import { ShellFence } from "./src/terminal/fence";
 import { ToldThreads, watchTold } from "./src/told";
 import { typeAnywhere } from "./src/type-anywhere";
 import "./app.css";
@@ -37,6 +39,8 @@ export default definePluginApp((app) => {
   });
 
   registerMessageActions(app);
+
+  app.slots.experimental_codeFenceRenderer({ id: "shell", languages: SHELL_LANGUAGES, component: ShellFence });
 
   app.slots.experimental_threadHeaderRow({ id: "commands", component: CommandRunner });
   app.slots.experimental_threadHeaderRow({ id: "told", component: ToldThreads });

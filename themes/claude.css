@@ -610,9 +610,6 @@ body {
     background: var(--cl-code-ground, var(--surface-raised-solid));
     box-shadow: -4px 0 4px var(--cl-code-ground, var(--surface-raised-solid));
   }
-  [data-inline-terminal-action] {
-    order: -1;
-  }
   button[aria-label="Wrap lines"] {
     display: var(--cl-code-label, inline-flex);
   }
@@ -669,17 +666,6 @@ body {
 /* Output of a command that was run in place. */
 [data-inline-terminal-fence] {
   margin-block: 0 12px;
-
-  > .group.border {
-    margin: -4px 0 0 -4px;
-    padding: 10px 12px 10px 17px;
-    border-color: var(--cl-line);
-    border-radius: 10px;
-  }
-  /* Black behind the text shows as hairlines on both sides. */
-  .xterm-viewport {
-    background: transparent !important;
-  }
 }
 
 .cl-run {

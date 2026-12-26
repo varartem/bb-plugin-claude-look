@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { box, css, expect, paint, SANS, test } from "./fixtures.ts";
+import { box, css, expect, paint, test } from "./fixtures.ts";
 
 const cards = (page: Page) => page.locator("[data-message-column=assistant] .bg-surface-recessed:has(> pre)");
 /** By their place in the answer: see COMMANDS in test/stand/agent/scripts.ts. */
@@ -90,34 +90,20 @@ test.describe("shell commands", () => {
   });
 });
 
-test.describe("Run", () => {
+test.describe("Run on a block without a language", () => {
   test("opens a terminal of the thread on the right and types the command", async ({ page, app }) => {
-    const sent = await fakeTerminals(page);
-    await app.thread("commands");
-    await run(page, SHORT).click();
-    await expect.poll(() => sent.typed, { timeout: 8_000 }).toEqual(["npm test\n"]);
-    expect(sent.title).toBe("npm test");
-    await expect(page.locator("#thread-detail-secondary-panel .xterm").first()).toBeVisible();
-  });
-
-  test("leaves the prompt and the output of a transcript out", async ({ page, app }) => {
-    const sent = await fakeTerminals(page);
-    await app.thread("commands");
-    await run(page, TRANSCRIPT).click();
-    await expect.poll(() => sent.typed, { timeout: 8_000 }).toEqual(["echo hello\n"]);
-  });
-
-  test("runs several lines as they are", async ({ page, app }) => {
     const sent = await fakeTerminals(page);
     await app.thread("commands");
     await run(page, NAMELESS).click();
     await expect.poll(() => sent.typed, { timeout: 8_000 }).toEqual(["git status\ngit push origin main\n"]);
+    expect(sent.title).toBe("git status");
+    await expect(page.locator("#thread-detail-secondary-panel .xterm").first()).toBeVisible();
   });
 
   test("says so when no terminal could be opened", async ({ page, app }) => {
     await page.route("**/api/v1/terminals**", (route) => route.fulfill({ status: 500, json: { code: "internal", message: "no" } }));
     await app.thread("commands");
-    await run(page, SHORT).click();
+    await run(page, NAMELESS).click();
     await expect(page.locator("[data-sonner-toast]")).toBeVisible();
   });
 });
@@ -187,19 +173,4 @@ test.describe("colours of commands", () => {
     expect(await css(token(page, SHORT, "npm"), "color")).toBe("rgb(108, 176, 255)");
     expect(await css(token(page, SHORT, "test"), "color")).toBe("rgb(95, 208, 222)");
   });
-});
-
-test("with inline-terminal the output comes under the card, and there is one Run", async ({ page, app, world }) => {
-  test.skip(!world.plugins.terminal, "the plugin inline-terminal is not on this machine");
-  await world.use("inline-terminal");
-  await app.thread("commands");
-  const fence = page.locator("[data-inline-terminal-fence]").first();
-  await expect(fence).toBeVisible();
-  await expect(fence.locator(".cl-run")).toHaveCount(0);
-  await expect(fence.locator("[data-inline-terminal-action]").first()).toBeVisible();
-  await expect(run(page, NAMELESS), "blocks it does not know keep ours").toBeVisible();
-  const card = fence.locator(".bg-surface-recessed").first();
-  expect(await css(card, "background-color")).toBe("rgb(255, 255, 255)");
-  expect(await css(card, "border-radius")).toBe("10px");
-  void SANS;
 });

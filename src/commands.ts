@@ -17,7 +17,7 @@ import { nearestOf } from "./nearest";
 const SHOWN = "cl-code-shown";
 const BLOCK = ".bg-surface-recessed";
 const TOOLBAR = ":scope > [data-clipboard-ignore] > :last-child";
-/** The inline-terminal plugin already runs these, right under the message. */
+/** src/terminal/fence.tsx runs these, right under the message. */
 const HAS_RUN = "[data-inline-terminal-fence]";
 /** For the theme: a block that can be run, and a nameless one that is commands. */
 const RUNNABLE = "data-cl-run";

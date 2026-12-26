@@ -1,21 +1,44 @@
 {
   "name": "bb-plugin-claude-look",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
-  "private": true,
+  "description": "The look and manners of the Claude desktop app for bb: chat, message box, sidebar with folders, plan limits, and shell commands that run in the answer.",
+  "license": "MIT",
+  "author": {
+    "name": "Artem Varypaev",
+    "url": "https://github.com/varartem"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/varartem/bb-plugin-claude-look.git"
+  },
+  "keywords": [
+    "bb-plugin",
+    "theme",
+    "claude",
+    "appearance",
+    "sidebar",
+    "folders",
+    "terminal",
+    "limits",
+    "dark-mode",
+    "mobile"
+  ],
   "engines": {
     "bb": ">=0.52",
     "bbPluginSdk": ">=0.6.255"
   },
   "bb": {
     "name": "Claude Look",
-    "description": "Gives bb the calm, compact look of the Claude desktop app.",
+    "description": "Give bb the look and manners of the Claude desktop app: a quiet chat, folders, plan limits, and shell commands that run right in the answer.",
     "branding": {
       "icon": "./assets/icon.svg"
     },
     "server": "./server.ts",
     "app": "./app.tsx",
-    "skills": [],
+    "skills": [
+      "./skills/inline-terminal"
+    ],
     "themes": [
       {
         "id": "claude",
@@ -25,6 +48,20 @@
       }
     ]
   },
+  "bbMarketplace": {
+    "category": "themes-and-appearance",
+    "secondaryCategories": [
+      "thread-management",
+      "token-usage-and-limits"
+    ],
+    "screenshots": [
+      "./screenshots/thread.png",
+      "./screenshots/terminal.png",
+      "./screenshots/questions.png",
+      "./screenshots/children.png",
+      "./screenshots/limits.png"
+    ]
+  },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p test",
     "build": "bb plugin build",
@@ -32,9 +69,12 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "test:pixels": "node scripts/compare.mjs",
-    "test:coverage": "node scripts/coverage.mjs"
+    "test:coverage": "node scripts/coverage.mjs",
+    "screenshots": "CL_SCREENSHOTS=1 playwright test --project screenshots"
   },
   "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
     "zod": "^4.6.5"
   },
   "devDependencies": {

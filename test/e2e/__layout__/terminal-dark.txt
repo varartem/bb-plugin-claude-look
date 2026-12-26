@@ -1,0 +1,75 @@
+body @ 0,0 1440x900 · bg rgb(25, 25, 25)
+div @ 0,0 320x900 · after "" 1pxx900px bg rgb(43, 43, 43)
+div @ 0,0 320x900 · bg rgb(31, 31, 31)
+main @ 320,0 1120x900 · bg rgb(25, 25, 25)
+header @ 320,0 1120x48 · bg rgb(25, 25, 25) · border 0px 0px 1px 0px oklab(0.289078 0.0000131428 0.00000579655 / 0.6)
+span @ 336,14 74x20 · "Commands" 14px/20px 435 system-ui rgb(240, 240, 240)
+button "Thread actions" @ 418,10 28x28
+icon MoreHorizontal @ 423,15 18x18 · rgb(240, 240, 240) shape mvumn9 line 1.6px
+button "Pin thread context" @ 1366,10 28x28
+icon LayoutList @ 1371,15 18x18 · rgb(240, 240, 240) shape 18uvvi8 line 1.6px
+button "Show right panel (⌘ J)" @ 1396,10 28x28
+icon PanelRight @ 1401,15 18x18 · rgb(240, 240, 240) shape rrqd5v line 1.6px
+p @ 420,193 864x21 · "Here it is:" 15px/21px 400 system-ui rgb(240, 240, 240)
+div @ 416,225 246x42 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(43, 43, 43) · round 10px
+div @ 598,234 58x24 · shadow 4inmc3
+.cl-run "Command is running: echo one; echo two" @ 598,232 28x28 · bg rgb(42, 42, 42) · round 8px · opacity 0.5
+icon Play @ 604,238 16x16 · rgb(240, 240, 240) shape 18r7we0 line 1.6px · opacity 0.5
+button "Copy code" @ 628,232 28x28
+icon Copy @ 634,238 16x16 · rgb(240, 240, 240) shape 1ed889y line 1.6px
+span @ 434,238.5 31.5x15 · "echo" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 473,238.5 23.5x15 · "one" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+span @ 496.5,238.5 8x15 · ";" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+span @ 512.5,238.5 31.5x15 · "echo" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+span @ 551.5,238.5 23.5x15 · "two" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+.cl-terminal @ 416,275 924x78 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(43, 43, 43) · round 10px
+div @ 434,286 893x56 · bg rgb(25, 25, 25)
+button "Open in the terminal panel" @ 1309,282 24x24 · opacity 0.6
+icon Terminal @ 1314,287 14x14 · rgb(179, 179, 179) shape 13pgktc line 1.6px · opacity 0.6
+div @ 416,365 371x42 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(43, 43, 43) · round 10px
+div @ 723,374 58x24 · shadow 4inmc3
+.cl-run @ 723,372 28x28
+icon Play @ 729,378 16x16 · rgb(240, 240, 240) shape 18r7we0 line 1.6px
+button "Copy code" @ 753,372 28x28
+icon Copy @ 759,378 16x16 · rgb(240, 240, 240) shape 1ed889y line 1.6px
+span @ 434,378.5 31.5x15 · "read" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 473,378.5 31.5x15 · "name" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+span @ 504.5,378.5 8x15 · ";" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+span @ 520,378.5 31.5x15 · "echo" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+span @ 559.5,378.5 78.5x15 · ""hi $name"" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+span @ 637.5,378.5 8x15 · ";" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+span @ 653,378.5 31.5x15 · "exit" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+span @ 692.5,378.5 8x15 · "0" 13px/20px 400 ui-monospace rgb(169, 169, 169)
+button "Copy message" @ 416,421 26x26
+icon Copy @ 421.5,426.5 15x15 · rgb(164, 164, 164) shape 1ed889y line 1.6px
+button "Fork into new thread" @ 442,421 26x26
+icon Fork @ 447.5,426.5 15x15 · rgb(164, 164, 164) shape 1sdvgku line 1.6px
+button "Add to chat" @ 468,421 26x26
+icon MessageSquarePlus @ 473.5,426.5 15x15 · rgb(164, 164, 164) shape 1y5z3xu line 1.6px
+button "Copy link" @ 494,421 26x26
+icon Link @ 499.5,426.5 15x15 · rgb(164, 164, 164) shape 4bod0s line 1.6px
+button "Reply in side chat" @ 520,421 26x26
+icon SideChat @ 525.5,426.5 15x15 · rgb(164, 164, 164) shape hsyxpr line 1.6px
+time @ 554,425 50x18 · "0:0 AM" 11px/18px 400 system-ui rgb(164, 164, 164)
+div @ 320,807 1120x93 · bg rgb(25, 25, 25)
+form @ 400,815 960x45 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 14px · shadow 1fbo1q9
+p @ 445,827 826x21 · before "Ask for a follow-up. @  826pxx21px
+button "Prompt actions" @ 409,823.5 28x28
+icon Plus @ 415,829.5 16x16 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
+button @ 1135,865 59x28
+span @ 1145.5,873.5 11x11 · bg rgb(240, 240, 240) · mask 1bxpceo
+span @ 1172.5,873.5 11x11 · bg rgb(240, 240, 240) · mask 1let47
+.cl-meter-cover @ 1316,867 32x24
+.cl-model-button @ 1194,865 124x28
+.cl-item-label @ 1201,869.5 55x19.5 · "Opus 0.0" 13px/19.5px 435 system-ui rgb(240, 240, 240)
+.cl-level @ 1262,869.5 49x19.5 · "Medium" 13px/19.5px 435 system-ui rgb(179, 179, 179)
+button "Start voice input" @ 1287,823.5 28x28
+icon Mic @ 1292,828.5 18x18 · rgb(240, 240, 240) shape lsohqi line 1.6px
+div @ 1323,823.5 28x28 · opacity 0.5
+button "Submit (Enter)" @ 1323,823.5 28x28 · opacity 0.5
+icon CornerDownLeft @ 1329,829.5 16x16 · bg rgb(179, 179, 179) · mask 1wpwt66 · rgb(179, 179, 179) shape cldxj1 line 1.6px · opacity 0.5
+icon ChevronDown @ 1343,829.5 16x16 · rgb(179, 179, 179) shape 1315aun line 1.6px · opacity 0.25
+button @ 1316,867 32x24
+svg @ 1320,874 24x10 · bg rgb(52, 52, 52) · round 5px
+button "Toggle sidebar (⌘ \)" @ 10,10 28x28
+icon PanelLeft @ 16,16 16x16 · rgb(240, 240, 240) shape ma69o2 line 1.6px

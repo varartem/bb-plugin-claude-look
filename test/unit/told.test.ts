@@ -48,7 +48,7 @@ describe("what bb tells of a child", () => {
 
 describe("two lines of a report", () => {
   it("are plain words", () => {
-    expect(excerpt("**МР готов:** [!5690](https://example.com/a_b), черновик. Поле `is_new` и *новая* проверка, 2 * 3 * 4.")).toBe("МР готов: !5690, черновик. Поле is_new и новая проверка, 2 * 3 * 4.");
+    expect(excerpt("**МР готов:** [!12](https://example.com/a_b), черновик. Поле `is_new` и *новая* проверка, 2 * 3 * 4.")).toBe("МР готов: !12, черновик. Поле is_new и новая проверка, 2 * 3 * 4.");
   });
   it("leave out headings, rules, code and frames of tables", () => {
     expect(excerpt("# Review\n\n---\n\nNo blockers.\n\n```py\nx = 1\n```\n\n- [x] One\n- Two\n\n| A | B |\n| --- | --- |\n| 1 | 2 |")).toBe("No blockers. One Two A, B 1, 2");

@@ -19,7 +19,7 @@ function filesOf(path: string): string[] {
 export async function prepare(plugin = ROOT): Promise<string> {
   const hash = createHash("sha1").update(readFileSync(join(locateBb(), "package.json")));
   for (const file of [...filesOf(plugin), ...filesOf(join(ROOT, "test/stand"))].sort()) hash.update(readFileSync(file));
-  for (const name of ["markdown-composer", "inline-terminal"]) hash.update(findPlugin(`bb-plugin-${name}`) ?? "none");
+  hash.update(findPlugin("bb-plugin-markdown-composer") ?? "none");
   const dir = join(HOME, hash.digest("hex").slice(0, 10));
   const ready = join(dir, "stand.json");
   if (!existsSync(ready)) {

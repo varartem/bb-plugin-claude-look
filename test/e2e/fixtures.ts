@@ -8,14 +8,14 @@ import { HOME } from "./global-setup.ts";
 export { expect, SHOWN_AT };
 export type { ThreadName };
 
-type Settings = { greeting: string; name: string; showGreeting: boolean; limitsStyle: "rings" | "bars"; limitsPace: boolean; commandColors: string; monochromeIcons: boolean };
+type Settings = { greeting: string; name: string; showGreeting: boolean; limitsStyle: "rings" | "bars"; limitsPace: boolean; commandColors: string; monochromeIcons: boolean; autoSendResult: boolean };
 
 export interface World extends Stand {
   bb: Bb;
   /** Changes settings of the plugin for one test. */
   set: (values: Partial<Settings>) => Promise<void>;
   /** Switches another plugin on for one test. */
-  use: (id: "markdown-composer" | "inline-terminal") => Promise<void>;
+  use: (id: "markdown-composer") => Promise<void>;
   rpc: (pluginId: string, method: string, input: unknown) => unknown;
   /** A thread that keeps working, with messages that wait for it. Gone after the test. */
   queue: (texts?: string[]) => Promise<string>;

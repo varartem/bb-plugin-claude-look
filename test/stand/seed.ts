@@ -15,7 +15,7 @@ export interface Stand {
   threads: Record<ThreadName, string>;
   sections: { work: string; empty: string };
   /** Plugins of others that were at hand; their tests are skipped without them. */
-  plugins: { composer: boolean; terminal: boolean };
+  plugins: { composer: boolean };
 }
 export type ThreadName =
   | "rich" | "commands" | "long" | "short" | "image" | "codex" | "page" | "ultracode" | "full"
@@ -123,16 +123,13 @@ async function fill(bb: Bb, root: string, plugin: string): Promise<Stand> {
   install(writeAgent(dir, "claude"));
   install(writeAgent(dir, "codex"));
   install(copyPlugin(dir, plugin));
-  // Others are installed and switched off; a test switches on the one it is about.
-  const others = { composer: "markdown-composer", terminal: "inline-terminal" } as const;
-  const plugins = { composer: false, terminal: false };
-  for (const [key, id] of Object.entries(others) as [keyof typeof others, string][]) {
-    const place = findPlugin(`bb-plugin-${id}`);
-    if (!place) continue;
-    install(copyPlugin(dir, place));
-    await sdk.plugins.disable({ pluginId: id });
-    plugins[key] = true;
+  // Another is installed and switched off; a test switches on the one it is about.
+  const composer = findPlugin("bb-plugin-markdown-composer");
+  if (composer) {
+    install(copyPlugin(dir, composer));
+    await sdk.plugins.disable({ pluginId: "markdown-composer" });
   }
+  const plugins = { composer: composer !== null };
   // The same in every run; the tests of the greeting take it away.
   cli("plugin", "config", "claude-look", "set", "greeting", GREETING);
   cli("settings", "ui", "set", "sidebar.chronologicalSort", "created");

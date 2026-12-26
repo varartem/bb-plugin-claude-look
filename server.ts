@@ -65,6 +65,13 @@ export default function plugin(bb: BbPluginApi) {
       },
       default: "graphite",
     },
+    autoSendResult: {
+      type: "boolean",
+      label: "Send command results to the agent",
+      description:
+        "When a command that you ran from a code block ends, its exit code and output go to the agent as hidden context, and it answers. Turn it off for results to stay in the terminal.",
+      default: true,
+    },
     monochromeIcons: {
       type: "boolean",
       label: "Monochrome provider icons",

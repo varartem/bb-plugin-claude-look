@@ -43,13 +43,14 @@ describe("settings", () => {
   const { harness } = load();
   const settings = harness.registrations.settingsDescriptors as Record<string, { type: string; default: unknown; description?: string; label: string; options?: string[]; experimental_optionLabels?: Record<string, string> }>;
 
-  it("has these seven and no more", () => expect(Object.keys(settings)).toEqual(["greeting", "name", "showGreeting", "limitsStyle", "limitsPace", "commandColors", "monochromeIcons"]));
+  it("has these eight and no more", () => expect(Object.keys(settings)).toEqual(["greeting", "name", "showGreeting", "limitsStyle", "limitsPace", "commandColors", "autoSendResult", "monochromeIcons"]));
   it.each([
     ["greeting", ""],
     ["name", ""],
     ["showGreeting", true],
     ["limitsStyle", "rings"],
     ["limitsPace", false],
+    ["autoSendResult", true],
     ["commandColors", "graphite"],
     ["monochromeIcons", true],
   ])("%s starts as %j", (name, value) => expect(settings[name].default).toBe(value));
