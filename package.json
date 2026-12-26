@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-claude-look",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "The look and manners of the Claude desktop app for bb: chat, message box, sidebar with folders, plan limits, and shell commands that run in the answer.",
   "license": "MIT",
@@ -55,11 +55,12 @@
       "token-usage-and-limits"
     ],
     "screenshots": [
-      "./screenshots/thread.png",
-      "./screenshots/terminal.png",
-      "./screenshots/questions.png",
-      "./screenshots/children.png",
-      "./screenshots/limits.png"
+      "./screenshots/03-chat.png",
+      "./screenshots/01-home.png",
+      "./screenshots/07-terminal.png",
+      "./screenshots/06-file.png",
+      "./screenshots/08-question.png",
+      "./screenshots/05-usage.png"
     ]
   },
   "scripts": {

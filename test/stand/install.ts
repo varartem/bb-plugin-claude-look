@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { ROOT } from "./bb.ts";
+import { locateBb, ROOT } from "./bb.ts";
 
 /** Writes the scripted agent out as a plugin for one provider and returns its folder. */
 export function writeAgent(dir: string, name: "claude" | "codex"): string {
@@ -9,6 +9,8 @@ export function writeAgent(dir: string, name: "claude" | "codex"): string {
   mkdirSync(target, { recursive: true });
   cpSync(join(ROOT, "test/stand/agent"), target, { recursive: true });
   symlinkSync(join(ROOT, "node_modules"), join(target, "node_modules"));
+  // The stand has marks of its own. In pictures for people stand those of bb.
+  if (process.env.CL_SCREENSHOTS) cpSync(join(locateBb(), "server/dist/builtin-plugins", `provider-${id}`, `icons/${id}.svg`), join(target, `icons/${name}.svg`));
   writeFileSync(join(target, "id.ts"), `export const ID = "${id}" as const;\n`);
   writeFileSync(
     join(target, "package.json"),

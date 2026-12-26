@@ -35,7 +35,7 @@ export default defineConfig({
     { name: "layout", testMatch: pictures[0], grepInvert: / phone-/, use: desktop },
     { name: "layout-phone", testMatch: pictures[0], grep: / phone-/, use: phone },
     // Not a test: draws the pictures for the README and the store. See npm run screenshots.
-    ...(process.env.CL_SCREENSHOTS ? [{ name: "screenshots", testMatch: /screenshots\.ts$/, use: { ...desktop, viewport: { width: 1280, height: 800 } } }] : []),
+    ...(process.env.CL_SCREENSHOTS ? [{ name: "screenshots", testMatch: /screenshots\.ts$/, use: { ...desktop, viewport: undefined, deviceScaleFactor: undefined } }] : []),
     ...(process.env.CL_PIXELS
       ? [
           { name: "pixels", testMatch: pictures[1], grepInvert: / phone-/, use: desktop },

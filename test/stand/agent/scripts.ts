@@ -175,12 +175,20 @@ To see for yourself:
 pytest tests/checkout -n 4 --count 50
 \`\`\`
 
-Two more suites start servers of their own, \`refund\` and \`delivery\`. They were lucky so far. Shall I move their ports as well?`;
+> Two more suites start servers of their own, \`refund\` and \`delivery\`. They were lucky so far.
+
+Next I would:
+
+1. Move their ports into the same fixture
+2. Drop the \`flaky\` marks from all three
+3. Run the whole suite in parallel on CI`;
 
 /** As long as reports are: it begins with the outcome, and goes on for several screens. */
 export const REPORT = `**No blockers.** Two small remarks: old orders may still be [announced as new](docs/guide.md), and a comment in \`orders.py\` says more than is true.
 
 ${["The problem", "What was done", "How it was checked", "What was not checked"].map((title) => `### ${title}\n\n${"Orders that were copied from the old shop have no record of their first sale, so they looked new to the robot. ".repeat(9)}`).join("\n\n")}`;
+
+const FIXED = "**Both remarks are fixed.** Orders from the old shop are no longer announced, and the comment says what the code does. All 24 tests pass.";
 
 const steps = (key: Key): ThreadDelta[] => [
   ...think(key("think"), "**Looking for the shared state**\n\nThe test passes alone and fails in parallel, so something is shared."),
@@ -213,6 +221,7 @@ export function scriptFor(text: string, key: Key, env: Record<string, string>): 
   if (starts("Ask me")) return { steps: ["ask", say(key("say"), "Then PostgreSQL it is.")], used: 9_000 };
   if (starts("Which effort")) return { steps: [say(key("say"), `effort: ${env.CLAUDE_CODE_EFFORT_LEVEL ?? "unset"}`)], used: 5_000 };
   // Those of one parent end one after another, so that bb tells of them in the same order every time.
+  if (starts("Fix the remarks")) return { steps: [edit(key("edit"), "/work/shop/orders.py"), WORK_MS + 900, say(key("say"), FIXED)], used: 30_000 };
   if (starts("Review")) return { steps: [read(key("read"), "/work/shop/orders.py"), starts("Review last") ? WORK_MS + 900 : WORK_MS, say(key("say"), REPORT)], used: 40_000 };
   if (starts("Break off")) return { steps: [WORK_MS + 450, [{ kind: "provider.error", message: "The quota of the provider is used up until 21:40.", settlesTurn: true } as ThreadDelta]], used: 5_000 };
   if (starts("Why is the checkout test flaky")) return { steps: [steps(key), WORK_MS, say(key("say"), SHOWCASE)], used: 84_000 };
