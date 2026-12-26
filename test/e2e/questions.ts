@@ -14,7 +14,7 @@ export async function askThree({ page, app, world }: { page: Page; app: App; wor
   // The plugin has taken the card over: from now on letters choose.
   await card(page).locator("[data-cl-recommended]").waitFor();
   // The list hears of the new thread a moment later.
-  await page.locator('a[aria-label="Open Asks"]').waitFor({ state: "attached" });
+  await page.locator('a[aria-label="Open Asks"]').first().waitFor({ state: "attached" });
   return id;
 }
 

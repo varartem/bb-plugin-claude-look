@@ -44,7 +44,9 @@ const picture = (page: Page) =>
       const { left, top, right, bottom, width, height } = element.getBoundingClientRect();
       const inside = right > 0 && bottom > 0 && left < innerWidth && top < innerHeight;
       // Only what is on the screen: below it bb guesses how long a list is, and not always the same.
-      const place = `${round(left)},${round(top)} ${round(Math.min(right, innerWidth) - left)}x${round(Math.min(bottom, innerHeight) - top)}`;
+      // An hour is as wide as its digits, and they are others every time.
+      const isHour = element.matches("time") && /^\d+:\d+/.test(element.textContent.trim());
+      const place = isHour ? `${round(left)},${round(top)}` : `${round(left)},${round(top)} ${round(Math.min(right, innerWidth) - left)}x${round(Math.min(bottom, innerHeight) - top)}`;
       if (style.visibility === "visible" && inside && width > 0 && height > 0) {
         const found = boxStyle(style);
         const text = [...element.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.nodeValue!.trim()).filter(Boolean).join(" ");

@@ -234,7 +234,7 @@ button "Copy link" @ 494,755 26x26
 icon Link @ 499.5,760.5 15x15 · rgb(102, 102, 102) shape 4bod0s line 1.6px
 button "Reply in side chat" @ 520,755 26x26
 icon SideChat @ 525.5,760.5 15x15 · rgb(102, 102, 102) shape hsyxpr line 1.6px
-time @ 554,759 50x18 · "0:0 AM" 11px/18px 400 system-ui rgb(102, 102, 102)
+time @ 554,759 · "0:0 AM" 11px/18px 400 system-ui rgb(102, 102, 102)
 div @ 320,807 1120x93 · bg rgb(255, 255, 255)
 form @ 400,815 960x45 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 14px · shadow qq5e5e
 p @ 445,827 826x21 · before "Ask for a follow-up. @  826pxx21px

@@ -120,7 +120,7 @@ div @ 791,66 549x45 · bg rgb(243, 243, 243) · round 12px
 p @ 808,78 515x21 · "Fix the flaky checkout test. Start w" 15px/21px 400 system-ui rgb(25, 25, 25)
 code @ 1065.5,81 94x17 · "conftest.py" 12.99px/18px 400 ui-monospace rgb(25, 25, 25) · bg rgba(127, 127, 127, 0.14) · round 5px
 strong @ 1245.5,79.5 29x17.5 · "why" 15px/21px 580 system-ui rgb(25, 25, 25)
-time @ 1178,123 50x18 · "0:0 AM" 11px/18px 400 system-ui rgb(102, 102, 102)
+time @ 1178,123 · "0:0 AM" 11px/18px 400 system-ui rgb(102, 102, 102)
 button "Copy message" @ 1314,119 26x26
 icon Copy @ 1319.5,124.5 15x15 · rgb(102, 102, 102) shape 1ed889y line 1.6px
 button "Add to chat" @ 1236,119 26x26

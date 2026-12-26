@@ -57,6 +57,8 @@ test("a draft goes on at its end, a caret that was put somewhere stays there", a
   await leave(page);
   await page.keyboard.type("!");
   await expect(editor(page)).toHaveText("A draft!");
+  // Up to 30 ms after it got the focus the editor puts the caret back, and nobody presses arrows that soon.
+  await page.waitForTimeout(150);
   for (let step = 0; step < 7; step += 1) await page.keyboard.press("ArrowLeft");
   // The editor hears of a moved caret from the browser, a moment later.
   await page.waitForTimeout(150);
