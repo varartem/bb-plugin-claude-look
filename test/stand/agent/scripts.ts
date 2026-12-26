@@ -167,7 +167,6 @@ I moved the port into a fixture in \`conftest.py\`: every worker now asks the sy
 | --- | --- | --- |
 | \`test_checkout\` | fails 1 in 6 | stable in 50 runs |
 | \`test_refund\` | 4.2 s | 1.1 s |
-| \`test_delivery\` | 3.8 s | 0.9 s |
 
 To see for yourself:
 
@@ -175,13 +174,12 @@ To see for yourself:
 pytest tests/checkout -n 4 --count 50
 \`\`\`
 
-> Two more suites start servers of their own, \`refund\` and \`delivery\`. They were lucky so far.
+> Two more suites start servers of their own. They were lucky so far.
 
 Next I would:
 
 1. Move their ports into the same fixture
-2. Drop the \`flaky\` marks from all three
-3. Run the whole suite in parallel on CI`;
+2. Drop the \`flaky\` marks from all three`;
 
 /** As long as reports are: it begins with the outcome, and goes on for several screens. */
 export const REPORT = `**No blockers.** Two small remarks: old orders may still be [announced as new](docs/guide.md), and a comment in \`orders.py\` says more than is true.
@@ -216,6 +214,7 @@ export function scriptFor(text: string, key: Key, env: Record<string, string>): 
     return { steps: [many, WORK_MS, say(key("say"), "All steps are done.")], used: 120_000 };
   }
   if (starts("Keep working")) return { steps: [steps(key), "hold"], used: 52_000 };
+  if (starts("Memory grows")) return { steps: [say(key("say"), "It grows by the same amount with every order, so something keeps them. I am comparing two snapshots of the heap."), [...command(key("run"), "python heap.py --compare before after", "Order: +10000\n"), ...read(key("read"), "/work/shop/events.py"), ...search(key("search"), "listeners"), ...edit(key("edit"), "/work/shop/events.py")], "hold"], used: 52_000 };
   if (starts("Think for long")) return { steps: [say(key("say"), "Let me see."), think(key("think"), "**Weighing two ways**\n\nBoth would work.").slice(0, 2), "hold"], used: 7_000 };
   if (starts("Ask three things")) return { steps: ["ask-three", say(key("say"), "Then I know enough.")], used: 9_000 };
   if (starts("Ask me")) return { steps: ["ask", say(key("say"), "Then PostgreSQL it is.")], used: 9_000 };
