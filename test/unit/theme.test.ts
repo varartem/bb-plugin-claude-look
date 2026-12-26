@@ -53,7 +53,7 @@ describe("rules that keep typing and scrolling fast", () => {
     expect(withHas.length).toBeLessThanOrEqual(15);
   });
   it("does not grow", () => {
-    expect(theme.length, "themes/claude.css").toBeLessThanOrEqual(146_500);
+    expect(theme.length, "themes/claude.css").toBeLessThanOrEqual(147_200);
     expect(app.length, "app.css").toBeLessThanOrEqual(36_900);
   });
   it("watches the page only where that was decided", () => {
@@ -265,7 +265,7 @@ describe("icons", () => {
   it("has all of them", () => expect(shapes.map(([name]) => name)).toMatchSnapshot());
   it.each(shapes)("%s has the same shape for Safari", (name, d) => expect(masks.get(name)).toContain(`d='${d}'`));
   it("covers every icon the plugin draws itself", () => {
-    const own = [...code.matchAll(/(?:<Icon name=|data-icon=|icon: )"([A-Z]\w+)"/g)].map(([, name]) => name);
+    const own = [...code.matchAll(/(?:<Icon name=|data-icon=|icon: |"builtin:[\w-]+": )"([A-Z]\w+)"/g)].map(([, name]) => name);
     expect(own.length).toBeGreaterThan(8);
     expect(own.filter((name) => !masks.has(name))).toEqual([]);
   });

@@ -78,6 +78,7 @@ npm run test:coverage          # какие функции и правила CSS
 | Режим доступа, окружение и ветка под полем | `composer` › below the box |
 | Меню «…» под сообщением, выделение поверх пузыря | `chat` › one's own message, what one can do with an answer |
 | Верхние строки сайдбара не уезжают с тредами | `navigation` › scroll away |
+| Полоска с кнопками внизу боковой панели | `navigation` › the bottom bar, a button that was hidden in bb; `home.phone` › the buttons of the bottom bar |
 | Ultracode всегда на Extra | `model-menu` › Effort; `unit/server` › the effort beside Ultracode |
 | Лимиты не видны на новом треде | `limits-context` › are always in sight |
 | Меню моделей уходит под поле ввода | `model-menu` › the pointer reaches every model |

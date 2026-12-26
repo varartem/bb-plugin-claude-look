@@ -35,6 +35,8 @@ const LENS = circle(10.5, 10.5, 7.8) + "M16.2 16.2l5.3 5.3";
 
 const ICONS = {
   // Window and navigation
+  Smartphone: "M8.5 2.5h7A2.5 2.5 0 0 1 18 5v14a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19V5a2.5 2.5 0 0 1 2.5-2.5zM11 18h2",
+  Bug: "M7 12.5a5 5 0 0 1 10 0v3a5 5 0 0 1-10 0zM12 12v8M8.8 8.2V7a3.2 3.2 0 0 1 6.4 0v1.2M8.5 2.5l1.6 1.8M15.5 2.5l-1.6 1.8M7 11 3.5 9M17 11l3.5-2M7 14H2.5M17 14h4.5M7.3 17l-3.6 2.2M16.7 17l3.6 2.2",
   PanelLeft: `${FRAME}M7 9v6`,
   PanelRight: `${FRAME}M17 9v6`,
   PanelBottom: `${FRAME}M9 16.2h6`,

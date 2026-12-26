@@ -116,19 +116,44 @@ test.describe("rows at the top of the sidebar", () => {
     await expect(page).toHaveURL(/plugins/);
   });
 
-  test("the bottom bar is gone when nothing is left in it", async ({ page, app, world }) => {
-    world.prefer("sidebar.hiddenFooterItems", ["builtin:report-bug", "builtin:mobile"]);
+  test("the bottom bar is gone, and its buttons are under More", async ({ page, app }) => {
+    // The complaint: a strip below the list, though all that bb puts there has a place elsewhere.
     await app.home();
     await expect(page.locator("[data-sidebar=footer]")).toBeHidden();
     const list = await box(page.locator("[data-testid=app-sidebar-body] > [data-sidebar=content]"));
     expect(list.bottom).toBe(900);
+    await row(page, "More").click();
+    await expect(more(page).locator(".cl-nav-label")).toHaveText(["Search threads", "Mobile apps", "Report a bug", "New folder", "Customize"]);
+    // bb opens a page of its site. Nothing of a test goes there.
+    await page.evaluate(() => {
+      window.open = (url) => ((document.body.dataset.opened = String(url)), null);
+    });
+    await more(page).getByRole("button", { name: "Report a bug" }).click();
+    await expect(more(page)).toBeHidden();
+    await expect(page.locator("body")).toHaveAttribute("data-opened", /^https:/);
+    await row(page, "More").click();
+    await more(page).getByRole("button", { name: "Mobile apps" }).click();
+    await expect(page).toHaveURL(/mobile/);
   });
 
-  test("the bottom bar stays for what others put there, without Settings", async ({ page, app }) => {
+  test("a button that was hidden in bb is not under More either", async ({ page, app, world }) => {
+    world.prefer("sidebar.hiddenFooterItems", ["builtin:report-bug"]);
     await app.home();
+    await expect(page.locator("[data-sidebar=footer]")).toBeHidden();
+    await row(page, "More").click();
+    await expect(more(page).locator(".cl-nav-label")).toHaveText(["Search threads", "Mobile apps", "New folder", "Customize"]);
+  });
+
+  test("the bottom bar stays for what other plugins put there, without the doubles", async ({ page, app }) => {
+    await app.home();
+    await page.locator('[data-footer-item="builtin:mobile"]').evaluate((item) => {
+      const other = item.cloneNode(true) as HTMLElement;
+      other.dataset.footerItem = "plugin:other/thing";
+      item.after(other);
+    });
     await expect(page.locator("[data-sidebar=footer]")).toBeVisible();
-    await expect(page.locator('[data-footer-item="builtin:mobile"]')).toBeVisible();
-    await expect(page.locator('[data-footer-item="builtin:settings"]')).toBeHidden();
+    await expect(page.locator('[data-footer-item="plugin:other/thing"]')).toBeVisible();
+    for (const id of ["settings", "mobile", "report-bug"]) await expect(page.locator(`[data-footer-item="builtin:${id}"]`)).toBeHidden();
   });
 
   test("while ⌘ is held they show their shortcuts", async ({ page, app }) => {

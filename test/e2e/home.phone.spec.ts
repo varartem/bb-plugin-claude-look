@@ -341,3 +341,14 @@ test("in the dark the home screen is dark all over", async ({ page, app }) => {
   expect(await css(page.locator("body"), "background-color")).toBe("rgb(25, 25, 25)");
   expect(await css(page.locator(".cl-greeting h1"), "color")).toBe("rgb(240, 240, 240)");
 });
+
+test("the buttons of the bottom bar are under More, and lead away from the sidebar", async ({ page, app }) => {
+  await app.home();
+  await openSidebar(page);
+  await expect(page.locator("[data-sidebar=footer]")).toBeHidden();
+  await rows(page).filter({ hasText: "More" }).tap();
+  await expect(more(page).getByRole("button", { name: "Report a bug" })).toBeVisible();
+  await more(page).getByRole("button", { name: "Mobile apps" }).tap();
+  await expect(page).toHaveURL(/mobile/);
+  await expect(rows(page).first()).not.toBeInViewport();
+});

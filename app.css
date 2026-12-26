@@ -948,13 +948,13 @@
   pointer-events: none;
 }
 
-/* Settings and updates are rows now. bb's footer goes, unless another plugin
-   has something in it; then only the doubles go. */
+/* All that bb has in its footer is in the rows or under More. The footer goes,
+   unless another plugin has something in it; then only the doubles go. */
 [data-cl-rows] > [data-sidebar="footer"] {
-  &:not(:has([data-footer-item]:not([data-footer-item="builtin:settings"], [data-footer-item^="plugin:bb--provider-usage/"]))) {
+  &:not(:has([data-footer-item]:not([data-footer-item^="builtin:"], [data-footer-item^="plugin:bb--provider-usage/"]))) {
     display: none;
   }
-  :is([data-footer-item="builtin:settings"], [data-testid="sidebar-update-button"]) {
+  :is([data-footer-item^="builtin:"], [data-testid="sidebar-update-button"]) {
     display: none;
   }
 }

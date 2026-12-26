@@ -5,7 +5,7 @@ button "Go back" @ 260.5,6 36x36 · opacity 0.5
 icon ChevronLeft @ 268.5,14 20x20 · rgb(179, 179, 179) shape fgaejn line 1.6px · opacity 0.5
 button "Go forward" @ 300.5,6 36x36 · opacity 0.5
 icon ChevronRight @ 308.5,14 20x20 · rgb(179, 179, 179) shape 2nqef8 line 1.6px · opacity 0.5
-div @ 0,48 344.5x681 · bg rgb(31, 31, 31)
+div @ 0,48 344.5x732 · bg rgb(31, 31, 31)
 .cl-nav-row @ 10,48 326.5x44
 icon Plus @ 18,60 20x20 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
 .cl-nav-label @ 52,60 276.5x20 · "New thread" 16px/20px 435 system-ui rgb(240, 240, 240)
@@ -83,15 +83,7 @@ span @ 17,755 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
 span @ 40,751 110x22 · "Split the release" 15px/22px 400 system-ui rgb(240, 240, 240)
 button "Collapse Split the release threads" @ 156,752 20x20
 icon ChevronRight @ 160,756 12x12 · rgb(148, 148, 148) shape 2nqef8 line 1.6px
-div @ 0,721 344.5x8 · image hen00g
-a "Mobile apps" @ 7,737 36x36
-icon Smartphone @ 15,745 20x20 · rgb(179, 179, 179) shape w2bn4r line 1.5px · opacity 0.8
-button "Provider usage" @ 47,737 36x36
-icon ChartColumn @ 55,745 20x20 · rgb(179, 179, 179) shape 1ubicya line 1.6px · opacity 0.8
-button "Report a bug" @ 87,737 36x36
-icon Bug @ 95,745 20x20 · rgb(179, 179, 179) shape 9ydsjr line 1.5px · opacity 0.8
-button "More footer actions" @ 127,737 36x36
-icon MoreHorizontal @ 135,745 20x20 · rgb(179, 179, 179) shape mvumn9 line 1.6px · opacity 0.8
+div @ 0,772 344.5x8 · image hen00g
 main @ 0,0 402x780 · bg rgb(25, 25, 25)
 header @ 0,0 402x48 · bg rgb(25, 25, 25) · border 0px 0px 1px 0px oklab(0.28908 0 0 / 0.6)
 button "Scroll to top" @ 0,0 402x47

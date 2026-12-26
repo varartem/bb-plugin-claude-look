@@ -233,7 +233,7 @@ test.describe("every icon", () => {
         return strokeWidth === "1.6px" && fill === "none" && stroke === getComputedStyle(icon).color && rest === 0 && d.length > 8 ? [] : [`${icon.getAttribute("data-icon")} ${strokeWidth}`];
       }),
     );
-    // Icons bb has and the theme does not redraw, and the bolder arrow and dots of the sections.
-    expect([...new Set(odd)].sort()).toEqual(["Bug 1.5px", "ChevronRight 2.2px", "MoreHorizontal 2.2px", "Smartphone 1.5px"]);
+    // The bolder arrow and dots of the sections.
+    expect([...new Set(odd)].sort()).toEqual(["ChevronRight 2.2px", "MoreHorizontal 2.2px"]);
   });
 });

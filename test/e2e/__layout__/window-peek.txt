@@ -2,7 +2,7 @@ body @ 0,0 1440x900 · bg rgb(255, 255, 255)
 div @ 0,0 1440x900 · bg rgb(255, 255, 255)
 div @ 0,0 320x900 · bg rgb(255, 255, 255) · shadow g6vt7k
 div @ 0,38 320x862 · bg rgb(255, 255, 255)
-div @ 0,46 320x806 · bg rgb(255, 255, 255)
+div @ 0,46 320x854 · bg rgb(255, 255, 255)
 .cl-nav-row @ 8,46 301x32
 icon Plus @ 16,54 16x16 · rgb(25, 25, 25) shape 1gnf4c7 line 1.6px
 .cl-nav-label @ 42,52 259x20 · "New thread" 14px/20px 435 system-ui rgb(25, 25, 25)
@@ -92,16 +92,7 @@ span @ 40,852 164x20 · "Compare the two runners" 14px/20px 400 system-ui rgb(25
 a "Open Look at the screenshot" @ 16,880 257x20
 span @ 17,889 14x11 · bg rgb(118, 118, 118) · mask 1bxpceo
 span @ 40,886 148x14 · "Look at the screenshot" 14px/20px 400 system-ui rgb(25, 25, 25)
-div @ 0,844 320x8 · image 19es8gw
-div @ 0,852 320x48 · border 1px 0px 0px 0px rgb(229, 229, 229)
-a "Mobile apps" @ 9,862.5 28x28
-icon Smartphone @ 15,868.5 16x16 · rgb(102, 102, 102) shape w2bn4r line 1.5px · opacity 0.8
-button "Provider usage" @ 39,862.5 28x28
-icon ChartColumn @ 45,868.5 16x16 · rgb(102, 102, 102) shape 1ubicya line 1.6px · opacity 0.8
-button "Report a bug" @ 69,862.5 28x28
-icon Bug @ 75,868.5 16x16 · rgb(102, 102, 102) shape 9ydsjr line 1.5px · opacity 0.8
-button "More footer actions" @ 99,862.5 28x28
-icon MoreHorizontal @ 105,868.5 16x16 · rgb(102, 102, 102) shape mvumn9 line 1.6px · opacity 0.8
+div @ 0,892 320x8 · image 19es8gw
 main @ 0,0 1440x900 · bg rgb(255, 255, 255)
 span @ 243,9 86.5x20 · "Say it is done" 14px/20px 435 system-ui rgb(25, 25, 25)
 button "Thread actions" @ 337.5,5 28x28

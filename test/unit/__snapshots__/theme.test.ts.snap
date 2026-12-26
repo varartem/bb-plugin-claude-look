@@ -2,6 +2,8 @@
 
 exports[`icons > has all of them 1`] = `
 [
+  "Smartphone",
+  "Bug",
   "PanelLeft",
   "PanelRight",
   "PanelBottom",

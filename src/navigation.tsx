@@ -290,7 +290,25 @@ function Editor({ entries, setOrder, setVisible, onDone }: Arrangement & { onDon
   );
 }
 
-/** The hidden rows, and the editor that decides which ones are. */
+/** What bb keeps below the list, by its place there. */
+const FOOTER = { "builtin:mobile": "Smartphone", "builtin:report-bug": "Bug" } as const;
+
+/**
+ * bb's own buttons from the footer, as rows. app.css hides them there, but they
+ * stay on the page, and a row presses its button. One hidden in bb is not there.
+ */
+const footerRows = (close: () => void) =>
+  Object.entries(FOOTER).flatMap(([id, icon]) => {
+    const button = document.querySelector<HTMLElement>(`${BODY} > [data-sidebar="footer"] [data-footer-item="${id}"] :is(a, button)`);
+    if (!button) return [];
+    const press = () => {
+      close();
+      button.click();
+    };
+    return <Row key={id} icon={<Icon name={icon} className="cl-nav-icon" />} label={button.ariaLabel ?? button.innerText} onClick={press} />;
+  });
+
+/** The hidden rows, what bb has in its footer, and the editor that decides which rows are hidden. */
 function More(arrangement: Arrangement) {
   const id = useId();
   const menu = useRef<HTMLDivElement>(null);
@@ -304,7 +322,7 @@ function More(arrangement: Arrangement) {
     if (isOpen) placeBeside(menu.current, button.current);
   }, [isOpen, isEditing]);
 
-  const hidden = arrangement.entries.filter((entry) => !entry.isVisible).map((entry) => entry.draw(close));
+  const hidden = !isOpen ? [] : [...arrangement.entries.filter((entry) => !entry.isVisible).map((entry) => entry.draw(close)), ...footerRows(close)];
   return (
     <>
       <button ref={button} type="button" className="cl-nav-row" popoverTarget={id} aria-haspopup="true" aria-expanded={isOpen}>

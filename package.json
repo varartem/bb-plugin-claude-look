@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-claude-look",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "description": "The look and manners of the Claude desktop app for bb: chat, message box, sidebar with folders, plan limits, and shell commands that run in the answer.",
   "license": "MIT",
