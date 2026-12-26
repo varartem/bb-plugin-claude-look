@@ -9,22 +9,22 @@ icon ChevronRight @ 290,16 16x16 · rgb(179, 179, 179) shape 2nqef8 line 1.6px �
 div @ 0,48 320x808 · bg rgb(31, 31, 31)
 .cl-nav-row @ 8,48 301x32
 icon Plus @ 16,56 16x16 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
-.cl-nav-label @ 42,54 259x20 · "New thread" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,54 259x20 · "New thread" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 8,82 301x32
 icon Settings @ 16,90 16x16 · rgb(240, 240, 240) shape 1s7fd1h line 1.6px
-.cl-nav-label @ 42,88 259x20 · "Settings" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,88 259x20 · "Settings" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 8,116 301x32
 icon Plug02 @ 16,124 16x16 · rgb(240, 240, 240) shape 1br775t line 1.6px
-.cl-nav-label @ 42,122 259x20 · "Plugins" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,122 259x20 · "Plugins" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 8,150 301x32
 icon Zap @ 16,158 16x16 · rgb(240, 240, 240) shape 1w39vbo line 1.6px
-.cl-nav-label @ 42,156 259x20 · "Skills" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,156 259x20 · "Skills" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 8,184 301x32
 icon Repeat @ 16,192 16x16 · rgb(240, 240, 240) shape lts5yy line 1.6px
-.cl-nav-label @ 42,190 259x20 · "Automations" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,190 259x20 · "Automations" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 8,218 301x32
 icon MoreHorizontal @ 16,226 16x16 · rgb(240, 240, 240) shape mvumn9 line 1.6px
-.cl-nav-label @ 42,224 259x20 · "More" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,224 259x20 · "More" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-filters @ 0,262 309x40 · bg rgb(31, 31, 31)
 button @ 8,268 30.5x28 · "All" 12px/18px 500 system-ui rgb(240, 240, 240) · bg rgb(52, 52, 52) · round 8px
 button @ 39.5,268 56.5x28 · "Recent" 12px/18px 500 system-ui rgb(179, 179, 179)
@@ -39,7 +39,7 @@ button "Collapse Pinned section" @ 59,310 20x20
 icon ChevronRight @ 63,314 12x12 · rgb(179, 179, 179) shape 2nqef8 line 2.2px
 a "Open Things to remember" @ 16,338 257x32
 span @ 17,347 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,344 130x20 · "Things to remember" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,344 130.5x20 · "Things to remember" 14px/20px 400 system-ui rgb(240, 240, 240)
 span "Unread thread succeeded" @ 292.5,351.5 5x5 · bg oklab(0.766751 0.0000350475 0.0000153184 / 0.6) · round 1.67772e+07px
 div @ 8,386 301x28 · bg rgb(31, 31, 31) · round 6px · before "" 301pxx8px bg rgb(31, 31, 31) · after "" 301pxx4px bg rgb(31, 31, 31)
 span @ 16,390 30x20 · "Later" 12px/20px 500 system-ui rgb(179, 179, 179)
@@ -51,7 +51,7 @@ button "Collapse Work section" @ 49,434 20x20
 icon ChevronRight @ 53,438 12x12 · rgb(179, 179, 179) shape 2nqef8 line 2.2px
 a "Open Update the changelog" @ 16,462 257x32
 span @ 17,471 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,468 143x20 · "Update the changelog" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,468 143x20 · "Update the changelog" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,510 301x28 · bg rgb(31, 31, 31) · round 6px · before "" 301pxx8px bg rgb(31, 31, 31) · after "" 301pxx4px bg rgb(31, 31, 31)
 span @ 16,514 47.5x20 · "Threads" 12px/20px 500 system-ui rgb(179, 179, 179)
 button "Collapse Threads section" @ 66.5,514 20x20
@@ -59,44 +59,44 @@ icon ChevronRight @ 70.5,518 12x12 · rgb(179, 179, 179) shape 2nqef8 line 2.2px
 div @ 8,542 301x32 · bg rgb(52, 52, 52) · round 8px
 a "Open Fix the flaky checkout test" @ 16,542 257x32
 span @ 17,551 14x14 · bg rgb(240, 240, 240) · mask 1bxpceo
-span @ 40,548 169x20 · "Fix the flaky checkout test" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,548 169.5x20 · "Fix the flaky checkout test" 14px/20px 400 system-ui rgb(240, 240, 240)
 a "Open Migrate every suite" @ 16,576 257x32
 span @ 17,585 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,582 123x20 · "Migrate every suite" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,582 123.5x20 · "Migrate every suite" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,610 301x32 · bg rgb(31, 31, 31) · round 8px · before "" 301pxx0px bg rgb(31, 31, 31) · after "" 301pxx2px bg rgb(31, 31, 31)
 a "Open Split the release" @ 16,610 257x32
 span @ 17,619 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,616 103.5x20 · "Split the release" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,616 104x20 · "Split the release" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,644 301x32 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(85, 85, 85) round 0px 0px 0px 8px · after "" 1.5pxx35px border 0px 0px 0px 1.5px rgb(85, 85, 85)
 a "Open Release the frontend" @ 40,644 233x32
 span @ 41,653 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 64,650 134x20 · "Release the frontend" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 64,650 134x20 · "Release the frontend" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,678 301x100 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(85, 85, 85) round 0px 0px 0px 8px
 div @ 8,678 301x32 · bg rgb(31, 31, 31) · round 8px · before "" 301pxx0px bg rgb(31, 31, 31) · after "" 301pxx2px bg rgb(31, 31, 31)
 a "Open Release the backend" @ 40,678 233x32
 span @ 41,687 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 64,684 134x20 · "Release the backend" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 64,684 134x20 · "Release the backend" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,712 301x66 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(85, 85, 85) round 0px 0px 0px 8px
 div @ 8,712 301x32 · bg rgb(31, 31, 31) · round 8px · before "" 301pxx0px bg rgb(31, 31, 31) · after "" 301pxx2px bg rgb(31, 31, 31)
 a "Open Write the migration" @ 64,712 209x32
 span @ 65,721 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 88,718 123x20 · "Write the migration" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 88,718 123.5x20 · "Write the migration" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,746 301x32 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(85, 85, 85) round 0px 0px 0px 8px
 a "Open Check the migration" @ 88,746 185x32
 span @ 89,755 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 112,752 130x20 · "Check the migration" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 112,752 130.5x20 · "Check the migration" 14px/20px 400 system-ui rgb(240, 240, 240)
 a "Open How to run the checks" @ 16,780 257x32
 span @ 17,789 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,786 144.5x20 · "How to run the checks" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,786 144.5x20 · "How to run the checks" 14px/20px 400 system-ui rgb(240, 240, 240)
 a "Open Reach the staging server" @ 16,814 257x32
 span @ 17,823 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,820 160x20 · "Reach the staging server" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,820 160.5x20 · "Reach the staging server" 14px/20px 400 system-ui rgb(240, 240, 240)
 a "Open Compare the two runners" @ 16,848 257x32
 span @ 17,857 14x14 · bg rgb(148, 148, 148) · mask 1let47
-span @ 40,854 163.5x20 · "Compare the two runners" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,854 164x20 · "Compare the two runners" 14px/20px 400 system-ui rgb(240, 240, 240)
 a "Open Look at the screenshot" @ 16,882 257x18
 span @ 17,891 14x9 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,888 147.5x12 · "Look at the screenshot" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,888 148x12 · "Look at the screenshot" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 0,848 320x8 · image hen00g
 div @ 0,856 320x44 · border 1px 0px 0px 0px rgb(43, 43, 43)
 a "Mobile apps" @ 9,865 28x28
@@ -109,84 +109,84 @@ button "More footer actions" @ 99,865 28x28
 icon MoreHorizontal @ 105,871 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px · opacity 0.8
 main @ 320,0 1120x900 · bg rgb(25, 25, 25)
 header @ 320,0 1120x48 · bg rgb(25, 25, 25) · border 0px 0px 1px 0px oklab(0.289078 0.0000131428 0.00000579655 / 0.6)
-span @ 336,14 169x20 · "Fix the flaky checkout test" 14px/20px 380 system-ui rgb(240, 240, 240)
-button "Thread actions" @ 513,10 28x28
-icon MoreHorizontal @ 518,15 18x18 · rgb(240, 240, 240) shape mvumn9 line 1.6px
+span @ 336,14 171x20 · "Fix the flaky checkout test" 14px/20px 435 system-ui rgb(240, 240, 240)
+button "Thread actions" @ 515,10 28x28
+icon MoreHorizontal @ 520,15 18x18 · rgb(240, 240, 240) shape mvumn9 line 1.6px
 button "Pin thread context" @ 1366,10 28x28
 icon LayoutList @ 1371,15 18x18 · rgb(240, 240, 240) shape 18uvvi8 line 1.6px
 button "Show right panel (⌘ J)" @ 1396,10 28x28
 icon PanelRight @ 1401,15 18x18 · rgb(240, 240, 240) shape rrqd5v line 1.6px
 div @ 791,66 549x45 · bg rgb(38, 38, 38) · round 12px
-p @ 808,78 515x21 · "Fix the flaky checkout test. Start w" 15px/21px 380 system-ui rgb(240, 240, 240)
-code @ 1065,81 94x17 · "conftest.py" 12.99px/18px 380 ui-monospace rgb(240, 240, 240) · bg rgba(127, 127, 127, 0.14) · round 5px
-strong @ 1244.5,79.5 30x17.5 · "why" 15px/21px 700 system-ui rgb(240, 240, 240)
+p @ 808,78 515x21 · "Fix the flaky checkout test. Start w" 15px/21px 400 system-ui rgb(240, 240, 240)
+code @ 1065.5,81 94x17 · "conftest.py" 12.99px/18px 400 ui-monospace rgb(240, 240, 240) · bg rgba(127, 127, 127, 0.14) · round 5px
+strong @ 1245.5,79.5 29x17.5 · "why" 15px/21px 580 system-ui rgb(240, 240, 240)
 button @ 420,159 920x20
-span @ 420,159 71x20 · "Worked for" 14px/20px 380 system-ui rgb(148, 148, 148)
-span @ 495,159 16x20 · "0s" 14px/20px 380 system-ui rgb(148, 148, 148)
+span @ 420,159 71x20 · "Worked for" 14px/20px 400 system-ui rgb(148, 148, 148)
+span @ 495,159 16x20 · "0s" 14px/20px 400 system-ui rgb(148, 148, 148)
 button @ 420,191 920x20
-span @ 420,191 453.5x20 · "Ran 0 commands, explored 0 file, 0 s" 14px/20px 380 system-ui rgb(148, 148, 148)
-span @ 878.5,192.5 41.5x16.5 · "0 error" 14px/20px 380 system-ui rgb(148, 148, 148)
+span @ 420,191 454.5x20 · "Ran 0 commands, explored 0 file, 0 s" 14px/20px 400 system-ui rgb(148, 148, 148)
+span @ 879.5,192.5 41.5x16.5 · "0 error" 14px/20px 400 system-ui rgb(148, 148, 148)
 button @ 420,215 920x22
 icon AiBrain01 @ 420,218 14x14 · rgb(148, 148, 148) shape 1ftxzmf line 1.5px
-span @ 440,215 54.5x20 · "Thought" 14px/20px 380 system-ui rgb(148, 148, 148)
+span @ 440,215 54.5x20 · "Thought" 14px/20px 400 system-ui rgb(148, 148, 148)
 button @ 420,241 920x22
 icon Terminal @ 420,244 14x14 · rgb(148, 148, 148) shape 13pgktc line 1.6px
-span @ 440,241 24.5x20 · "Ran" 14px/20px 380 system-ui rgb(148, 148, 148)
-span @ 468.5,241 170x20 · "pytest tests/checkout -n 0" 14px/20px 380 system-ui rgb(179, 179, 179)
-span @ 643.5,241 31.5x20 · "error" 14px/20px 380 system-ui rgb(148, 148, 148)
+span @ 440,241 24.5x20 · "Ran" 14px/20px 400 system-ui rgb(148, 148, 148)
+span @ 468.5,241 170.5x20 · "pytest tests/checkout -n 0" 14px/20px 400 system-ui rgb(179, 179, 179)
+span @ 644,241 31.5x20 · "error" 14px/20px 400 system-ui rgb(148, 148, 148)
 icon FileText @ 420,270 14x14 · rgb(148, 148, 148) shape j08b48 line 1.6px
-span @ 440,267 56x20 · "Read file" 14px/20px 380 system-ui rgb(148, 148, 148)
-span @ 500,267 73x20 · "conftest.py" 14px/20px 380 system-ui rgb(179, 179, 179)
+span @ 440,267 56x20 · "Read file" 14px/20px 400 system-ui rgb(148, 148, 148)
+span @ 500,267 73x20 · "conftest.py" 14px/20px 400 system-ui rgb(179, 179, 179)
 icon Search @ 420,296 14x14 · rgb(148, 148, 148) shape 1ogbzox line 1.6px
-span @ 440,293 91.5x20 · "Searched files" 14px/20px 380 system-ui rgb(148, 148, 148)
-span @ 535.5,293 71x20 · "for PORT =" 14px/20px 380 system-ui rgb(148, 148, 148)
+span @ 440,293 91.5x20 · "Searched files" 14px/20px 400 system-ui rgb(148, 148, 148)
+span @ 535.5,293 71.5x20 · "for PORT =" 14px/20px 400 system-ui rgb(148, 148, 148)
 button @ 420,319 920x22
 icon Edit @ 420,322 14x14 · rgb(148, 148, 148) shape 9ue2ca line 1.6px
-span @ 440,319 41x20 · "Edited" 14px/20px 380 system-ui rgb(148, 148, 148)
-span @ 485,319 73x20 · "conftest.py" 14px/20px 380 system-ui rgb(179, 179, 179)
-span @ 562,320.5 15x16.5 · "+ 0" 14px/20px 380 system-ui rgb(91, 220, 111)
-span @ 580.5,320.5 13x16.5 · "- 0" 14px/20px 380 system-ui rgb(255, 107, 135)
+span @ 440,319 41x20 · "Edited" 14px/20px 400 system-ui rgb(148, 148, 148)
+span @ 485,319 73x20 · "conftest.py" 14px/20px 400 system-ui rgb(179, 179, 179)
+span @ 562,320.5 15x16.5 · "+ 0" 14px/20px 400 system-ui rgb(91, 220, 111)
+span @ 581,320.5 13x16.5 · "- 0" 14px/20px 400 system-ui rgb(255, 107, 135)
 button @ 420,345 920x22
 icon UserRound @ 420,348 14x14 · rgb(148, 148, 148) shape 1uz6n42 line 1.6px
-span @ 440,345 65x20 · "Ran agent" 14px/20px 380 system-ui rgb(148, 148, 148)
-span @ 509,345 145.5x20 · "Check the other suites" 14px/20px 380 system-ui rgb(179, 179, 179)
+span @ 440,345 65x20 · "Ran agent" 14px/20px 400 system-ui rgb(148, 148, 148)
+span @ 509,345 145.5x20 · "Check the other suites" 14px/20px 400 system-ui rgb(179, 179, 179)
 button @ 420,371 920x22
 icon Terminal @ 420,374 14x14 · rgb(148, 148, 148) shape 13pgktc line 1.6px
-span @ 440,371 24.5x20 · "Ran" 14px/20px 380 system-ui rgb(148, 148, 148)
-span @ 468.5,371 170x20 · "pytest tests/checkout -n 0" 14px/20px 380 system-ui rgb(179, 179, 179)
-p @ 420,425 864x42 · "The checkout test fails because . I " 15px/21px 380 system-ui rgb(240, 240, 240)
-strong @ 640.5,426.5 199.5x17.5 · "two workers share one port" 15px/21px 700 system-ui rgb(240, 240, 240)
-code @ 1086,428 94x17 · "conftest.py" 12.99px/18px 380 ui-monospace rgb(240, 240, 240) · bg rgb(38, 38, 38) · round 5px
-a @ 1213.5,426.5 64.5x17.5 · "the guid" 15px/21px 380 system-ui rgb(141, 189, 242)
-span @ 1269.5,426.5 8.5x17.5 · "e" 15px/21px 380 system-ui rgb(141, 189, 242)
-a @ 438,447.5 97x17.5 · "the pytest site" 15px/21px 380 system-ui rgb(141, 189, 242)
-p @ 420,478 864x63 · "A second paragraph, long enough to w" 15px/21px 380 system-ui rgb(240, 240, 240)
+span @ 440,371 24.5x20 · "Ran" 14px/20px 400 system-ui rgb(148, 148, 148)
+span @ 468.5,371 170.5x20 · "pytest tests/checkout -n 0" 14px/20px 400 system-ui rgb(179, 179, 179)
+p @ 420,425 864x42 · "The checkout test fails because . I " 15px/21px 400 system-ui rgb(240, 240, 240)
+strong @ 641,426.5 194.5x17.5 · "two workers share one port" 15px/21px 580 system-ui rgb(240, 240, 240)
+code @ 1082,428 94x17 · "conftest.py" 12.99px/18px 400 ui-monospace rgb(240, 240, 240) · bg rgb(38, 38, 38) · round 5px
+a @ 1209.5,426.5 64.5x17.5 · "the guid" 15px/21px 400 system-ui rgb(141, 189, 242)
+span @ 1265.5,426.5 8.5x17.5 · "e" 15px/21px 400 system-ui rgb(141, 189, 242)
+a @ 438,447.5 97.5x17.5 · "the pytest site" 15px/21px 400 system-ui rgb(141, 189, 242)
+p @ 420,478 864x63 · "A second paragraph, long enough to w" 15px/21px 400 system-ui rgb(240, 240, 240)
 h1 @ 420,567 864x24 · "First heading" 18px/24px 600 system-ui rgb(240, 240, 240)
 h2 @ 420,617 864x21 · "Second heading" 15px/21px 600 system-ui rgb(240, 240, 240)
 h3 @ 420,664 864x21 · "Third heading" 15px/21px 600 system-ui rgb(240, 240, 240)
 h4 @ 420,711 864x21 · "Fourth heading" 15px/21px 600 system-ui rgb(240, 240, 240)
-li @ 453,742 831x21 · "A dot on the first level" 15px/21px 380 system-ui rgb(240, 240, 240) · before "" 5pxx5px bg rgb(240, 240, 240) border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
-li @ 453,767 831x67 · "Another one" 15px/21px 380 system-ui rgb(240, 240, 240) · before "" 5pxx5px bg rgb(240, 240, 240) border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
-li @ 486,788 798x21 · "A ring on the second level" 15px/21px 380 system-ui rgb(240, 240, 240) · before "" 5pxx5px border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
-li @ 486,813 798x21 · "And its neighbour" 15px/21px 380 system-ui rgb(240, 240, 240) · before "" 5pxx5px border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
-li @ 453,842 831x21 · "The last dot" 15px/21px 380 system-ui rgb(240, 240, 240) · before "" 5pxx5px bg rgb(240, 240, 240) border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
-li @ 462.5,885 821.5x15 · "First" 15px/21px 380 system-ui rgb(240, 240, 240)
+li @ 453,742 831x21 · "A dot on the first level" 15px/21px 400 system-ui rgb(240, 240, 240) · before "" 5pxx5px bg rgb(240, 240, 240) border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
+li @ 453,767 831x67 · "Another one" 15px/21px 400 system-ui rgb(240, 240, 240) · before "" 5pxx5px bg rgb(240, 240, 240) border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
+li @ 486,788 798x21 · "A ring on the second level" 15px/21px 400 system-ui rgb(240, 240, 240) · before "" 5pxx5px border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
+li @ 486,813 798x21 · "And its neighbour" 15px/21px 400 system-ui rgb(240, 240, 240) · before "" 5pxx5px border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
+li @ 453,842 831x21 · "The last dot" 15px/21px 400 system-ui rgb(240, 240, 240) · before "" 5pxx5px bg rgb(240, 240, 240) border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
+li @ 462.5,885 821.5x15 · "First" 15px/21px 400 system-ui rgb(240, 240, 240)
 div @ 320,807 1120x93 · bg rgb(25, 25, 25)
 button "Scroll to latest event" @ 864,751 32x32 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(53, 53, 53) · round 1.67772e+07px
 icon ArrowDown @ 872,759 16x16 · rgb(240, 240, 240) shape 1j5ykpc line 1.6px
 form @ 400,815 960x45 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 14px · shadow 1fbo1q9
-p @ 445,827 834x21 · before "Ask for a follow-up. @  834pxx21px
+p @ 445,827 826x21 · before "Ask for a follow-up. @  826pxx21px
 button "Prompt actions" @ 409,823.5 28x28
 icon Plus @ 415,829.5 16x16 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
-button @ 1156,865 59x28
-span @ 1166.5,873.5 11x11 · bg rgb(240, 240, 240) · mask 1bxpceo
-span @ 1193.5,873.5 11x11 · bg rgb(240, 240, 240) · mask 1let47
+button @ 1155.5,865 59x28
+span @ 1166,873.5 11x11 · bg rgb(240, 240, 240) · mask 1bxpceo
+span @ 1193,873.5 11x11 · bg rgb(240, 240, 240) · mask 1let47
 .cl-meter-cover @ 1316,867 32x24
-.cl-model-button @ 1215,865 103x28
-.cl-item-label @ 1222,869.5 55x19.5 · "Opus 0.0" 13px/19.5px 435 system-ui rgb(240, 240, 240)
-.cl-level @ 1283,869.5 28x19.5 · "High" 13px/19.5px 380 system-ui rgb(179, 179, 179)
-button "Start voice input" @ 1289,823.5 28x28
-icon Mic @ 1295,829.5 16x16 · rgb(240, 240, 240) shape lsohqi line 1.6px
+.cl-model-button @ 1214.5,865 103.5x28
+.cl-item-label @ 1221.5,869.5 55x19.5 · "Opus 0.0" 13px/19.5px 435 system-ui rgb(240, 240, 240)
+.cl-level @ 1282.5,869.5 28.5x19.5 · "High" 13px/19.5px 435 system-ui rgb(179, 179, 179)
+button "Start voice input" @ 1287,823.5 28x28
+icon Mic @ 1292,828.5 18x18 · rgb(240, 240, 240) shape lsohqi line 1.6px
 div @ 1323,823.5 28x28 · opacity 0.5
 button "Submit (Enter)" @ 1323,823.5 28x28 · opacity 0.5
 icon CornerDownLeft @ 1329,829.5 16x16 · bg rgb(179, 179, 179) · mask 1wpwt66 · rgb(179, 179, 179) shape cldxj1 line 1.6px · opacity 0.5

@@ -19,13 +19,13 @@ test("looks like the search of Claude: wide, round, with a line under the field"
   await app.home();
   await open(page);
   const at = await box(palette(page));
-  expect(at.width).toBe(736);
+  expect(at.width).toBe(672);
   expect(at.centerX).toBe(720);
   expect(at.y).toBeCloseTo(900 * 0.16, 0);
-  expect(await css(palette(page), "border-radius")).toBe("18px");
+  expect(await css(palette(page), "border-radius")).toBe("16px");
   expect(await css(palette(page), "font-family")).toMatch(SANS);
-  expect(await css(field(page), "font-size")).toBe("15px");
-  expect(await css(field(page), "font-weight")).toBe("380");
+  expect(await css(field(page), "font-size")).toBe("14px");
+  expect(await css(field(page), "font-weight")).toBe("400");
   expect(await css(field(page), "color", "::placeholder")).toBe(await paint(page, "var(--subtle-foreground)"));
   expect(await css(palette(page).locator("[data-palette-input-band]"), "border-bottom-color")).toBe(await paint(page, "var(--cl-line)"));
   await expect(palette(page).locator("[data-palette-mode-chip]"), "the tabs say it now").toBeHidden();
@@ -35,7 +35,7 @@ test("Threads and Commands are tabs, and typing goes on after a switch", async (
   await app.home();
   await open(page);
   expect(await names(palette(page).locator(".cl-palette-tabs button"))).toEqual(["Threads", "Commands"]);
-  expect((await box(tab(page, "Threads"))).height).toBe(30);
+  expect((await box(tab(page, "Threads"))).height).toBe(28);
   expect(await css(tab(page, "Threads"), "background-color")).toBe(await paint(page, "var(--cl-selected)"));
   await tab(page, "Commands").click();
   await expect(tab(page, "Commands")).toHaveAttribute("aria-pressed", "true");
@@ -59,22 +59,22 @@ test("a press on the tab one is on changes nothing", async ({ page, app }) => {
   await expect(field(page)).toBeFocused();
 });
 
-test("a thread is one line of 40px: bubble, name, project and age in grey", async ({ page, app }) => {
+test("a thread is one line of 36px: bubble, name, project and age in grey", async ({ page, app }) => {
   await app.home();
   await open(page);
   await page.keyboard.type("migrate every");
   const row = palette(page).locator("[role=group] > .flex", { hasText: "Migrate every suite" });
-  expect((await box(row)).height).toBe(40);
+  expect((await box(row)).height).toBe(36);
   const name = row.locator(".bb-thread-title");
   const details = row.locator("[data-palette-thread-details]");
   expect((await box(name)).centerY).toBeCloseTo((await box(details)).centerY, 0);
   expect((await box(details)).x).toBeGreaterThanOrEqual((await box(name)).right - 0.5);
-  expect(await css(details, "color")).toBe(await paint(page, "var(--subtle-foreground)"));
+  expect(await css(details, "color")).toBe(await paint(page, "var(--muted-foreground)"));
   await expect(details).toContainText("Shop");
   await expect(details.locator("[data-icon=Folder]")).toBeHidden();
-  expect(await css(name, "font-size")).toBe("15px");
+  expect(await css(name, "font-size")).toBe("14px");
   const bubble = await row.locator("[role=option]").evaluate((option) => ({ width: getComputedStyle(option, "::before").width, mask: getComputedStyle(option, "::before").maskImage }));
-  expect(bubble.width).toBe("17px");
+  expect(bubble.width).toBe("16px");
   expect(bubble.mask).toContain("svg");
 });
 
@@ -110,7 +110,7 @@ test("the keys at the bottom say what they do here", async ({ page, app }) => {
   expect(await names(keys.locator("> span"))).toEqual(["Open\n↵", "Open in split\n⌘\n↵", "Commands\nEsc"].map((text) => expect.stringMatching(new RegExp(text.split("\n").join("\\s*")))));
   const at = await box(keys);
   const dialog = await box(palette(page));
-  expect(at.height).toBe(45);
+  expect(at.height).toBe(41);
   expect(dialog.bottom - at.bottom).toBe(1);
   await tab(page, "Commands").click();
   await expect(keys.locator("> span").first()).toContainText("Run");
@@ -121,8 +121,8 @@ test("a command is a row like the others", async ({ page, app }) => {
   await app.home();
   await open(page, "Commands");
   const row = palette(page).locator("[data-palette-action-kind]").first();
-  expect((await box(row)).height).toBe(40);
-  expect(await css(row, "font-size")).toBe("15px");
+  expect((await box(row)).height).toBe(36);
+  expect(await css(row, "font-size")).toBe("14px");
   expect(await css(row, "border-radius")).toBe("8px");
 });
 

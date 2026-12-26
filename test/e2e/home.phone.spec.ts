@@ -50,6 +50,34 @@ test.describe("the home screen", () => {
     expect(line.bottom).toBeLessThanOrEqual((await box(recents(page))).y);
   });
 
+  test("has the message box of a thread: one line, and all the rest below it", async ({ page, app }) => {
+    // The complaint: the empty box stayed three times as tall here.
+    await app.home();
+    const form = page.locator("form[data-promptbox]");
+    const editor = form.locator(".ProseMirror");
+    const height = async () => (await box(form)).height;
+    expect(await height()).toBe(50);
+    expect(await css(editor.locator("p").first(), "content", "::before")).toBe('"Ask anything"');
+    const shell = await box(form);
+    const [project, limits, model] = [await box(page.locator("button[data-promptbox-project-control]")), await box(page.locator(".cl-rings > button")), await box(page.locator(".cl-model-button"))];
+    for (const part of [project, limits, model]) {
+      expect(part.y).toBeGreaterThanOrEqual(shell.bottom);
+      expect(part.centerY).toBeCloseTo(model.centerY, -1);
+    }
+    expect(limits.x).toBeGreaterThanOrEqual(project.right);
+    expect(model.x).toBeGreaterThanOrEqual(limits.right - 1);
+    expect(model.right).toBeLessThanOrEqual(WIDTH - 16);
+    await editor.tap();
+    await page.waitForTimeout(400);
+    expect(await box(form)).toEqual(shell);
+    await editor.pressSequentially("Add a retry to the payment client and write a test for it");
+    await expect(form).toHaveAttribute("data-cl-multi", "");
+    expect(await height()).toBeGreaterThan(80);
+    await editor.fill("");
+    await expect.poll(height).toBe(50);
+    await page.evaluate(() => localStorage.clear());
+  });
+
   test("lists the recent threads as plain rows", async ({ page, app }) => {
     await app.home();
     const row = recents(page).locator("li").first();
@@ -57,7 +85,7 @@ test.describe("the home screen", () => {
     expect(await css(row.locator("> *").first(), "border-top-width")).toBe("0px");
     expect(await css(recents(page).locator("h2"), "font-size")).toBe("14px");
     expect(await css(recents(page).locator("h2"), "font-family")).toMatch(SANS);
-    expect(await css(row.locator(".bb-thread-title"), "font-weight")).toBe("380");
+    expect(await css(row.locator(".bb-thread-title"), "font-weight")).toBe("400");
     expect(await css(row.locator("[data-provider-logo]"), "color")).toBe(await paint(page, "var(--subtle-foreground)"));
   });
 

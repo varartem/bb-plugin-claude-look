@@ -8,22 +8,22 @@ icon ChevronRight @ 308.5,14 20x20 · rgb(179, 179, 179) shape 2nqef8 line 1.6px
 div @ 0,48 344.5x681 · bg rgb(31, 31, 31)
 .cl-nav-row @ 10,48 326.5x44
 icon Plus @ 18,60 20x20 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
-.cl-nav-label @ 52,60 276.5x20 · "New thread" 16px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 52,60 276.5x20 · "New thread" 16px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 10,92 326.5x44
 icon Settings @ 18,104 20x20 · rgb(240, 240, 240) shape 1s7fd1h line 1.6px
-.cl-nav-label @ 52,104 276.5x20 · "Settings" 16px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 52,104 276.5x20 · "Settings" 16px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 10,136 326.5x44
 icon Plug02 @ 18,148 20x20 · rgb(240, 240, 240) shape 1br775t line 1.6px
-.cl-nav-label @ 52,148 276.5x20 · "Plugins" 16px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 52,148 276.5x20 · "Plugins" 16px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 10,180 326.5x44
 icon Zap @ 18,192 20x20 · rgb(240, 240, 240) shape 1w39vbo line 1.6px
-.cl-nav-label @ 52,192 276.5x20 · "Skills" 16px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 52,192 276.5x20 · "Skills" 16px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 10,224 326.5x44
 icon Repeat @ 18,236 20x20 · rgb(240, 240, 240) shape lts5yy line 1.6px
-.cl-nav-label @ 52,236 276.5x20 · "Automations" 16px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 52,236 276.5x20 · "Automations" 16px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 10,268 326.5x44
 icon MoreHorizontal @ 18,280 20x20 · rgb(240, 240, 240) shape mvumn9 line 1.6px
-.cl-nav-label @ 52,280 276.5x20 · "More" 16px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 52,280 276.5x20 · "More" 16px/20px 435 system-ui rgb(240, 240, 240)
 .cl-filters @ 0,322 344.5x48 · bg rgb(31, 31, 31)
 button @ 10,329 38.5x34 · "All" 14px/21px 500 system-ui rgb(240, 240, 240) · bg rgb(52, 52, 52) · round 17px
 button @ 50.5,329 68x34 · "Recent" 14px/21px 500 system-ui rgb(179, 179, 179)
@@ -42,7 +42,7 @@ button "Pinned actions" @ 300.5,368 36x36
 icon MoreHorizontal @ 310.5,378 16x16 · rgb(148, 148, 148) shape mvumn9 line 1.6px
 a "Open Things to remember" @ 16,402 276.5x40
 span @ 17,415 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,411 138x22 · "Things to remember" 15px/22px 380 system-ui rgb(240, 240, 240)
+span @ 40,411 138.5x22 · "Things to remember" 15px/22px 400 system-ui rgb(240, 240, 240)
 span "Unread thread succeeded" @ 315.5,419 6x6 · bg oklab(0.766755 0 0 / 0.6) · round 340282001837565597733306976381245063168px
 div @ 8,474 328.5x24 · bg rgb(31, 31, 31) · round 6px · before "" 328.71875pxx8px bg rgb(31, 31, 31) · after "" 328.71875pxx4px bg rgb(31, 31, 31)
 span @ 16,476 34x20 · "Later" 14px/20px 500 system-ui rgb(179, 179, 179)
@@ -62,7 +62,7 @@ button "Work section actions" @ 300.5,524 36x36
 icon MoreHorizontal @ 310.5,534 16x16 · rgb(148, 148, 148) shape mvumn9 line 1.6px
 a "Open Update the changelog" @ 16,558 276.5x40
 span @ 17,571 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,567 152x22 · "Update the changelog" 15px/22px 380 system-ui rgb(240, 240, 240)
+span @ 40,567 152x22 · "Update the changelog" 15px/22px 400 system-ui rgb(240, 240, 240)
 div @ 8,630 328.5x24 · bg rgb(31, 31, 31) · round 6px · before "" 328.71875pxx8px bg rgb(31, 31, 31) · after "" 328.71875pxx4px bg rgb(31, 31, 31)
 span @ 16,632 54x20 · "Threads" 14px/20px 500 system-ui rgb(179, 179, 179)
 button "Collapse Threads section" @ 74,630 24x24
@@ -73,14 +73,14 @@ button "Threads actions" @ 300.5,624 36x36
 icon MoreHorizontal @ 310.5,634 16x16 · rgb(148, 148, 148) shape mvumn9 line 1.6px
 a "Open Fix the flaky checkout test" @ 16,658 276.5x40
 span @ 17,671 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,667 179x22 · "Fix the flaky checkout test" 15px/22px 380 system-ui rgb(240, 240, 240)
+span @ 40,667 179.5x22 · "Fix the flaky checkout test" 15px/22px 400 system-ui rgb(240, 240, 240)
 a "Open Migrate every suite" @ 16,700 276.5x40
 span @ 17,713 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,709 130.5x22 · "Migrate every suite" 15px/22px 380 system-ui rgb(240, 240, 240)
+span @ 40,709 131x22 · "Migrate every suite" 15px/22px 400 system-ui rgb(240, 240, 240)
 div @ 8,742 328.5x38 · bg rgb(31, 31, 31) · round 6px · before "" 328.71875pxx0px bg rgb(31, 31, 31) · after "" 328.71875pxx2px bg rgb(31, 31, 31)
 a "Open Split the release" @ 16,742 276.5x38
 span @ 17,755 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,751 110x22 · "Split the release" 15px/22px 380 system-ui rgb(240, 240, 240)
+span @ 40,751 110x22 · "Split the release" 15px/22px 400 system-ui rgb(240, 240, 240)
 button "Collapse Split the release threads" @ 156,752 20x20
 icon ChevronRight @ 160,756 12x12 · rgb(148, 148, 148) shape 2nqef8 line 1.6px
 div @ 0,721 344.5x8 · image hen00g
@@ -95,16 +95,16 @@ icon MoreHorizontal @ 135,745 20x20 · rgb(179, 179, 179) shape mvumn9 line 1.6p
 main @ 0,0 402x780 · bg rgb(25, 25, 25)
 header @ 0,0 402x48 · bg rgb(25, 25, 25) · border 0px 0px 1px 0px oklab(0.28908 0 0 / 0.6)
 button "Scroll to top" @ 0,0 402x47
-span @ 56,13 91x22 · "Say it is done" 15px/22px 380 system-ui rgb(240, 240, 240)
+span @ 56,13 91x22 · "Say it is done" 15px/22px 400 system-ui rgb(240, 240, 240)
 button "Thread actions" @ 155,6 36x36
 icon MoreHorizontal @ 163,14 20x20 · rgb(240, 240, 240) shape mvumn9 line 1.6px
 button "Show right panel (⌘ J)" @ 350,6 36x36
 icon PanelRight @ 358,14 20x20 · oklab(0.666548 0 0 / 0.75) shape rrqd5v line 1.6px
 div @ 334.5,66 51.5x47 · bg rgb(38, 38, 38) · round 12px
-p @ 351.5,78 17.5x23 · "ok" 16px/23px 380 system-ui rgb(240, 240, 240)
+p @ 351.5,78 17.5x23 · "ok" 16px/23px 400 system-ui rgb(240, 240, 240)
 button "Message actions" @ 346,107 40x40
 icon MoreHorizontal @ 358,119 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
-p @ 24,153 354x23 · "Done." 16px/23px 380 system-ui rgb(240, 240, 240)
+p @ 24,153 354x23 · "Done." 16px/23px 400 system-ui rgb(240, 240, 240)
 button "Copy message" @ 12,170 40x40
 icon Copy @ 24,182 16x16 · rgb(179, 179, 179) shape 1ed889y line 1.6px
 button "Fork into new thread" @ 52,170 40x40
@@ -121,12 +121,12 @@ form @ 16,670 370x50 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61,
 p @ 65,683 266x24 · before "Ask a follow-up" 266pxx24px
 button "Prompt actions" @ 19,675 40x40
 icon Plus @ 31,687 16x16 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
-button @ 162.5,723 65x36
-span @ 173.5,735 12x12 · bg rgb(240, 240, 240) · mask 1bxpceo
-span @ 204.5,735 12x12 · bg rgb(240, 240, 240) · mask 1let47
-.cl-model-button @ 227.5,723 107.5x36
-.cl-item-label @ 234.5,730.5 58.5x21 · "Opus 0.0" 14px/21px 435 system-ui rgb(240, 240, 240)
-.cl-level @ 298,730.5 30x21 · "High" 14px/21px 380 system-ui rgb(179, 179, 179)
+button @ 162,723 65x36
+span @ 173,735 12x12 · bg rgb(240, 240, 240) · mask 1bxpceo
+span @ 204,735 12x12 · bg rgb(240, 240, 240) · mask 1let47
+.cl-model-button @ 227,723 108x36
+.cl-item-label @ 234,730.5 58.5x21 · "Opus 0.0" 14px/21px 435 system-ui rgb(240, 240, 240)
+.cl-level @ 297.5,730.5 30.5x21 · "High" 14px/21px 435 system-ui rgb(179, 179, 179)
 button "Start voice input" @ 337,675 40x40
 icon Mic @ 349,687 16x16 · rgb(240, 240, 240) shape lsohqi line 1.6px
 button @ 334,724 44x36

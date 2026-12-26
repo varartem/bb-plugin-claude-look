@@ -9,22 +9,22 @@ icon ChevronRight @ 290,16 16x16 · rgb(179, 179, 179) shape 2nqef8 line 1.6px �
 div @ 0,48 320x808 · bg rgb(31, 31, 31)
 .cl-nav-row @ 8,48 301x32
 icon Plus @ 16,56 16x16 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
-.cl-nav-label @ 42,54 259x20 · "New thread" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,54 259x20 · "New thread" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 8,82 301x32
 icon Settings @ 16,90 16x16 · rgb(240, 240, 240) shape 1s7fd1h line 1.6px
-.cl-nav-label @ 42,88 259x20 · "Settings" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,88 259x20 · "Settings" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 8,116 301x32
 icon Plug02 @ 16,124 16x16 · rgb(240, 240, 240) shape 1br775t line 1.6px
-.cl-nav-label @ 42,122 259x20 · "Plugins" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,122 259x20 · "Plugins" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 8,150 301x32
 icon Zap @ 16,158 16x16 · rgb(240, 240, 240) shape 1w39vbo line 1.6px
-.cl-nav-label @ 42,156 259x20 · "Skills" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,156 259x20 · "Skills" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 8,184 301x32
 icon Repeat @ 16,192 16x16 · rgb(240, 240, 240) shape lts5yy line 1.6px
-.cl-nav-label @ 42,190 259x20 · "Automations" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,190 259x20 · "Automations" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-nav-row @ 8,218 301x32
 icon MoreHorizontal @ 16,226 16x16 · rgb(240, 240, 240) shape mvumn9 line 1.6px
-.cl-nav-label @ 42,224 259x20 · "More" 14px/20px 380 system-ui rgb(240, 240, 240)
+.cl-nav-label @ 42,224 259x20 · "More" 14px/20px 435 system-ui rgb(240, 240, 240)
 .cl-filters @ 0,262 309x40 · bg rgb(31, 31, 31)
 button @ 8,268 30.5x28 · "All" 12px/18px 500 system-ui rgb(240, 240, 240) · bg rgb(52, 52, 52) · round 8px
 button @ 39.5,268 56.5x28 · "Recent" 12px/18px 500 system-ui rgb(179, 179, 179)
@@ -39,7 +39,7 @@ button "Collapse Pinned section" @ 59,310 20x20
 icon ChevronRight @ 63,314 12x12 · rgb(179, 179, 179) shape 2nqef8 line 2.2px
 a "Open Things to remember" @ 16,338 257x32
 span @ 17,347 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,344 130x20 · "Things to remember" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,344 130.5x20 · "Things to remember" 14px/20px 400 system-ui rgb(240, 240, 240)
 span "Unread thread succeeded" @ 292.5,351.5 5x5 · bg oklab(0.766751 0.0000350475 0.0000153184 / 0.6) · round 1.67772e+07px
 div @ 8,386 301x28 · bg rgb(31, 31, 31) · round 6px · before "" 301pxx8px bg rgb(31, 31, 31) · after "" 301pxx4px bg rgb(31, 31, 31)
 span @ 16,390 30x20 · "Later" 12px/20px 500 system-ui rgb(179, 179, 179)
@@ -51,7 +51,7 @@ button "Collapse Work section" @ 49,434 20x20
 icon ChevronRight @ 53,438 12x12 · rgb(179, 179, 179) shape 2nqef8 line 2.2px
 a "Open Update the changelog" @ 16,462 257x32
 span @ 17,471 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,468 143x20 · "Update the changelog" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,468 143x20 · "Update the changelog" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,510 301x28 · bg rgb(31, 31, 31) · round 6px · before "" 301pxx8px bg rgb(31, 31, 31) · after "" 301pxx4px bg rgb(31, 31, 31)
 span @ 16,514 47.5x20 · "Threads" 12px/20px 500 system-ui rgb(179, 179, 179)
 button "Collapse Threads section" @ 66.5,514 20x20
@@ -59,44 +59,44 @@ icon ChevronRight @ 70.5,518 12x12 · rgb(179, 179, 179) shape 2nqef8 line 2.2px
 div @ 8,542 301x32 · bg rgb(52, 52, 52) · round 8px
 a "Open Fix the flaky checkout test" @ 16,542 257x32
 span @ 17,551 14x14 · bg rgb(240, 240, 240) · mask 1bxpceo
-span @ 40,548 169x20 · "Fix the flaky checkout test" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,548 169.5x20 · "Fix the flaky checkout test" 14px/20px 400 system-ui rgb(240, 240, 240)
 a "Open Migrate every suite" @ 16,576 257x32
 span @ 17,585 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,582 123x20 · "Migrate every suite" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,582 123.5x20 · "Migrate every suite" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,610 301x32 · bg rgb(31, 31, 31) · round 8px · before "" 301pxx0px bg rgb(31, 31, 31) · after "" 301pxx2px bg rgb(31, 31, 31)
 a "Open Split the release" @ 16,610 257x32
 span @ 17,619 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,616 103.5x20 · "Split the release" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,616 104x20 · "Split the release" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,644 301x32 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(85, 85, 85) round 0px 0px 0px 8px · after "" 1.5pxx35px border 0px 0px 0px 1.5px rgb(85, 85, 85)
 a "Open Release the frontend" @ 40,644 233x32
 span @ 41,653 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 64,650 134x20 · "Release the frontend" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 64,650 134x20 · "Release the frontend" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,678 301x100 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(85, 85, 85) round 0px 0px 0px 8px
 div @ 8,678 301x32 · bg rgb(31, 31, 31) · round 8px · before "" 301pxx0px bg rgb(31, 31, 31) · after "" 301pxx2px bg rgb(31, 31, 31)
 a "Open Release the backend" @ 40,678 233x32
 span @ 41,687 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 64,684 134x20 · "Release the backend" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 64,684 134x20 · "Release the backend" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,712 301x66 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(85, 85, 85) round 0px 0px 0px 8px
 div @ 8,712 301x32 · bg rgb(31, 31, 31) · round 8px · before "" 301pxx0px bg rgb(31, 31, 31) · after "" 301pxx2px bg rgb(31, 31, 31)
 a "Open Write the migration" @ 64,712 209x32
 span @ 65,721 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 88,718 123x20 · "Write the migration" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 88,718 123.5x20 · "Write the migration" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 8,746 301x32 · before "" 11pxx19px border 0px 0px 1.5px 1.5px rgb(85, 85, 85) round 0px 0px 0px 8px
 a "Open Check the migration" @ 88,746 185x32
 span @ 89,755 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 112,752 130x20 · "Check the migration" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 112,752 130.5x20 · "Check the migration" 14px/20px 400 system-ui rgb(240, 240, 240)
 a "Open How to run the checks" @ 16,780 257x32
 span @ 17,789 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,786 144.5x20 · "How to run the checks" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,786 144.5x20 · "How to run the checks" 14px/20px 400 system-ui rgb(240, 240, 240)
 a "Open Reach the staging server" @ 16,814 257x32
 span @ 17,823 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,820 160x20 · "Reach the staging server" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,820 160.5x20 · "Reach the staging server" 14px/20px 400 system-ui rgb(240, 240, 240)
 a "Open Compare the two runners" @ 16,848 257x32
 span @ 17,857 14x14 · bg rgb(148, 148, 148) · mask 1let47
-span @ 40,854 163.5x20 · "Compare the two runners" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,854 164x20 · "Compare the two runners" 14px/20px 400 system-ui rgb(240, 240, 240)
 a "Open Look at the screenshot" @ 16,882 257x18
 span @ 17,891 14x9 · bg rgb(148, 148, 148) · mask 1bxpceo
-span @ 40,888 147.5x12 · "Look at the screenshot" 14px/20px 380 system-ui rgb(240, 240, 240)
+span @ 40,888 148x12 · "Look at the screenshot" 14px/20px 400 system-ui rgb(240, 240, 240)
 div @ 0,848 320x8 · image hen00g
 div @ 0,856 320x44 · border 1px 0px 0px 0px rgb(43, 43, 43)
 a "Mobile apps" @ 9,865 28x28
@@ -109,135 +109,135 @@ button "More footer actions" @ 99,865 28x28
 icon MoreHorizontal @ 105,871 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px · opacity 0.8
 main @ 320,0 1120x900 · bg rgb(25, 25, 25)
 header @ 320,0 1120x48 · bg rgb(25, 25, 25) · border 0px 0px 1px 0px oklab(0.289078 0.0000131428 0.00000579655 / 0.6)
-span @ 336,14 169x20 · "Fix the flaky checkout test" 14px/20px 380 system-ui rgb(240, 240, 240)
-button "Thread actions" @ 513,10 28x28
-icon MoreHorizontal @ 518,15 18x18 · rgb(240, 240, 240) shape mvumn9 line 1.6px
+span @ 336,14 171x20 · "Fix the flaky checkout test" 14px/20px 435 system-ui rgb(240, 240, 240)
+button "Thread actions" @ 515,10 28x28
+icon MoreHorizontal @ 520,15 18x18 · rgb(240, 240, 240) shape mvumn9 line 1.6px
 button "Pin thread context" @ 1366,10 28x28
 icon LayoutList @ 1371,15 18x18 · rgb(240, 240, 240) shape 18uvvi8 line 1.6px
 button "Show right panel (⌘ J)" @ 1396,10 28x28
 icon PanelRight @ 1401,15 18x18 · rgb(240, 240, 240) shape rrqd5v line 1.6px
-li @ 462.5,-5 821.5x21 · "Fifth" 15px/21px 380 system-ui rgb(240, 240, 240)
-li @ 462.5,20 821.5x21 · "Sixth" 15px/21px 380 system-ui rgb(240, 240, 240)
-li @ 462.5,45 821.5x21 · "Seventh" 15px/21px 380 system-ui rgb(240, 240, 240)
-li @ 462.5,70 821.5x21 · "Eighth" 15px/21px 380 system-ui rgb(240, 240, 240)
-li @ 462.5,95 821.5x21 · "Ninth" 15px/21px 380 system-ui rgb(240, 240, 240)
-li @ 462.5,120 821.5x21 · "Tenth, with two digits" 15px/21px 380 system-ui rgb(240, 240, 240)
-li @ 453,163 831x21 · "Move the port into a fixture" 15px/21px 380 system-ui rgb(240, 240, 240) · before "" 5pxx5px bg rgb(240, 240, 240) border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
+li @ 462.5,-5 821.5x21 · "Fifth" 15px/21px 400 system-ui rgb(240, 240, 240)
+li @ 462.5,20 821.5x21 · "Sixth" 15px/21px 400 system-ui rgb(240, 240, 240)
+li @ 462.5,45 821.5x21 · "Seventh" 15px/21px 400 system-ui rgb(240, 240, 240)
+li @ 462.5,70 821.5x21 · "Eighth" 15px/21px 400 system-ui rgb(240, 240, 240)
+li @ 462.5,95 821.5x21 · "Ninth" 15px/21px 400 system-ui rgb(240, 240, 240)
+li @ 462.5,120 821.5x21 · "Tenth, with two digits" 15px/21px 400 system-ui rgb(240, 240, 240)
+li @ 453,163 831x21 · "Move the port into a fixture" 15px/21px 400 system-ui rgb(240, 240, 240) · before "" 5pxx5px bg rgb(240, 240, 240) border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
 input @ 453,166 13x13
-li @ 453,188 831x21 · "Remove the retries" 15px/21px 380 system-ui rgb(240, 240, 240) · before "" 5pxx5px bg rgb(240, 240, 240) border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
+li @ 453,188 831x21 · "Remove the retries" 15px/21px 400 system-ui rgb(240, 240, 240) · before "" 5pxx5px bg rgb(240, 240, 240) border 1px 1px 1px 1px rgb(240, 240, 240) round 50%
 input @ 453,191 13x13
 blockquote @ 420,231 864x21 · border 0px 0px 0px 2px rgb(61, 61, 61)
-p @ 434,231 850x21 · "A quote that says ports are shared b" 15px/21px 380 system-ui rgb(179, 179, 179)
-th @ 420,263 500x37.5 · "Test" 15px/21px 600 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-th @ 920,263 259.5x37.5 · "Before" 15px/21px 600 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-th @ 1179.5,263 160.5x37.5 · "After" 15px/21px 600 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-td @ 420,300.5 500x38 · border 0px 0px 1px 0px rgb(43, 43, 43)
-code @ 420,312 109.5x17 · "test_checkout" 12.99px/18px 380 ui-monospace rgb(240, 240, 240) · bg rgb(38, 38, 38) · round 5px
-td @ 920,300.5 259.5x38 · "flaky" 15px/21px 380 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-td @ 1179.5,300.5 160.5x38 · "stable" 15px/21px 380 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-code @ 420,350 94x17 · "test_refund" 12.99px/18px 380 ui-monospace rgb(240, 240, 240) · bg rgb(38, 38, 38) · round 5px
-td @ 920,338.5 259.5x37.5 · "0.0 s" 15px/21px 380 system-ui rgb(240, 240, 240)
-td @ 1179.5,338.5 160.5x37.5 · "0.0 s" 15px/21px 380 system-ui rgb(240, 240, 240)
-th @ 420,392 218.5x37.5 · "Name" 15px/21px 600 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-th @ 638.5,392 164.5x37.5 · "A" 15px/21px 600 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-th @ 803,392 173x37.5 · "B" 15px/21px 600 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-th @ 976.5,392 153x37.5 · "C" 15px/21px 600 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-th @ 1129.5,392 150x37.5 · "D" 15px/21px 600 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-th @ 1279.5,392 157.5x37.5 · "E" 15px/21px 600 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-th @ 1437,392 3x37.5 · "F" 15px/21px 600 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
-td @ 420,429.5 218.5x37.5 · "antidisestablishmentarianism" 15px/21px 380 system-ui rgb(240, 240, 240)
-td @ 638.5,429.5 164.5x37.5 · "incomprehensibilities" 15px/21px 380 system-ui rgb(240, 240, 240)
-td @ 803,429.5 173x37.5 · "counterrevolutionaries" 15px/21px 380 system-ui rgb(240, 240, 240)
-td @ 976.5,429.5 153x37.5 · "uncharacteristically" 15px/21px 380 system-ui rgb(240, 240, 240)
-td @ 1129.5,429.5 150x37.5 · "internationalization" 15px/21px 380 system-ui rgb(240, 240, 240)
-td @ 1279.5,429.5 157.5x37.5 · "telecommunications" 15px/21px 380 system-ui rgb(240, 240, 240)
-td @ 1437,429.5 3x37.5 · "misrepresentation" 15px/21px 380 system-ui rgb(240, 240, 240)
+p @ 434,231 850x21 · "A quote that says ports are shared b" 15px/21px 400 system-ui rgb(179, 179, 179)
+th @ 420,263 500.5x37.5 · "Test" 15px/21px 580 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+th @ 920.5,263 259x37.5 · "Before" 15px/21px 580 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+th @ 1179,263 161x37.5 · "After" 15px/21px 580 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+td @ 420,300.5 500.5x38 · border 0px 0px 1px 0px rgb(43, 43, 43)
+code @ 420,312 109.5x17 · "test_checkout" 12.99px/18px 400 ui-monospace rgb(240, 240, 240) · bg rgb(38, 38, 38) · round 5px
+td @ 920.5,300.5 259x38 · "flaky" 15px/21px 400 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+td @ 1179,300.5 161x38 · "stable" 15px/21px 400 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+code @ 420,350 94x17 · "test_refund" 12.99px/18px 400 ui-monospace rgb(240, 240, 240) · bg rgb(38, 38, 38) · round 5px
+td @ 920.5,338.5 259x37.5 · "0.0 s" 15px/21px 400 system-ui rgb(240, 240, 240)
+td @ 1179,338.5 161x37.5 · "0.0 s" 15px/21px 400 system-ui rgb(240, 240, 240)
+th @ 420,392 219x37.5 · "Name" 15px/21px 580 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+th @ 639,392 165x37.5 · "A" 15px/21px 580 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+th @ 804,392 173.5x37.5 · "B" 15px/21px 580 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+th @ 977,392 153.5x37.5 · "C" 15px/21px 580 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+th @ 1130.5,392 150.5x37.5 · "D" 15px/21px 580 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+th @ 1281,392 158x37.5 · "E" 15px/21px 580 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+th @ 1439,392 1x37.5 · "F" 15px/21px 580 system-ui rgb(240, 240, 240) · border 0px 0px 1px 0px rgb(43, 43, 43)
+td @ 420,429.5 219x37.5 · "antidisestablishmentarianism" 15px/21px 400 system-ui rgb(240, 240, 240)
+td @ 639,429.5 165x37.5 · "incomprehensibilities" 15px/21px 400 system-ui rgb(240, 240, 240)
+td @ 804,429.5 173.5x37.5 · "counterrevolutionaries" 15px/21px 400 system-ui rgb(240, 240, 240)
+td @ 977,429.5 153.5x37.5 · "uncharacteristically" 15px/21px 400 system-ui rgb(240, 240, 240)
+td @ 1130.5,429.5 150.5x37.5 · "internationalization" 15px/21px 400 system-ui rgb(240, 240, 240)
+td @ 1281,429.5 158x37.5 · "telecommunications" 15px/21px 400 system-ui rgb(240, 240, 240)
+td @ 1439,429.5 1x37.5 · "misrepresentation" 15px/21px 400 system-ui rgb(240, 240, 240)
 div @ 420,483 920x126 · bg rgb(31, 31, 31) · border 1px 1px 1px 1px rgb(43, 43, 43) · round 10px
-span @ 421,484 918x27 · "python" 12px/18px 380 system-ui rgb(148, 148, 148)
+span @ 421,484 918x27 · "python" 12px/18px 400 system-ui rgb(148, 148, 148)
 div @ 1276,492 58x24 · bg rgb(31, 31, 31) · shadow 1c8s8xo
 button "Wrap lines" @ 1276,490 28x28
 icon TextWrap @ 1282,496 16x16 · rgb(240, 240, 240) shape 17nhqi5 line 1.6px
 button "Copy code" @ 1306,490 28x28
 icon Copy @ 1312,496 16x16 · rgb(240, 240, 240) shape 1ed889y line 1.6px
-span @ 438,518.5 23.5x15 · "def" 13px/20px 380 ui-monospace oklch(0.74 0.14 18)
-span @ 469.5,518.5 70.5x15 · "free_port" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 540,518.5 8x15 · "(" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 547.5,518.5 8x15 · ")" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 563,518.5 8x15 · "-" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 571,518.5 8x15 · ">" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 586.5,518.5 23.5x15 · "int" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 610,518.5 8x15 · ":" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 469.5,538.5 31.5x15 · "with" 13px/20px 380 ui-monospace oklch(0.74 0.14 18)
-span @ 508.5,538.5 47x15 · "socket" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 555.5,538.5 8x15 · "." 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 563,538.5 47x15 · "socket" 13px/20px 380 ui-monospace oklch(0.78 0.1 264)
-span @ 610,538.5 8x15 · "(" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 618,538.5 8x15 · ")" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 633.5,538.5 15.5x15 · "as" 13px/20px 380 ui-monospace oklch(0.74 0.14 18)
-span @ 657,538.5 39x15 · "probe" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 696.5,538.5 8x15 · ":" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 500.5,558.5 39x15 · "probe" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 540,558.5 8x15 · "." 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 547.5,558.5 31.5x15 · "bind" 13px/20px 380 ui-monospace oklch(0.78 0.1 264)
-span @ 579,558.5 8x15 · "(" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 586.5,558.5 8x15 · "(" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 594.5,558.5 86x15 · ""0.0.0.0"" 13px/20px 380 ui-monospace oklch(0.78 0.12 150)
-span @ 680.5,558.5 8x15 · "," 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 696.5,558.5 8x15 · "0" 13px/20px 380 ui-monospace oklch(0.76 0.11 250)
-span @ 704,558.5 8x15 · ")" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 712,558.5 8x15 · ")" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 500.5,578.5 47x15 · "return" 13px/20px 380 ui-monospace oklch(0.74 0.14 18)
-span @ 555.5,578.5 39x15 · "probe" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 594.5,578.5 8x15 · "." 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 602.5,578.5 86x15 · "getsockname" 13px/20px 380 ui-monospace oklch(0.78 0.1 264)
-span @ 688.5,578.5 8x15 · "(" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 696.5,578.5 8x15 · ")" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 704,578.5 8x15 · "[" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 712,578.5 8x15 · "0" 13px/20px 380 ui-monospace oklch(0.76 0.11 250)
-span @ 720,578.5 8x15 · "]" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 743.5,578.5 696.5x15 · "# the system picks one, and this com" 13px/20px 380 ui-monospace rgb(148, 148, 148)
+span @ 438,518.5 23.5x15 · "def" 13px/20px 400 ui-monospace oklch(0.74 0.14 18)
+span @ 469.5,518.5 70.5x15 · "free_port" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 540,518.5 8x15 · "(" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 547.5,518.5 8x15 · ")" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 563,518.5 8x15 · "-" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 571,518.5 8x15 · ">" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 586.5,518.5 23.5x15 · "int" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 610,518.5 8x15 · ":" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 469.5,538.5 31.5x15 · "with" 13px/20px 400 ui-monospace oklch(0.74 0.14 18)
+span @ 508.5,538.5 47x15 · "socket" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 555.5,538.5 8x15 · "." 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 563,538.5 47x15 · "socket" 13px/20px 400 ui-monospace oklch(0.78 0.1 264)
+span @ 610,538.5 8x15 · "(" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 618,538.5 8x15 · ")" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 633.5,538.5 15.5x15 · "as" 13px/20px 400 ui-monospace oklch(0.74 0.14 18)
+span @ 657,538.5 39x15 · "probe" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 696.5,538.5 8x15 · ":" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 500.5,558.5 39x15 · "probe" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 540,558.5 8x15 · "." 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 547.5,558.5 31.5x15 · "bind" 13px/20px 400 ui-monospace oklch(0.78 0.1 264)
+span @ 579,558.5 8x15 · "(" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 586.5,558.5 8x15 · "(" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 594.5,558.5 86x15 · ""0.0.0.0"" 13px/20px 400 ui-monospace oklch(0.78 0.12 150)
+span @ 680.5,558.5 8x15 · "," 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 696.5,558.5 8x15 · "0" 13px/20px 400 ui-monospace oklch(0.76 0.11 250)
+span @ 704,558.5 8x15 · ")" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 712,558.5 8x15 · ")" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 500.5,578.5 47x15 · "return" 13px/20px 400 ui-monospace oklch(0.74 0.14 18)
+span @ 555.5,578.5 39x15 · "probe" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 594.5,578.5 8x15 · "." 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 602.5,578.5 86x15 · "getsockname" 13px/20px 400 ui-monospace oklch(0.78 0.1 264)
+span @ 688.5,578.5 8x15 · "(" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 696.5,578.5 8x15 · ")" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 704,578.5 8x15 · "[" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 712,578.5 8x15 · "0" 13px/20px 400 ui-monospace oklch(0.76 0.11 250)
+span @ 720,578.5 8x15 · "]" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 743.5,578.5 696.5x15 · "# the system picks one, and this com" 13px/20px 400 ui-monospace rgb(148, 148, 148)
 div @ 420,617 920x66 · bg rgb(31, 31, 31) · border 1px 1px 1px 1px rgb(43, 43, 43) · round 10px
-span @ 421,618 918x27 · "json" 12px/18px 380 system-ui rgb(148, 148, 148)
+span @ 421,618 918x27 · "json" 12px/18px 400 system-ui rgb(148, 148, 148)
 div @ 1276,626 58x24 · bg rgb(31, 31, 31) · shadow 1c8s8xo
 button "Wrap lines" @ 1276,624 28x28
 icon TextWrap @ 1282,630 16x16 · rgb(240, 240, 240) shape 17nhqi5 line 1.6px
 button "Copy code" @ 1306,624 28x28
 icon Copy @ 1312,630 16x16 · rgb(240, 240, 240) shape 1ed889y line 1.6px
-span @ 438,652.5 8x15 · "{" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 453.5,652.5 70.5x15 · ""workers"" 13px/20px 380 ui-monospace oklch(0.78 0.1 264)
-span @ 524,652.5 8x15 · ":" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 540,652.5 8x15 · "0" 13px/20px 380 ui-monospace oklch(0.76 0.11 250)
-span @ 547.5,652.5 8x15 · "," 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 563,652.5 70.5x15 · ""retries"" 13px/20px 380 ui-monospace oklch(0.78 0.1 264)
-span @ 633.5,652.5 8x15 · ":" 13px/20px 380 ui-monospace rgb(179, 179, 179)
-span @ 649.5,652.5 8x15 · "0" 13px/20px 380 ui-monospace oklch(0.76 0.11 250)
-span @ 665,652.5 8x15 · "}" 13px/20px 380 ui-monospace rgb(179, 179, 179)
+span @ 438,652.5 8x15 · "{" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 453.5,652.5 70.5x15 · ""workers"" 13px/20px 400 ui-monospace oklch(0.78 0.1 264)
+span @ 524,652.5 8x15 · ":" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 540,652.5 8x15 · "0" 13px/20px 400 ui-monospace oklch(0.76 0.11 250)
+span @ 547.5,652.5 8x15 · "," 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 563,652.5 70.5x15 · ""retries"" 13px/20px 400 ui-monospace oklch(0.78 0.1 264)
+span @ 633.5,652.5 8x15 · ":" 13px/20px 400 ui-monospace rgb(179, 179, 179)
+span @ 649.5,652.5 8x15 · "0" 13px/20px 400 ui-monospace oklch(0.76 0.11 250)
+span @ 665,652.5 8x15 · "}" 13px/20px 400 ui-monospace rgb(179, 179, 179)
 div @ 420,691 920x62 · bg rgb(31, 31, 31) · border 1px 1px 1px 1px rgb(43, 43, 43) · round 10px
 div @ 1276,700 58x24 · bg rgb(31, 31, 31) · shadow 1c8s8xo
 button "Wrap lines" @ 1276,698 28x28
 icon TextWrap @ 1282,704 16x16 · rgb(240, 240, 240) shape 17nhqi5 line 1.6px
 button "Copy code" @ 1306,698 28x28
 icon Copy @ 1312,704 16x16 · rgb(240, 240, 240) shape 1ed889y line 1.6px
-span @ 438,704.5 55x15 · "workers" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 493,704.5 8x15 · ":" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 508.5,704.5 8x15 · "0" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 438,724.5 55x15 · "retries" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 493,724.5 8x15 · ":" 13px/20px 380 ui-monospace rgb(240, 240, 240)
-span @ 508.5,724.5 31.5x15 · "none" 13px/20px 380 ui-monospace rgb(240, 240, 240)
+span @ 438,704.5 55x15 · "workers" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 493,704.5 8x15 · ":" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 508.5,704.5 8x15 · "0" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 438,724.5 55x15 · "retries" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 493,724.5 8x15 · ":" 13px/20px 400 ui-monospace rgb(240, 240, 240)
+span @ 508.5,724.5 31.5x15 · "none" 13px/20px 400 ui-monospace rgb(240, 240, 240)
 div @ 320,807 1120x93 · bg rgb(25, 25, 25)
 form @ 400,815 960x45 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 14px · shadow 1fbo1q9
-p @ 445,827 834x21 · before "Ask for a follow-up. @  834pxx21px
+p @ 445,827 826x21 · before "Ask for a follow-up. @  826pxx21px
 button "Prompt actions" @ 409,823.5 28x28
 icon Plus @ 415,829.5 16x16 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
-button @ 1156,865 59x28
-span @ 1166.5,873.5 11x11 · bg rgb(240, 240, 240) · mask 1bxpceo
-span @ 1193.5,873.5 11x11 · bg rgb(240, 240, 240) · mask 1let47
+button @ 1155.5,865 59x28
+span @ 1166,873.5 11x11 · bg rgb(240, 240, 240) · mask 1bxpceo
+span @ 1193,873.5 11x11 · bg rgb(240, 240, 240) · mask 1let47
 .cl-meter-cover @ 1316,867 32x24 · bg rgba(255, 255, 255, 0.06) · round 8px
-.cl-model-button @ 1215,865 103x28
-.cl-item-label @ 1222,869.5 55x19.5 · "Opus 0.0" 13px/19.5px 435 system-ui rgb(240, 240, 240)
-.cl-level @ 1283,869.5 28x19.5 · "High" 13px/19.5px 380 system-ui rgb(179, 179, 179)
-button "Start voice input" @ 1289,823.5 28x28
-icon Mic @ 1295,829.5 16x16 · rgb(240, 240, 240) shape lsohqi line 1.6px
+.cl-model-button @ 1214.5,865 103.5x28
+.cl-item-label @ 1221.5,869.5 55x19.5 · "Opus 0.0" 13px/19.5px 435 system-ui rgb(240, 240, 240)
+.cl-level @ 1282.5,869.5 28.5x19.5 · "High" 13px/19.5px 435 system-ui rgb(179, 179, 179)
+button "Start voice input" @ 1287,823.5 28x28
+icon Mic @ 1292,828.5 18x18 · rgb(240, 240, 240) shape lsohqi line 1.6px
 div @ 1323,823.5 28x28 · opacity 0.5
 button "Submit (Enter)" @ 1323,823.5 28x28 · opacity 0.5
 icon CornerDownLeft @ 1329,829.5 16x16 · bg rgb(179, 179, 179) · mask 1wpwt66 · rgb(179, 179, 179) shape cldxj1 line 1.6px · opacity 0.5
@@ -254,25 +254,25 @@ div @ 1003,662 330x16 · bg rgb(66, 66, 66) · round 1.67772e+07px
 div @ 1003,662 97x16 · bg rgb(60, 136, 220)
 div @ 1100,662 27.5x16 · bg rgb(216, 94, 94)
 div @ 1127.5,662 14x16 · bg rgb(229, 229, 16)
-span @ 1003,636 109.5x18 · "/ 0k tokens" 13px/18px 380 system-ui rgb(179, 179, 179)
+span @ 1003,636 110x18 · "/ 0k tokens" 13px/18px 400 system-ui rgb(179, 179, 179)
 span @ 1003,637.5 23.5x15 · "0k" 13px/18px 435 system-ui rgb(240, 240, 240)
-span @ 1281.5,636 51.5x18 · "0 % left" 13px/18px 380 system-ui rgb(179, 179, 179)
+span @ 1281.5,636 51.5x18 · "0 % left" 13px/18px 400 system-ui rgb(179, 179, 179)
 div @ 1003,686 330x1 · border 1px 0px 0px 0px rgb(47, 47, 47)
 h3 @ 1003,695 330x22 · "In context" 13px/18px 435 system-ui rgb(179, 179, 179)
 span @ 1003,726 12x12 · bg rgb(60, 136, 220) · round 3px
-span @ 1023,723 181.5x18 · "Messages" 13px/18px 380 system-ui rgb(240, 240, 240)
-span @ 1212.5,723 44.5x18 · "0,0" 13px/18px 380 system-ui rgb(240, 240, 240)
-span @ 1265,723 48x18 · "0.0 %" 13px/18px 380 system-ui rgb(179, 179, 179)
+span @ 1023,723 181.5x18 · "Messages" 13px/18px 400 system-ui rgb(240, 240, 240)
+span @ 1212.5,723 44.5x18 · "0,0" 13px/18px 400 system-ui rgb(240, 240, 240)
+span @ 1265,723 48x18 · "0.0 %" 13px/18px 400 system-ui rgb(179, 179, 179)
 span @ 1003,756 12x12 · bg rgb(216, 94, 94) · round 3px
-span @ 1023,753 181.5x18 · "System tools" 13px/18px 380 system-ui rgb(240, 240, 240)
-span @ 1212.5,753 44.5x18 · "0,0" 13px/18px 380 system-ui rgb(240, 240, 240)
-span @ 1265,753 48x18 · "0.0 %" 13px/18px 380 system-ui rgb(179, 179, 179)
+span @ 1023,753 181.5x18 · "System tools" 13px/18px 400 system-ui rgb(240, 240, 240)
+span @ 1212.5,753 44.5x18 · "0,0" 13px/18px 400 system-ui rgb(240, 240, 240)
+span @ 1265,753 48x18 · "0.0 %" 13px/18px 400 system-ui rgb(179, 179, 179)
 span @ 1003,786 12x12 · bg rgb(229, 229, 16) · round 3px
-span @ 1023,783 190x18 · "System prompt" 13px/18px 380 system-ui rgb(240, 240, 240)
-span @ 1221,783 36x18 · "0,0" 13px/18px 380 system-ui rgb(240, 240, 240)
-span @ 1265,783 48x18 · "0.0 %" 13px/18px 380 system-ui rgb(179, 179, 179)
+span @ 1023,783 190x18 · "System prompt" 13px/18px 400 system-ui rgb(240, 240, 240)
+span @ 1221,783 36x18 · "0,0" 13px/18px 400 system-ui rgb(240, 240, 240)
+span @ 1265,783 48x18 · "0.0 %" 13px/18px 400 system-ui rgb(179, 179, 179)
 div @ 1003,811 330x35 · border 1px 0px 0px 0px rgb(47, 47, 47)
 span @ 1003,825 12x12 · bg rgb(66, 66, 66) · border 1px 1px 1px 1px rgb(66, 66, 66) · round 3px
-span @ 1023,822 173.5x18 · "Free space" 13px/18px 380 system-ui rgb(179, 179, 179)
-span @ 1204.5,822 52.5x18 · "0,0" 13px/18px 380 system-ui rgb(179, 179, 179)
-span @ 1265,822 48x18 · "0.0 %" 13px/18px 380 system-ui rgb(179, 179, 179)
+span @ 1023,822 173.5x18 · "Free space" 13px/18px 400 system-ui rgb(179, 179, 179)
+span @ 1204.5,822 52.5x18 · "0,0" 13px/18px 400 system-ui rgb(179, 179, 179)
+span @ 1265,822 48x18 · "0.0 %" 13px/18px 400 system-ui rgb(179, 179, 179)

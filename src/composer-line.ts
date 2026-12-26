@@ -1,5 +1,5 @@
 /**
- * The thread composer is one line tall until the message needs more room.
+ * The composer of a thread is one line tall until the message needs more room.
  * CSS cannot see where text wraps, so this marks the form with `data-cl-multi`
  * once it does; the theme does the rest. With a picture or a file attached it
  * is always the tall one, however short the message.
@@ -21,6 +21,8 @@ const MULTI = "data-cl-multi";
 const MOUNTED = "cl-composer-mounted";
 
 const COMPOSER = "[data-follow-up-composer]";
+/** The composer of the start page. It has one line on a phone; elsewhere the theme always gives it two. */
+const START = '[data-testid="root-compose-compact-composer"]';
 const OPEN = "data-follow-up-composer-expanded";
 const HOLD = "cl-hold-open";
 
@@ -129,11 +131,7 @@ export function watchComposers(signal: AbortSignal): () => void {
     },
     { capture: true, signal },
   );
-  for (const region of document.querySelectorAll<HTMLElement>(
-    `[data-follow-up-composer] ${REGION}`,
-  )) {
-    watch(region);
-  }
+  for (const region of document.querySelectorAll<HTMLElement>(`${COMPOSER} ${REGION}, ${START} ${REGION}`)) watch(region);
 
   return () => {
     sizes.disconnect();

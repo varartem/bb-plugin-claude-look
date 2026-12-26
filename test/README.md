@@ -116,3 +116,5 @@ npm run test:coverage          # какие функции и правила CSS
 | Сайдбар прокручивается вбок | `folders` › nothing in the sidebar can be scrolled sideways, то же в `home.phone`; `filters` › a filtered list |
 | Стрелка у папки не такая, как у секций | `folders` › the chevron stands and looks as that of a section |
 | На телефоне лимиты видны только с клавиатурой, а пустое поле вырастает | `thread.phone` › shows the limits before one taps into it, grows with the message |
+| Главная страница и шрифт чуть не такие, как в Claude: текст тоньше, поле выше, подсказка бледнее | `measures`: размеры, насыщенность и расстояния сняты со скриншотов Claude |
+| На телефоне пустое поле на главной втрое выше, чем в треде | `home.phone` › has the message box of a thread |

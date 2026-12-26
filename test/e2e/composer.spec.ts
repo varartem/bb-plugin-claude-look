@@ -35,7 +35,8 @@ test.describe("the box in a thread", () => {
       expect([at.width, at.height]).toEqual([28, 28]);
       expect(at.centerY).toBeCloseTo(middle, 0);
       expect(await css(button, "border-radius")).toBe("8px");
-      expect((await box(button.locator("svg"))).width).toBe(16);
+      // The microphone is a size larger, as in Claude.
+      expect((await box(button.locator("svg"))).width).toBe((await button.getAttribute("aria-label")) === "Start voice input" ? 18 : 16);
     }
     expect((await box(editor(page))).centerY).toBeCloseTo(middle, 0);
     expect((await box(plus(page))).x - (await box(form(page))).x).toBeCloseTo(9, 0);
@@ -182,7 +183,7 @@ test.describe("Send", () => {
     expect(items.join(" ")).toMatch(/later/i);
     for (const item of await menu.getByRole("menuitem").all()) {
       expect(await css(item, "font-size")).toBe("14px");
-      expect(await css(item, "font-weight")).toBe("380");
+      expect(await css(item, "font-weight")).toBe("435");
       expect(await css(item, "border-radius")).toBe("8px");
       expect((await box(item)).height).toBeGreaterThanOrEqual(28);
     }
@@ -251,7 +252,7 @@ test.describe("below the box", () => {
     const project = page.locator("[data-new-thread-footer] button[data-promptbox-project-control]");
     await expect(project).toBeVisible();
     expect((await box(project)).height).toBe(28);
-    expect(await css(project, "font-size")).toBe("13px");
+    expect(await css(project, "font-size")).toBe("14px");
     await expect(page.locator('[data-new-thread-footer] button[aria-label="Permission mode"]')).toBeHidden();
     expect((await box(project)).centerY).toBeCloseTo((await box(page.locator(".cl-model-button"))).centerY, 0);
   });
@@ -271,7 +272,7 @@ test.describe("the menu under +", () => {
     for (const item of items) {
       expect((await box(item)).height).toBe(28);
       expect(await css(item, "font-size")).toBe("14px");
-      expect(await css(item, "font-weight")).toBe("380");
+      expect(await css(item, "font-weight")).toBe("435");
       expect(await css(item, "font-family")).toMatch(SANS);
       const icon = item.locator("> svg[data-icon-root]").first();
       if (await icon.count()) expect((await box(icon)).width).toBe(16);

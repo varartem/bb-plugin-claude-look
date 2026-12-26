@@ -21,14 +21,15 @@ test("has no frame: the chat fills the window up to its edges", async ({ page, a
   expect(await css(shell(page), "background-color")).toBe(await paint(page, "var(--sidebar)"));
 });
 
-test("the title bar has the toggle first, then back and forward, with 18px icons", async ({ page, app }) => {
+test("the title bar has the toggle first, then back and forward, an 18px icon and two of 16px", async ({ page, app }) => {
   await app.thread("short");
   const buttons = await bar(page).locator("button").evaluateAll((list) => list.map((button) => ({ x: button.getBoundingClientRect().x, name: button.ariaLabel!.split(" (")[0] })).sort((a, b) => a.x - b.x));
   expect(buttons.map(({ name }) => name)).toEqual(["Toggle sidebar", "Go back", "Go forward"]);
   expect(buttons[0].x, "clear of the traffic lights").toBeGreaterThan(70);
   for (const button of await bar(page).locator("button").all()) {
     const icon = await box(button.locator("svg"));
-    expect([icon.width, icon.height]).toEqual([18, 18]);
+    const size = /^Toggle/.test((await button.getAttribute("aria-label"))!) ? 18 : 16;
+    expect([icon.width, icon.height]).toEqual([size, size]);
     expect((await box(button)).height).toBe(28);
     expect((await box(button)).centerY).toBe(19);
     expect(await css(button, "border-radius")).toBe("8px");

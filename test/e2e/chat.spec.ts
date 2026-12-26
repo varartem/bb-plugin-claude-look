@@ -57,15 +57,15 @@ test.describe("the column", () => {
 });
 
 test.describe("text", () => {
-  test("is 15px on 21px in the light weight of the system font", async ({ page, app }) => {
+  test("is 15px on 21px in the weight of Claude", async ({ page, app }) => {
     await app.thread("rich");
     const paragraph = answer(page).locator("> p").first();
     expect(await css(paragraph, "font-size")).toBe("15px");
     expect(await css(paragraph, "line-height")).toBe("21px");
     expect(await css(paragraph, "font-family")).toMatch(SANS);
-    expect(await css(page.locator("body"), "font-weight")).toBe("380");
+    expect(await css(page.locator("body"), "font-weight")).toBe("400");
     expect(await css(page.locator("body"), "-webkit-font-smoothing")).toBe("antialiased");
-    expect(await css(answer(page).locator("strong"), "font-weight")).toBe("700");
+    expect(await css(answer(page).locator("strong"), "font-weight")).toBe("580");
   });
 
   test("headings differ by weight, only the first is larger", async ({ page, app }) => {
@@ -127,7 +127,7 @@ test.describe("tables", () => {
     expect(await css(cell, "border-left-width")).toBe("0px");
     expect(await css(table.locator("tbody tr").last().locator("td"), "border-bottom-width")).toBe("0px");
     expect(await css(table.locator("thead"), "background-color")).toBe("rgba(0, 0, 0, 0)");
-    expect(await css(table.locator("th"), "font-weight")).toBe("600");
+    expect(await css(table.locator("th"), "font-weight")).toBe("580");
     expect((await box(table.locator("th").first())).x).toBe(EDGE);
   });
 

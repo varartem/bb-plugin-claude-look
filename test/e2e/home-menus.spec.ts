@@ -9,7 +9,7 @@ test.describe("the New thread screen", () => {
     await app.home();
     await expect(greeting(page)).toHaveText("What’s up next?");
     expect(await css(greeting(page), "font-family")).toMatch(SERIF);
-    expect(await css(greeting(page), "font-size")).toBe("34px");
+    expect(await css(greeting(page), "font-size")).toBe("33px");
     const shell = await box(form(page));
     expect(shell.width).toBe(656);
     expect(shell.centerX).toBe(320 + 1120 / 2);
@@ -116,7 +116,7 @@ test.describe("menus of bb", () => {
     for (const item of (await items.all()).slice(0, 8)) {
       expect((await box(item)).height).toBe(28);
       expect(await css(item, "font-size")).toBe("14px");
-      expect(await css(item, "font-weight")).toBe("380");
+      expect(await css(item, "font-weight")).toBe("435");
       expect(await css(item, "font-family")).toMatch(SANS);
       expect(await css(item, "border-radius")).toBe("8px");
     }
@@ -170,7 +170,7 @@ test.describe("menus of bb", () => {
     for (const button of await bar.locator("button").all()) {
       expect((await box(button)).height).toBe(28);
       expect(await css(button, "font-size")).toBe("14px");
-      expect(await css(button, "font-weight")).toBe("380");
+      expect(await css(button, "font-weight")).toBe("435");
       expect(await css(button, "font-family")).toMatch(SANS);
     }
   });

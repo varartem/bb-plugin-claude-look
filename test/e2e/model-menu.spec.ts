@@ -30,7 +30,7 @@ test.describe("the button", () => {
     expect((await box(button(page))).height).toBe(28);
     expect(await css(button(page), "font-size")).toBe("13px");
     expect(await css(button(page), "font-weight")).toBe("435");
-    expect(await css(shownLevel(page), "font-weight")).toBe("380");
+    expect(await css(shownLevel(page), "font-weight")).toBe("435");
     expect(await css(shownLevel(page), "color")).toBe(await paint(page, "var(--muted-foreground)"));
     expect(await css(button(page), "font-family")).toMatch(SANS);
   });

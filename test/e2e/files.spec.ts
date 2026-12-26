@@ -38,7 +38,7 @@ test.describe("the panel", () => {
     expect((await box(own)).height).toBe(30);
     expect(await css(own, "background-color")).toBe("rgb(255, 255, 255)");
     expect(await css(own, "font-size")).toBe("14px");
-    expect(await css(own, "font-weight")).toBe("380");
+    expect(await css(own, "font-weight")).toBe("435");
     const cross = pill.locator("[data-tab-pill-close]");
     expect(await css(cross, "opacity")).toBe("1");
     expect(at.right - (await box(cross)).right).toBeLessThanOrEqual(6);

@@ -496,9 +496,10 @@ export function ModelMenu() {
   const effort = selection.reasoningLevel === ULTRACODE ? ultracodeEffort : selection.reasoningLevel;
   const provider = catalog.providers.find((item) => item.id === request.providerId);
   const { serviceTier } = selection;
+  const isNew = chosen.composer.scope.kind !== "thread";
 
   return (
-    <div ref={root} className="cl-model">
+    <div ref={root} className="cl-model" data-new={isNew || undefined}>
       <Limits providers={catalog.providers} />
       {chosen.composer.scope.kind === "thread" ? <ContextHint threadId={chosen.composer.scope.threadId} /> : null}
       <button
@@ -516,6 +517,7 @@ export function ModelMenu() {
         <span className="cl-item-label">{modelName(model)}</span>
         {effort && model.supportedReasoningEfforts.length > 1 ? <span className="cl-level">{levelName(effort, provider)}</span> : null}
         {selection.reasoningLevel === ULTRACODE ? <span className="cl-level">Ultra<span>code</span></span> : null}
+        {isNew ? <Icon name="ChevronDown" /> : null}
       </button>
       <div
         ref={menu}
