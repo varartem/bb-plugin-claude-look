@@ -941,47 +941,6 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
   [data-promptbox-main] > [data-promptbox-expanded-only] > .mx-3 {
     margin-inline: 15px;
   }
-  /* A long placeholder is cut, not wrapped. */
-  form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
-    width: 100%;
-    height: 1.3125rem;
-    margin-bottom: -1.3125rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  /* One line while the message fits on one line. */
-  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-main] {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-  }
-  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-main] > * {
-    grid-column: 1 / -1;
-  }
-  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-input-region] {
-    grid-row: 1;
-    grid-column: 2;
-  }
-  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] {
-    display: contents;
-  }
-  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] > * {
-    grid-row: 1;
-  }
-  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] > :first-child {
-    grid-column: 1;
-    min-width: 0;
-    padding-left: 8px;
-  }
-  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] > :last-child {
-    grid-column: 3;
-    padding-right: 8px;
-  }
-  [data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-editor-scroll] {
-    padding: 11px 8px;
-  }
 
   /* The row under the box holds the model and the context meter, plus the
      project of a new thread. --cl-model-slot is the room for the model. */
@@ -1030,6 +989,48 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
   [data-new-thread-footer] [data-icon="ChevronDown"] {
     color: var(--subtle-foreground);
   }
+}
+
+/* A long placeholder is cut, not wrapped. */
+form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
+  width: 100%;
+  height: 1lh;
+  margin-bottom: -1lh;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* One line while the message fits on one line. */
+[data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-main] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+[data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-main] > * {
+  grid-column: 1 / -1;
+}
+[data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-input-region] {
+  grid-row: 1;
+  grid-column: 2;
+}
+[data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] {
+  display: contents;
+}
+[data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] > * {
+  grid-row: 1;
+}
+[data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] > :first-child {
+  grid-column: 1;
+  min-width: 0;
+  padding-left: 8px;
+}
+[data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-action-row] > :last-child {
+  grid-column: 3;
+  padding-right: 8px;
+}
+[data-follow-up-composer] form[data-promptbox]:not([data-cl-multi]) [data-promptbox-editor-scroll] {
+  padding: 11px 8px;
 }
 
 @container promptbox-shell (width <= 34rem) {
@@ -2352,12 +2353,41 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
     top: calc(100% + 4px);
     right: 6px;
   }
-  /* In a thread the context meter closes the row, as on the wide screen. */
-  [data-follow-up-composer] form[data-promptbox] .cl-rings {
-    right: 50px;
-  }
   form[data-promptbox] .ProseMirror {
     font-size: 1rem;
+  }
+  /* In a thread: as on the wide screen, with the keyboard and without it. */
+  [data-follow-up-composer] {
+    --cl-model: flex;
+
+    &:not([data-follow-up-composer-expanded]) {
+      padding-bottom: 44px;
+    }
+    .cl-model {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 50px;
+      max-width: calc(100% - 56px);
+    }
+    form[data-promptbox] .cl-rings {
+      position: static;
+    }
+    form[data-promptbox] [data-promptbox-editor-scroll] {
+      min-height: 0 !important;
+      padding: 12px 16px 4px;
+    }
+    form[data-promptbox]:not([data-cl-multi]) [data-promptbox-editor-scroll] {
+      padding: 12px 6px;
+    }
+    form[data-promptbox] .ProseMirror {
+      line-height: 1.5rem;
+    }
+    form[data-promptbox] [data-plugin-composer-action][data-cl-model] {
+      flex: none;
+    }
+    .ProseMirror p[data-placeholder^="Ask for a follow-up"]::before {
+      content: "Ask a follow-up" !important;
+    }
   }
 
   /* The queue, with rows for a finger. Its text is as large as the chat's. */

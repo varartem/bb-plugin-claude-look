@@ -131,44 +131,53 @@ icon Terminal @ 24,320 14x14 · rgb(148, 148, 148) shape 13pgktc line 1.6px
 span @ 44,317 26x20 · "Ran" 15px/20px 380 system-ui rgb(148, 148, 148)
 span @ 74,317 180.5x20 · "pytest tests/checkout -n 0" 15px/20px 380 system-ui rgb(179, 179, 179)
 span @ 24,367.5 69x22 · "Working..." 15px/22px 380 system-ui rgb(179, 179, 179) · mask 1ukqmqa
-div @ 0,469 402x311 · bg rgb(25, 25, 25)
-div @ 0,445 402x24 · image 3fh2fp
-section "Queued messages" @ 16,469 370x237 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 20px · shadow 1eb558h
-button "Toggle queued messages" @ 21,474 360x36 · after "" 14pxx14px bg rgb(148, 148, 148) mask 1n8f8rm
-span @ 33,482 42.5x20 · "Queue" 14px/20px 380 system-ui rgb(179, 179, 179)
-span @ 81.5,485.5 8x13 · "0" 13px/13px 380 system-ui rgb(148, 148, 148)
-button @ 21,518 12x28
-icon DragDropVertical @ 19,524 16x16 · rgb(179, 179, 179) shape rtbi1b line 1.5px
-span @ 33,522.5 369x19 · "Then run the whole suite again and t" 16px/22px 380 system-ui rgb(240, 240, 240)
-button @ 347,516 32x32 · bg rgb(25, 25, 25) · round 6px · before "" 16pxx32px image mgv53i
-icon MoreHorizontal @ 355,524 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
-button "Messages above send together" @ 191,542.5 20x20 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(53, 53, 53) · round 2147483648px · shadow yhfxsx
-icon DragDropHorizontal @ 194,545.5 14x14 · rgb(179, 179, 179) shape yza2x7 line 1.5px
-button @ 21,560 12x28
-icon DragDropVertical @ 19,566 16x16 · rgb(179, 179, 179) shape rtbi1b line 1.5px
-span @ 33,564.5 303.5x19 · "Look at the and" 16px/22px 380 system-ui rgb(240, 240, 240)
-strong @ 118,564.5 87x19 · "screenshot" 16px/22px 700 system-ui rgb(240, 240, 240)
-code @ 240,566.5 96.5x17.5 · "conftest.py" 13px/20px 380 ui-monospace rgb(240, 240, 240) · bg oklab(0.301184 0 0 / 0.7) · round 4px
-button @ 347,558 32x32 · bg rgb(25, 25, 25) · round 6px · before "" 16pxx32px image mgv53i
-icon MoreHorizontal @ 355,566 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
-button @ 21,602 12x28
-icon DragDropVertical @ 19,608 16x16 · rgb(179, 179, 179) shape rtbi1b line 1.5px
-span @ 33,606.5 94.5x19 · "And clean up" 16px/22px 380 system-ui rgb(240, 240, 240)
-button @ 347,600 32x32 · bg rgb(25, 25, 25) · round 6px · before "" 16pxx32px image mgv53i
-icon MoreHorizontal @ 355,608 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
-li @ 21,637 360x63 · bg rgb(42, 42, 42) · round 8px
-button @ 21,654.5 12x28
-icon DragDropVertical @ 19,660.5 16x16 · rgb(179, 179, 179) shape rtbi1b line 1.5px
-span @ 33,650.5 167x19 · "Write the release notes" 16px/22px 380 system-ui rgb(240, 240, 240)
-icon TimeSchedule @ 33,674.5 12x12 · rgb(148, 148, 148) shape 10zki86 line 1.5px
-span @ 49,673 127.5x15 · "Scheduled for 0:0 PM" 12px/15px 380 system-ui rgb(148, 148, 148)
-span @ 180.5,673 35x15 · "· in 0h" 12px/15px 380 system-ui rgb(148, 148, 148)
-button @ 347,652.5 32x32 · bg rgb(42, 42, 42) · round 6px · before "" 16pxx32px image 1xw58bz
-icon MoreHorizontal @ 355,660.5 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
-form @ 16,714 370x50 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 26px · shadow 1fbo1q9
-button "Start voice input" @ 293,719 40x40
-icon Mic @ 305,731 16x16 · rgb(240, 240, 240) shape lsohqi line 1.6px
-button "Stop run" @ 337,719 40x40
-icon Square @ 349,731 16x16 · rgb(240, 240, 240) shape 1cznw6s line 0px
+div @ 0,425 402x355 · bg rgb(25, 25, 25)
+div @ 0,401 402x24 · image 3fh2fp
+section "Queued messages" @ 16,425 370x237 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 20px · shadow 1eb558h
+button "Toggle queued messages" @ 21,430 360x36 · after "" 14pxx14px bg rgb(148, 148, 148) mask 1n8f8rm
+span @ 33,438 42.5x20 · "Queue" 14px/20px 380 system-ui rgb(179, 179, 179)
+span @ 81.5,441.5 8x13 · "0" 13px/13px 380 system-ui rgb(148, 148, 148)
+button @ 21,474 12x28
+icon DragDropVertical @ 19,480 16x16 · rgb(179, 179, 179) shape rtbi1b line 1.5px
+span @ 33,478.5 369x19 · "Then run the whole suite again and t" 16px/22px 380 system-ui rgb(240, 240, 240)
+button @ 347,472 32x32 · bg rgb(25, 25, 25) · round 6px · before "" 16pxx32px image mgv53i
+icon MoreHorizontal @ 355,480 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
+button "Messages above send together" @ 191,498.5 20x20 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(53, 53, 53) · round 2147483648px · shadow yhfxsx
+icon DragDropHorizontal @ 194,501.5 14x14 · rgb(179, 179, 179) shape yza2x7 line 1.5px
+button @ 21,516 12x28
+icon DragDropVertical @ 19,522 16x16 · rgb(179, 179, 179) shape rtbi1b line 1.5px
+span @ 33,520.5 303.5x19 · "Look at the and" 16px/22px 380 system-ui rgb(240, 240, 240)
+strong @ 118,520.5 87x19 · "screenshot" 16px/22px 700 system-ui rgb(240, 240, 240)
+code @ 240,522.5 96.5x17.5 · "conftest.py" 13px/20px 380 ui-monospace rgb(240, 240, 240) · bg oklab(0.301184 0 0 / 0.7) · round 4px
+button @ 347,514 32x32 · bg rgb(25, 25, 25) · round 6px · before "" 16pxx32px image mgv53i
+icon MoreHorizontal @ 355,522 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
+button @ 21,558 12x28
+icon DragDropVertical @ 19,564 16x16 · rgb(179, 179, 179) shape rtbi1b line 1.5px
+span @ 33,562.5 94.5x19 · "And clean up" 16px/22px 380 system-ui rgb(240, 240, 240)
+button @ 347,556 32x32 · bg rgb(25, 25, 25) · round 6px · before "" 16pxx32px image mgv53i
+icon MoreHorizontal @ 355,564 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
+li @ 21,593 360x63 · bg rgb(42, 42, 42) · round 8px
+button @ 21,610.5 12x28
+icon DragDropVertical @ 19,616.5 16x16 · rgb(179, 179, 179) shape rtbi1b line 1.5px
+span @ 33,606.5 167x19 · "Write the release notes" 16px/22px 380 system-ui rgb(240, 240, 240)
+icon TimeSchedule @ 33,630.5 12x12 · rgb(148, 148, 148) shape 10zki86 line 1.5px
+span @ 49,629 127.5x15 · "Scheduled for 0:0 PM" 12px/15px 380 system-ui rgb(148, 148, 148)
+span @ 180.5,629 35x15 · "· in 0h" 12px/15px 380 system-ui rgb(148, 148, 148)
+button @ 347,608.5 32x32 · bg rgb(42, 42, 42) · round 6px · before "" 16pxx32px image 1xw58bz
+icon MoreHorizontal @ 355,616.5 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
+form @ 16,670 370x50 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 26px · shadow 1fbo1q9
+p @ 65,683 226x24 · before "Ask a follow-up" 226pxx24px
+button "Prompt actions" @ 19,675 40x40
+icon Plus @ 31,687 16x16 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
+button @ 162.5,723 65x36
+span @ 173.5,735 12x12 · bg rgb(240, 240, 240) · mask 1bxpceo
+span @ 204.5,735 12x12 · bg rgb(240, 240, 240) · mask 1let47
+.cl-model-button @ 227.5,723 107.5x36
+.cl-item-label @ 234.5,730.5 58.5x21 · "Opus 0.0" 14px/21px 435 system-ui rgb(240, 240, 240)
+.cl-level @ 298,730.5 30x21 · "High" 14px/21px 380 system-ui rgb(179, 179, 179)
+button "Start voice input" @ 297,675 40x40
+icon Mic @ 309,687 16x16 · rgb(240, 240, 240) shape lsohqi line 1.6px
+button "Stop run" @ 337,675 40x40
+icon Square @ 349,687 16x16 · rgb(240, 240, 240) shape 1cznw6s line 0px
 button "Toggle sidebar (⌘ \)" @ 12,6 36x36
 icon PanelLeft @ 20,14 20x20 · rgb(240, 240, 240) shape ma69o2 line 1.6px

@@ -115,20 +115,20 @@ button "Copy link" @ 132,170 40x40
 icon Link @ 144,182 16x16 · rgb(92, 92, 92) shape 4bod0s line 1.6px
 button "Reply in side chat" @ 172,170 40x40
 icon SideChat @ 184,182 16x16 · rgb(92, 92, 92) shape hsyxpr line 1.6px
-div @ 0,559 402x221 · bg rgb(255, 255, 255)
-div @ 0,535 402x24 · image 19es8gw
-form @ 16,567 370x153 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 26px · shadow qq5e5e
-p @ 33,580 296x27 · before "Ask for a follow-up. @  296pxx0px
-button "Prompt actions" @ 19,671 40x40
-icon Plus @ 31,683 16x16 · rgb(25, 25, 25) shape 1gnf4c7 line 1.6px
-button @ 270,723 65x36
-span @ 281,735 12x12 · bg rgb(25, 25, 25) · mask 1bxpceo
-span @ 312,735 12x12 · bg rgb(25, 25, 25) · mask 1let47
-.cl-model-button @ 63,673 107.5x36
-.cl-item-label @ 70,680.5 58.5x21 · "Opus 0.0" 14px/21px 435 system-ui rgb(25, 25, 25)
-.cl-level @ 133.5,680.5 30x21 · "High" 14px/21px 380 system-ui rgb(92, 92, 92)
-button "Start voice input" @ 337,671 40x40
-icon Mic @ 349,683 16x16 · rgb(25, 25, 25) shape lsohqi line 1.6px
+div @ 0,662 402x118 · bg rgb(255, 255, 255)
+div @ 0,638 402x24 · image 19es8gw
+form @ 16,670 370x50 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 26px · shadow qq5e5e
+p @ 65,683 266x24 · before "Ask a follow-up" 266pxx24px
+button "Prompt actions" @ 19,675 40x40
+icon Plus @ 31,687 16x16 · rgb(25, 25, 25) shape 1gnf4c7 line 1.6px
+button @ 162.5,723 65x36
+span @ 173.5,735 12x12 · bg rgb(25, 25, 25) · mask 1bxpceo
+span @ 204.5,735 12x12 · bg rgb(25, 25, 25) · mask 1let47
+.cl-model-button @ 227.5,723 107.5x36
+.cl-item-label @ 234.5,730.5 58.5x21 · "Opus 0.0" 14px/21px 435 system-ui rgb(25, 25, 25)
+.cl-level @ 298,730.5 30x21 · "High" 14px/21px 380 system-ui rgb(92, 92, 92)
+button "Start voice input" @ 337,675 40x40
+icon Mic @ 349,687 16x16 · rgb(25, 25, 25) shape lsohqi line 1.6px
 button @ 334,724 44x36
 svg @ 342,736.5 28x11 · bg rgb(229, 229, 229) · round 5px
 button "Toggle sidebar (⌘ \)" @ 12,6 36x36

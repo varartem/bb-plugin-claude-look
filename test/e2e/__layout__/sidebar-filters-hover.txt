@@ -34,7 +34,7 @@ button @ 197,268 69x28 · "Unread" 12px/18px 500 system-ui rgb(92, 92, 92)
 span @ 251,276 7x13 · "0" 11px/16.5px 500 system-ui rgb(92, 92, 92)
 h3 @ 8,306 301x30 · bg rgb(255, 255, 255)
 button @ 8,306 301x30 · "Today" 12px/18px 500 system-ui rgb(92, 92, 92)
-icon ChevronRight @ 55.5,315 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
+icon ChevronRight @ 55.5,315 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px
 a "Open Fix the flaky checkout test" @ 8,336 301x32
 span @ 17,345 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
 span @ 40,343.5 169x16.5 · "Fix the flaky checkout test" 14px/21px 380 system-ui rgb(25, 25, 25)

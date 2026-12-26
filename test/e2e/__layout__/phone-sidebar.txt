@@ -118,7 +118,7 @@ icon ChevronRight @ 401.5,771 0.5x9 · rgb(115, 115, 115) shape 2nqef8 line 1.6p
 div @ 345.5,494 56.5x96 · image 19es8gw
 div @ 345.5,590 56.5x190 · bg rgb(255, 255, 255)
 form @ 361.5,590 40.5x130 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 26px · shadow qq5e5e
-p @ 378.5,603 23.5x27 · before "Ask anything." 96.53125pxx0px
+p @ 378.5,603 23.5x27 · before "Ask anything." 296pxx27.1875px
 button "Prompt actions" @ 364.5,671 37.5x40
 icon Plus @ 376.5,683 16x16 · rgb(25, 25, 25) shape 1gnf4c7 line 1.6px
 button "Project: No project" @ 365.5,720 36.5x44 · shadow 1nvosda

@@ -41,40 +41,40 @@ a "Open Things to remember" @ 16,338 257x32
 span @ 17,347 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
 span @ 40,344 130x20 · "Things to remember" 14px/20px 380 system-ui rgb(25, 25, 25)
 span "Unread thread succeeded" @ 292.5,351.5 5x5 · bg oklab(0.474777 0.0000215322 0.00000950694 / 0.6) · round 1.67772e+07px
-.cl-folder @ 8,384 301x36 · after "" 309pxx36px bg rgb(25, 25, 25) round 12px 12px 0px 0px
-.cl-folder-name @ 8,388 301x32
-.cl-folder-title @ 16,394 241x20 · "Job" 14px/20px 600 system-ui rgb(25, 25, 25)
-.cl-folder-count @ 265,394 16x20 · "0" 12px/20px 400 system-ui rgb(115, 115, 115)
-icon ChevronRight @ 289,398 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
-div @ 8,420 301x40 · after "" 309pxx40px bg rgb(25, 25, 25)
-div @ 8,420 301x40 · opacity 0.4
-div @ 8,420 301x40 · opacity 0.4
-div @ 8,420 301x40 · opacity 0.4
-div @ 8,420 301x28 · bg rgb(255, 255, 255) · round 6px · before "" 301pxx8px bg rgb(255, 255, 255) · after "" 301pxx4px bg rgb(255, 255, 255) · opacity 0.4
-span @ 16,424 244x20 · opacity 0.4
+.cl-folder @ 8,384 301x36 · after "" 305pxx36px bg rgb(25, 25, 25) round 12px 12px 0px 0px
+.cl-folder-name @ 8,388 297x32
+.cl-folder-title @ 16,394 25x20 · "Job" 14px/20px 600 system-ui rgb(25, 25, 25)
+icon ChevronRight @ 48,398 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px
+.cl-folder-count @ 281,394 16x20 · "0" 12px/20px 400 system-ui rgb(115, 115, 115)
+div @ 8,420 301x40 · after "" 305pxx40px bg rgb(25, 25, 25)
+div @ 8,420 297x40 · opacity 0.4
+div @ 8,420 297x40 · opacity 0.4
+div @ 8,420 297x40 · opacity 0.4
+div @ 8,420 297x28 · bg rgb(255, 255, 255) · round 6px · before "" 297pxx8px bg rgb(255, 255, 255) · after "" 297pxx4px bg rgb(255, 255, 255) · opacity 0.4
+span @ 16,424 240x20 · opacity 0.4
 span @ 16,424 30x20 · "Later" 12px/20px 500 system-ui rgb(92, 92, 92) · opacity 0.4
 button "Collapse Later section" @ 49,424 20x20 · opacity 0.4
 icon ChevronRight @ 53,428 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px · opacity 0.4
-span @ 260,420 49x28 · opacity 0.4
-div @ 8,452 301x8 · opacity 0.4
-div @ 8,460 301x76 · after "" 309pxx76px bg rgb(25, 25, 25) round 0px 0px 12px 12px
-div @ 8,460 301x28 · bg rgb(255, 255, 255) · round 6px · before "" 301pxx8px bg rgb(255, 255, 255) · after "" 301pxx4px bg rgb(255, 255, 255)
+span @ 256,420 49x28 · opacity 0.4
+div @ 8,452 297x8 · opacity 0.4
+div @ 8,460 301x76 · after "" 305pxx76px bg rgb(25, 25, 25) round 0px 0px 12px 12px
+div @ 8,460 297x28 · bg rgb(255, 255, 255) · round 6px · before "" 297pxx8px bg rgb(255, 255, 255) · after "" 297pxx4px bg rgb(255, 255, 255)
 span @ 16,464 30x20 · "Work" 12px/20px 500 system-ui rgb(92, 92, 92)
 button "Collapse Work section" @ 49,464 20x20 · bg rgba(0, 0, 0, 0.05) · round 6px
 icon ChevronRight @ 53,468 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px
-button "New thread in Work section" @ 260,460 28x28
-icon MessageSquarePlus @ 266,466 16x16 · bg rgb(115, 115, 115) · mask 1o5gwb8 · rgb(115, 115, 115) shape 1y5z3xu line 1.6px
-button "Work section actions" @ 289,464 20x20
-icon MoreHorizontal @ 291,466 16x16 · rgb(92, 92, 92) shape mvumn9 line 2.2px
-a "Open Update the changelog" @ 16,492 257x32
+button "New thread in Work section" @ 256,460 28x28
+icon MessageSquarePlus @ 262,466 16x16 · bg rgb(115, 115, 115) · mask 1o5gwb8 · rgb(115, 115, 115) shape 1y5z3xu line 1.6px
+button "Work section actions" @ 285,464 20x20
+icon MoreHorizontal @ 287,466 16x16 · rgb(92, 92, 92) shape mvumn9 line 2.2px
+a "Open Update the changelog" @ 16,492 253x32
 span @ 17,501 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
 span @ 40,498 143x20 · "Update the changelog" 14px/20px 380 system-ui rgb(25, 25, 25)
-.cl-folder @ 8,548 301x82 · after "" 309pxx82px bg rgb(25, 25, 25) round 12px
-.cl-folder-name @ 8,552 301x32
-.cl-folder-title @ 16,558 241x20 · "Ideas" 14px/20px 600 system-ui rgb(25, 25, 25)
-.cl-folder-count @ 265,558 16x20 · "0" 12px/20px 400 system-ui rgb(115, 115, 115)
-icon ChevronRight @ 289,562 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
-p @ 16,586 285x34 · "Drag sections here, or choose them i" 12px/17px 380 system-ui rgb(115, 115, 115)
+.cl-folder @ 8,548 301x82 · after "" 305pxx82px bg rgb(25, 25, 25) round 12px
+.cl-folder-name @ 8,552 297x32
+.cl-folder-title @ 16,558 36.5x20 · "Ideas" 14px/20px 600 system-ui rgb(25, 25, 25)
+icon ChevronRight @ 59.5,562 12x12 · rgb(92, 92, 92) shape 2nqef8 line 2.2px
+.cl-folder-count @ 281,558 16x20 · "0" 12px/20px 400 system-ui rgb(115, 115, 115)
+p @ 16,586 281x34 · "Drag sections here, or choose them i" 12px/17px 380 system-ui rgb(115, 115, 115)
 div @ 8,636 301x28 · bg rgb(255, 255, 255) · round 6px · before "" 301pxx8px bg rgb(255, 255, 255) · after "" 301pxx4px bg rgb(255, 255, 255)
 span @ 16,640 47.5x20 · "Threads" 12px/20px 500 system-ui rgb(92, 92, 92)
 button "Collapse Threads section" @ 66.5,640 20x20

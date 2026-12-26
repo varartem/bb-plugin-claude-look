@@ -1,14 +1,14 @@
 import { useSyncExternalStore, type MouseEvent } from "react";
 
 /** bb's own line between its phone layout and the wide one. */
-const query = matchMedia("(max-width: 767px)");
+export const phone = matchMedia("(max-width: 767px)");
 
 const subscribe = (listener: () => void) => {
-  query.addEventListener("change", listener);
-  return () => query.removeEventListener("change", listener);
+  phone.addEventListener("change", listener);
+  return () => phone.removeEventListener("change", listener);
 };
 
-export const usePhone = () => useSyncExternalStore(subscribe, () => query.matches);
+export const usePhone = () => useSyncExternalStore(subscribe, () => phone.matches);
 
 /** On a phone the sidebar lies over the thread. bb closes it after its own rows, a plugin has to press its button. */
 export const closeSidebar = () => document.querySelector<HTMLElement>('[data-sidebar="trigger"][aria-expanded="true"]')?.click();
@@ -38,7 +38,7 @@ export function guardSheets(signal: AbortSignal) {
   let isBeside = false;
   const guard = (event: Event) => {
     if (event.type === "pointerdown") {
-      const open = query.matches ? [...document.querySelectorAll(SHEETS)].find((sheet) => sheet.matches(":popover-open")) : undefined;
+      const open = phone.matches ? [...document.querySelectorAll(SHEETS)].find((sheet) => sheet.matches(":popover-open")) : undefined;
       isBeside = open !== undefined && !open.contains(event.target as Node);
     }
     if (!isBeside) return;

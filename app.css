@@ -634,7 +634,7 @@
   flex: none;
   width: 12px;
   height: 12px;
-  color: var(--subtle-foreground);
+  color: var(--muted-foreground);
   transition: rotate 150ms;
 }
 :is(.cl-results h3 button, .cl-folder-name)[aria-expanded="true"] > svg[data-icon="ChevronRight"] {
@@ -773,11 +773,21 @@
 [data-cl-in]::after {
   content: "";
   position: absolute;
-  inset: 0 -4px;
+  inset: 0 0 0 -4px;
   z-index: 65;
   background: var(--foreground);
   opacity: 0;
   pointer-events: none;
+}
+/* Room on the right for its edge: past the list it would make that scroll sideways. */
+@media (min-width: 768px) {
+  [data-cl-in] {
+    padding-right: 4px;
+  }
+  /* As the chevrons of the sections. */
+  :is(.cl-results h3, .cl-folder-name) svg[data-icon="ChevronRight"] path {
+    stroke-width: 2.2;
+  }
 }
 .cl-folder {
   padding-top: 4px;
@@ -816,7 +826,7 @@
 .cl-folder-name {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   width: 100%;
   height: 32px;
   padding: 0 8px;
@@ -831,23 +841,26 @@
   user-select: none;
 }
 .cl-folder-title {
-  flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .cl-folder-count {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
   min-width: 16px;
+  margin-left: auto;
   color: var(--subtle-foreground);
   font-size: 12px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-  text-align: right;
 }
 .cl-folder-more {
   position: absolute;
   top: 2px;
-  right: 24px;
+  right: 0;
   opacity: 0;
 }
 :is(.cl-folder-head:hover, .cl-folder-head[data-menu]) > .cl-folder-more,
@@ -895,7 +908,7 @@
 }
 .cl-drop-line[data-in="closed"] {
   height: 36px;
-  margin: -18px -4px 0;
+  margin: -18px 0 0;
   border-radius: 10px;
   opacity: 0.16;
 }

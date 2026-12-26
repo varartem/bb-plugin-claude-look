@@ -56,6 +56,41 @@ test.describe("folders", () => {
     await expect(folder(page, "Job").locator("p")).toHaveCount(0);
   });
 
+  test("nothing in the sidebar can be scrolled sideways", async ({ page }) => {
+    // The complaint: the ground stuck out by 4px, and the whole list moved under two fingers.
+    const list = page.locator("[data-testid=app-sidebar-body] > [data-sidebar=content]");
+    const spare = () => list.evaluate((element) => { element.scrollLeft = 50; return [element.scrollWidth - element.clientWidth, element.scrollLeft]; });
+    expect(await spare()).toEqual([0, 0]);
+    await head(page, "Ideas").click();
+    await drag(page, title(page, "Work"), async () => { const { x, centerY } = await box(head(page, "Ideas")); return { x: x + 40, y: centerY }; }, false);
+    expect(await spare(), "while something is dragged").toEqual([0, 0]);
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+  });
+
+  test("the ground has the same edge on both sides of what is in it", async ({ page }) => {
+    const row = await box(threadRow(page, "Update the changelog"));
+    const ground = await page.locator('[data-cl-in="job"]').last().evaluate((part) => { const { left, right } = part.getBoundingClientRect(); const style = getComputedStyle(part, "::after"); return { left: left + parseFloat(style.left), right: right - parseFloat(style.right) }; });
+    expect([row.x - ground.left, ground.right - row.right]).toEqual([4, 4]);
+    const name = await box(head(page, "Job"));
+    expect([name.x, name.right]).toEqual([row.x, row.right]);
+  });
+
+  test("the chevron stands and looks as that of a section", async ({ page }) => {
+    // The complaint: a thin one stood far away at the right edge.
+    const look = async (row: Locator, text: Locator) => {
+      const chevron = row.locator('[data-icon="ChevronRight"]');
+      const [icon, words] = [await box(chevron), await text.evaluate((element) => { const range = document.createRange(); range.selectNodeContents(element); return range.getBoundingClientRect().right; })];
+      return { size: icon.width, gap: Math.round(icon.x - words), color: await css(chevron, "color"), line: await css(chevron.locator("path"), "stroke-width"), turned: await css(chevron, "rotate") };
+    };
+    const { turned, ...folderLook } = await look(head(page, "Job"), head(page, "Job").locator(".cl-folder-title"));
+    const { turned: _, ...sectionLook } = await look(title(page, "Work").locator("button[aria-expanded]").first(), title(page, "Work").locator("[title]"));
+    expect(folderLook).toEqual(sectionLook);
+    expect(turned).toBe("90deg");
+    // At the right edge only the number.
+    expect((await box(head(page, "Job").locator(".cl-folder-count"))).right).toBe((await box(head(page, "Job"))).right - 8);
+  });
+
   test("have a bold name, the number of sections and a chevron", async ({ page }) => {
     const name = head(page, "Job");
     expect((await box(name)).height).toBe(32);
@@ -345,7 +380,7 @@ test.describe("folders", () => {
     });
 
     test("bb's own dragging of threads into a section still works", async ({ page, world }) => {
-      const row = threadRow(page, "Say it is done");
+      const row = panel(page).locator(".group\\/thread-row", { has: page.locator(`[data-sidebar-thread-id="${world.threads.short}"]`) });
       await row.scrollIntoViewIfNeeded();
       const { x, centerY } = await box(row);
       await page.mouse.move(x + 60, centerY);

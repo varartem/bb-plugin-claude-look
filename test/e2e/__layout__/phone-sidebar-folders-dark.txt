@@ -44,14 +44,14 @@ a "Open Things to remember" @ 16,402 276.5x40
 span @ 17,415 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
 span @ 40,411 138x22 · "Things to remember" 15px/22px 380 system-ui rgb(240, 240, 240)
 span "Unread thread succeeded" @ 315.5,419 6x6 · bg oklab(0.766755 0 0 / 0.6) · round 340282001837565597733306976381245063168px
-.cl-folder @ 8,456 328.5x48 · after "" 336.71875pxx48px bg rgb(240, 240, 240) round 12px 12px 0px 0px
+.cl-folder @ 8,456 328.5x48 · after "" 332.71875pxx48px bg rgb(240, 240, 240) round 12px 12px 0px 0px
 .cl-folder-name @ 8,460 328.5x44
-.cl-folder-title @ 16,471 228.5x22 · "Job" 16px/22px 600 system-ui rgb(240, 240, 240)
-.cl-folder-count @ 252.5,471 16x22 · "0" 12px/22px 400 system-ui rgb(148, 148, 148)
-icon ChevronRight @ 276.5,476 12x12 · rgb(148, 148, 148) shape 2nqef8 line 1.6px
+.cl-folder-title @ 16,471 28x22 · "Job" 16px/22px 600 system-ui rgb(240, 240, 240)
+icon ChevronRight @ 51,476 12x12 · rgb(179, 179, 179) shape 2nqef8 line 1.6px
+.cl-folder-count @ 272.5,471 16x22 · "0" 12px/22px 400 system-ui rgb(148, 148, 148)
 .cl-folder-more "Job folder actions" @ 296.5,460 44x44
 icon MoreHorizontal @ 310.5,474 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
-div @ 8,504 328.5x36 · after "" 336.71875pxx36px bg rgb(240, 240, 240)
+div @ 8,504 328.5x36 · after "" 332.71875pxx36px bg rgb(240, 240, 240)
 div @ 8,504 328.5x24 · bg rgb(31, 31, 31) · round 6px · before "" 328.71875pxx8px bg rgb(31, 31, 31) · after "" 328.71875pxx4px bg rgb(31, 31, 31)
 span @ 16,506 34x20 · "Later" 14px/20px 500 system-ui rgb(179, 179, 179)
 button "Collapse Later section" @ 54,504 24x24
@@ -60,7 +60,7 @@ button "New thread in Later section" @ 268.5,498 32x36
 icon MessageSquarePlus @ 276.5,508 16x16 · bg rgb(148, 148, 148) · mask 1o5gwb8 · rgb(148, 148, 148) shape 1y5z3xu line 1.6px
 button "Later section actions" @ 300.5,498 36x36
 icon MoreHorizontal @ 310.5,508 16x16 · rgb(148, 148, 148) shape mvumn9 line 1.6px
-div @ 8,540 328.5x80 · after "" 336.71875pxx80px bg rgb(240, 240, 240) round 0px 0px 12px 12px
+div @ 8,540 328.5x80 · after "" 332.71875pxx80px bg rgb(240, 240, 240) round 0px 0px 12px 12px
 div @ 8,540 328.5x24 · bg rgb(31, 31, 31) · round 6px · before "" 328.71875pxx8px bg rgb(31, 31, 31) · after "" 328.71875pxx4px bg rgb(31, 31, 31)
 span @ 16,542 34.5x20 · "Work" 14px/20px 500 system-ui rgb(179, 179, 179)
 button "Collapse Work section" @ 54.5,540 24x24
@@ -72,11 +72,11 @@ icon MoreHorizontal @ 310.5,544 16x16 · rgb(148, 148, 148) shape mvumn9 line 1.
 a "Open Update the changelog" @ 16,568 276.5x40
 span @ 17,581 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
 span @ 40,577 152x22 · "Update the changelog" 15px/22px 380 system-ui rgb(240, 240, 240)
-.cl-folder @ 8,632 328.5x79 · after "" 336.71875pxx79px bg rgb(240, 240, 240) round 12px
+.cl-folder @ 8,632 328.5x79 · after "" 332.71875pxx79px bg rgb(240, 240, 240) round 12px
 .cl-folder-name @ 8,636 328.5x44
-.cl-folder-title @ 16,647 228.5x22 · "Ideas" 16px/22px 600 system-ui rgb(240, 240, 240)
-.cl-folder-count @ 252.5,647 16x22 · "0" 12px/22px 400 system-ui rgb(148, 148, 148)
-icon ChevronRight @ 276.5,652 12x12 · rgb(148, 148, 148) shape 2nqef8 line 1.6px
+.cl-folder-title @ 16,647 41x22 · "Ideas" 16px/22px 600 system-ui rgb(240, 240, 240)
+icon ChevronRight @ 64,652 12x12 · rgb(179, 179, 179) shape 2nqef8 line 1.6px
+.cl-folder-count @ 272.5,647 16x22 · "0" 12px/22px 400 system-ui rgb(148, 148, 148)
 .cl-folder-more "Ideas folder actions" @ 296.5,636 44x44
 icon MoreHorizontal @ 310.5,650 16x16 · rgb(179, 179, 179) shape mvumn9 line 1.6px
 p @ 16,682 312.5x19 · "Choose its sections in the menu." 14px/19px 380 system-ui rgb(148, 148, 148)
@@ -126,7 +126,7 @@ icon ChevronRight @ 401.5,771 0.5x9 · rgb(148, 148, 148) shape 2nqef8 line 1.6p
 div @ 345.5,494 56.5x96 · image 3fh2fp
 div @ 345.5,590 56.5x190 · bg rgb(25, 25, 25)
 form @ 361.5,590 40.5x130 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 26px · shadow 1fbo1q9
-p @ 378.5,603 23.5x27 · before "Ask anything." 96.53125pxx0px
+p @ 378.5,603 23.5x27 · before "Ask anything." 296pxx27.1875px
 button "Prompt actions" @ 364.5,671 37.5x40
 icon Plus @ 376.5,683 16x16 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
 button "Project: No project" @ 365.5,720 36.5x44 · shadow 1nvosda

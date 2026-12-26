@@ -113,3 +113,6 @@ npm run test:coverage          # какие функции и правила CSS
 | Папка в шторке могла быть только одна, и новую не создать | `folders` › the first folder is made under More, the menu, dragging; `unit/folders` |
 | Подложка папки мешает, когда весь день работаешь в ней | `folders` › have no ground at rest |
 | Фильтры (All, Recent, Unread) зависели от чужого плагина | `filters`; `home.phone` › the filters; `unit/thread-groups` |
+| Сайдбар прокручивается вбок | `folders` › nothing in the sidebar can be scrolled sideways, то же в `home.phone`; `filters` › a filtered list |
+| Стрелка у папки не такая, как у секций | `folders` › the chevron stands and looks as that of a section |
+| На телефоне лимиты видны только с клавиатурой, а пустое поле вырастает | `thread.phone` › shows the limits before one taps into it, grows with the message |

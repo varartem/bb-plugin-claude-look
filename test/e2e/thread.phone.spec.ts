@@ -4,6 +4,7 @@ import { box, css, expect, names, paint, SANS, settled, test } from "./fixtures.
 const WIDTH = 402;
 const HEIGHT = 780;
 const editor = (page: Page) => page.locator("form[data-promptbox] .ProseMirror");
+const shellOf = (page: Page) => page.locator("form[data-promptbox]");
 const button = (page: Page) => page.locator(".cl-model-button");
 const sheet = (page: Page) => page.locator(".cl-model-pop");
 const rings = (page: Page) => page.locator(".cl-rings > button");
@@ -20,23 +21,64 @@ async function write(page: Page, app: { thread: (name: "short") => Promise<void>
 }
 
 test.describe("the message box of an open thread", () => {
-  test("holds the model in the box, limits and context below it", async ({ page, app }) => {
+  test("holds limits, model and context below it, in the order of the wide screen", async ({ page, app }) => {
     // The complaint: context on the left, limits on the right, and an old ring.
     await write(page, app);
     const shell = await box(page.locator("form[data-promptbox]"));
-    const model = await box(button(page));
-    expect(model.y).toBeGreaterThan(shell.y);
-    expect(model.bottom).toBeLessThan(shell.bottom);
-    expect(model.height).toBe(36);
-    const limits = await box(rings(page));
-    const context = await box(meter(page));
-    expect(limits.y).toBeGreaterThanOrEqual(shell.bottom);
-    expect(context.x).toBeGreaterThanOrEqual(limits.right - 6);
-    expect(context.centerY).toBeCloseTo(limits.centerY, -1);
+    const [limits, model, context] = [await box(rings(page)), await box(button(page)), await box(meter(page))];
+    for (const part of [limits, model, context]) {
+      expect(part.y).toBeGreaterThanOrEqual(shell.bottom);
+      expect(part.centerY).toBeCloseTo(limits.centerY, -1);
+      expect(part.height).toBe(36);
+    }
+    expect(model.x).toBeGreaterThanOrEqual(limits.right - 1);
+    expect(context.x).toBeGreaterThanOrEqual(model.right - 1);
     expect(context.right).toBeLessThanOrEqual(WIDTH);
     await expect(meter(page).locator("> span")).toBeHidden();
     const bar = await box(meter(page).locator("svg"));
     expect([bar.width, bar.height]).toEqual([28, 11]);
+  });
+
+  test("shows the limits before one taps into it, and nothing moves when one does", async ({ page, app }) => {
+    // The complaint: the limits came only with the keyboard, and the empty box grew three times as tall.
+    await app.thread("short");
+    const parts = () => Promise.all([shellOf(page), rings(page), button(page), meter(page), editor(page)].map(async (part) => { const { x, y, width, height } = await box(part); return [x, y, width, height].map(Math.round); }));
+    await expect(rings(page)).toBeVisible();
+    await expect(meter(page)).toBeVisible();
+    await settled(page);
+    expect(await page.evaluate(() => document.activeElement?.matches(".ProseMirror")), "no keyboard on its own").toBe(false);
+    const before = await parts();
+    expect(before[0][3]).toBe(50);
+    await editor(page).tap();
+    await expect(editor(page)).toBeFocused();
+    await page.waitForTimeout(500);
+    expect(await parts()).toEqual(before);
+    await editor(page).blur();
+    await page.waitForTimeout(1000);
+    expect(await parts()).toEqual(before);
+  });
+
+  test("its hint stays on one line", async ({ page, app }) => {
+    await write(page, app);
+    const hint = editor(page).locator("p").first();
+    expect(await css(hint, "white-space", "::before")).toBe("nowrap");
+    expect(await css(hint, "text-overflow", "::before")).toBe("ellipsis");
+    expect(await css(hint, "content", "::before"), "short enough for a phone").toBe('"Ask a follow-up"');
+  });
+
+  test("grows with the message, not before it", async ({ page, app }) => {
+    await write(page, app);
+    const height = async () => (await box(shellOf(page))).height;
+    await editor(page).pressSequentially("Run the tests");
+    expect(await height()).toBe(50);
+    await editor(page).pressSequentially(" once more and tell me which of them are slow");
+    await expect(shellOf(page)).toHaveAttribute("data-cl-multi", "");
+    expect(await height()).toBeGreaterThan(80);
+    expect((await box(page.locator('button[aria-label="Prompt actions"]'))).y).toBeGreaterThan((await box(editor(page))).bottom - 2);
+    expect((await box(rings(page))).y).toBeGreaterThanOrEqual((await box(shellOf(page))).bottom);
+    await editor(page).fill("");
+    await expect.poll(height).toBe(50);
+    await page.evaluate(() => localStorage.clear());
   });
 
   test("is round, with round buttons, in the font of the look", async ({ page, app }) => {

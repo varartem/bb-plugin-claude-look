@@ -200,3 +200,17 @@ test("a filtered list starts below them too, also when the other one was scrolle
   expect((await box(results(page).locator(".cl-thread").first())).y).toBeGreaterThanOrEqual((await box(heading)).bottom - 1);
   expect([await css(heading, "font-size"), await css(heading, "font-weight")]).toEqual(["12px", "500"]);
 });
+
+test("the chevron of a group is that of a section", async ({ page }) => {
+  const look = async (icon: Locator) => [(await box(icon)).width, await css(icon, "color"), await css(icon.locator("path"), "stroke-width")];
+  const own = await look(panel(page).locator('[data-sidebar=group-label] [data-icon="ChevronRight"]').first());
+  await filter(page, "Recent").click();
+  await expect(results(page).locator("h3").first()).toBeVisible();
+  expect(await look(results(page).locator('h3 [data-icon="ChevronRight"]').first())).toEqual(own);
+});
+
+test("a filtered list cannot be scrolled sideways", async ({ page }) => {
+  await filter(page, "Recent").click();
+  await expect(results(page).locator(".cl-thread").first()).toBeVisible();
+  expect(await list(page).evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+});

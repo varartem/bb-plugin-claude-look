@@ -155,7 +155,7 @@ span @ 130,779 131.5x1 · "Shop · main · 0h ago" 14px/22px 380 system-ui rgb(9
 div @ 0,494 402x96 · image 19es8gw
 div @ 0,590 402x190 · bg rgb(255, 255, 255)
 form @ 16,590 370x130 · bg rgb(255, 255, 255) · border 1px 1px 1px 1px rgb(219, 219, 219) · round 26px · shadow qq5e5e
-p @ 33,603 296x27 · before "Ask anything." 96.53125pxx0px
+p @ 33,603 296x27 · before "Ask anything." 296pxx27.1875px
 button "Prompt actions" @ 19,671 40x40
 icon Plus @ 31,683 16x16 · rgb(25, 25, 25) shape 1gnf4c7 line 1.6px
 button @ 314,723 65x36

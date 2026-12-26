@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { box, css, expect, names, paint, panel, SANS, SERIF, settled, test, threadRow } from "./fixtures.ts";
 
 const WIDTH = 402;
@@ -239,6 +239,8 @@ test.describe("folders", () => {
     await expect(head(page, "Job")).toBeVisible();
     expect((await box(head(page, "Job"))).height).toBe(44);
     expect([await css(head(page, "Job"), "font-size"), await css(head(page, "Job"), "font-weight")]).toEqual(["16px", "600"]);
+    const line = (row: Locator) => css(row.locator('[data-icon="ChevronRight"] path'), "stroke-width");
+    expect(await line(head(page, "Job"))).toBe(await line(page.locator("[data-sidebar=group-label]", { hasText: "Work" })));
     // Nothing hovers on a phone: the button of the menu is always there, beside the number.
     const more = page.getByRole("button", { name: "Job folder actions" });
     expect(await css(more, "opacity")).toBe("1");
@@ -251,6 +253,11 @@ test.describe("folders", () => {
     await head(page, "Job").tap();
     await expect(page.locator("[data-sidebar=group-label]", { hasText: "Work" })).toBeHidden();
     for (const part of await page.locator("[data-cl-in]").all()) expect(await css(part, "opacity", "::after")).toBe("0");
+  });
+
+  test("nothing in the sidebar can be scrolled sideways", async ({ page }) => {
+    const list = page.locator("[data-testid=app-sidebar-body] > [data-sidebar=content]");
+    expect(await list.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
   });
 
   test("choose their sections in a sheet, without dragging", async ({ page }) => {

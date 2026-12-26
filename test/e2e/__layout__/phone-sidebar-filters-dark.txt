@@ -33,7 +33,7 @@ button @ 244,329 81.5x34 · "Unread" 14px/21px 500 system-ui rgb(179, 179, 179)
 span @ 307,340.5 7x13 · "0" 11px/16.5px 500 system-ui rgb(179, 179, 179)
 h3 @ 8,374 328.5x36 · bg rgb(31, 31, 31)
 button @ 8,374 328.5x36 · "Today" 14px/21px 500 system-ui rgb(179, 179, 179)
-icon ChevronRight @ 60.5,386 12x12 · rgb(148, 148, 148) shape 2nqef8 line 1.6px
+icon ChevronRight @ 60.5,386 12x12 · rgb(179, 179, 179) shape 2nqef8 line 1.6px
 a "Open Fix the flaky checkout test" @ 8,410 328.5x40
 span @ 17,423 14x14 · bg rgb(148, 148, 148) · mask 1bxpceo
 span @ 40,421 179x17.5 · "Fix the flaky checkout test" 15px/22.5px 380 system-ui rgb(240, 240, 240)
@@ -96,7 +96,7 @@ icon ChevronRight @ 401.5,771 0.5x9 · rgb(148, 148, 148) shape 2nqef8 line 1.6p
 div @ 345.5,494 56.5x96 · image 3fh2fp
 div @ 345.5,590 56.5x190 · bg rgb(25, 25, 25)
 form @ 361.5,590 40.5x130 · bg rgb(25, 25, 25) · border 1px 1px 1px 1px rgb(61, 61, 61) · round 26px · shadow 1fbo1q9
-p @ 378.5,603 23.5x27 · before "Ask anything." 96.53125pxx0px
+p @ 378.5,603 23.5x27 · before "Ask anything." 296pxx27.1875px
 button "Prompt actions" @ 364.5,671 37.5x40
 icon Plus @ 376.5,683 16x16 · rgb(240, 240, 240) shape 1gnf4c7 line 1.6px
 button "Project: No project" @ 365.5,720 36.5x44 · shadow 1nvosda

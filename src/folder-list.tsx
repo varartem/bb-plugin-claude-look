@@ -307,9 +307,11 @@ function Head({ item: { folder, groups }, isOpen, threads, sections, menus, isRe
             }}
           >
             <span className="cl-folder-title">{folder.name}</span>
-            {status.indicator === "none" ? null : <StatusGlyph indicator={status.indicator} />}
-            <span className="cl-folder-count">{groups.length}</span>
             <Icon name="ChevronRight" />
+            <span className="cl-folder-count">
+              {status.indicator === "none" ? null : <StatusGlyph indicator={status.indicator} />}
+              {groups.length}
+            </span>
           </button>
         )}
         <Menu menu={menu} head={head} page={page} setPage={setPage} host={menus} folder={folder} sections={sections} actions={actions} />

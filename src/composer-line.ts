@@ -4,9 +4,14 @@
  * once it does; the theme does the rest. With a picture or a file attached it
  * is always the tall one, however short the message.
  *
+ * On a phone bb folds the empty box away together with the keyboard, and with
+ * it the model, the limits and the context. Here it stays open: see hold().
+ *
  * Nothing here polls or observes the page. The theme gives a composer's input
  * region a 1ms animation, and its start event announces a mounted composer.
  */
+import { phone } from "./phone";
+
 const REGION = "[data-promptbox-input-region]";
 const FORM = "form[data-promptbox]";
 const EDITOR = ".ProseMirror";
@@ -15,7 +20,32 @@ const ATTACHMENTS = "[data-promptbox-main] > [data-promptbox-expanded-only]";
 const MULTI = "data-cl-multi";
 const MOUNTED = "cl-composer-mounted";
 
-/** Heights of the input region: 43px on one line, 37px once it is stacked. */
+const COMPOSER = "[data-follow-up-composer]";
+const OPEN = "data-follow-up-composer-expanded";
+const HOLD = "cl-hold-open";
+
+/**
+ * bb opens the box when a button in it gets the focus, and does not fold it
+ * while one of its menus is open. So it is told of a focus that no button got,
+ * which brings up no keyboard, and finds the mark of a menu that is not there.
+ */
+function hold(region: HTMLElement) {
+  const composer = region.closest<HTMLElement>(COMPOSER);
+  if (!composer) return;
+  const mark = composer.querySelector(`:scope > .${HOLD}`);
+  if (!phone.matches) return mark?.remove();
+  if (!mark) {
+    const made = document.createElement("span");
+    made.className = HOLD;
+    made.hidden = true;
+    made.ariaHasPopup = "true";
+    made.ariaExpanded = "true";
+    composer.append(made);
+  }
+  if (!composer.hasAttribute(OPEN)) composer.querySelector("button")?.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+}
+
+/** Heights of the input region: 43px on one line (48px on a phone), 37px (40px) once it is stacked. */
 const ONE_LINE_MAX = 54;
 const STACKED_ONE_LINE_MAX = 44;
 /** Buttons and padding beside the text while it shares their line. */
@@ -72,6 +102,7 @@ export function watchComposers(signal: AbortSignal): () => void {
     for (const known of regions) if (!known.isConnected) forget(known);
     regions.add(region);
     sizes.observe(region);
+    hold(region);
 
     // Runs right after the edit and before the frame is drawn, so the box
     // changes shape together with the text. The size observer above is left
@@ -90,6 +121,7 @@ export function watchComposers(signal: AbortSignal): () => void {
     edits.delete(region);
   }
 
+  phone.addEventListener("change", () => regions.forEach(hold), { signal });
   document.addEventListener(
     "animationstart",
     (event) => {
@@ -107,5 +139,6 @@ export function watchComposers(signal: AbortSignal): () => void {
     sizes.disconnect();
     for (const region of [...regions]) forget(region);
     for (const form of document.querySelectorAll(`[${MULTI}]`)) form.removeAttribute(MULTI);
+    for (const mark of document.querySelectorAll(`.${HOLD}`)) mark.remove();
   };
 }
