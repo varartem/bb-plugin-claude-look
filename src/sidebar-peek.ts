@@ -31,7 +31,8 @@ export function watchSidebar(signal: AbortSignal): () => void {
     (event) => {
       if (event.animationName !== COLLAPSED) return;
       const shell = (event.target as HTMLElement).parentElement;
-      if (shell) hold(shell);
+      // The pointer may have left before the news came, or never have been there.
+      if (shell && document.querySelector(`:is(${SIDEBAR}):hover`)) hold(shell);
     },
     { capture: true, signal },
   );

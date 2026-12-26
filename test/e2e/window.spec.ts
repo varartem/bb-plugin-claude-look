@@ -75,6 +75,17 @@ test("resting on the toggle brings it out too", async ({ page, app }) => {
   await expect.poll(async () => (await panel(page).boundingBox())!.x).toBe(0);
 });
 
+test("the first rest on the toggle is enough when the pointer was elsewhere while it folded", async ({ page, app }) => {
+  // On a busy machine the news of the folding came after the pointer had left, and the next rest did nothing.
+  await app.thread("short");
+  await page.mouse.move(900, 500);
+  await page.keyboard.press("Meta+\\");
+  await expect.poll(async () => (await panel(page).boundingBox())!.x).toBe(-320);
+  await expect(page.locator("[data-app-shell]")).not.toHaveAttribute("data-cl-hold");
+  await bar(page).locator("[data-sidebar=trigger]").hover();
+  await expect.poll(async () => (await panel(page).boundingBox())!.x).toBe(0);
+});
+
 test("the header of the chat makes room for the title bar when the sidebar is folded", async ({ page, app }) => {
   await app.thread("short");
   await bar(page).locator("[data-sidebar=trigger]").click();
