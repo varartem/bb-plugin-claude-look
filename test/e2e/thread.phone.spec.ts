@@ -273,3 +273,12 @@ test.describe("the chat", () => {
     await expect(mark).not.toHaveCSS("color", await paint(page, "var(--foreground)"));
   });
 });
+
+test("at work the end of the chat stands two lines higher", async ({ page, app, world }) => {
+  await app.thread(await world.start("Works", `Keep working${"\nand one more line".repeat(30)}`));
+  const working = page.getByText("Working...", { exact: true });
+  await expect(page.locator("[data-scroll-attached]")).toHaveCount(1);
+  const room = async () => (await box(shellOf(page))).y - (await box(working)).bottom;
+  await expect.poll(room).toBeGreaterThan(60);
+  expect(await room()).toBeLessThan(95);
+});

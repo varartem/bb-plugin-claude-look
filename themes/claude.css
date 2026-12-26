@@ -444,6 +444,12 @@ body {
   line-height: 1.3125rem;
 }
 
+/* At work the end of the chat stands four lines above the message box. The space
+   is inside of what bb lets grow and shrink, so the chat glides there and back. */
+[data-thread-window] [data-page-scroll-viewport] .flex-col.gap-1.flex-1 > :last-child > div > .mt-4 {
+  margin-bottom: calc(4 * var(--cl-leading));
+}
+
 /* "Load earlier activity": a step like the ones below it, with an arrow where
    they have their icon. */
 [data-timeline-row-id] .w-full.rounded-md:not(.group\/timeline-row) > button:only-child {
@@ -2775,6 +2781,11 @@ form[data-cl-folded] [data-promptbox-main] > :is([data-promptbox-input-region], 
   [data-persistent-drawer-content] [role="menuitem"]:first-child:has(> [data-icon="Link"]) + [role="menuitem"]:has(> [data-icon="Copy"]) + [role="menuitem"]:has(> [data-icon="MessageSquarePlus"]),
   [data-persistent-drawer-content] [role="menuitem"]:first-child:has(> [data-icon="Link"]) + [role="menuitem"]:has(> [data-icon="Copy"]) + [role="menuitem"]:has(> [data-icon="MessageSquarePlus"]) + [role="menuitem"]:has(> [data-icon="Link"]) {
     display: none;
+  }
+
+  /* Two lines are enough where few fit on the screen. */
+  [data-thread-window] [data-page-scroll-viewport] .flex-col.gap-1.flex-1 > :last-child > div > .mt-4 {
+    margin-bottom: calc(2 * var(--cl-leading));
   }
 
   /* The message box: rounder, with quiet round buttons and a clay Send. */

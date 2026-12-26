@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { box, css, expect, names, paint, SANS, test } from "./fixtures.ts";
 
 const view = (page: Page) => page.locator("[data-thread-window] [data-page-scroll-viewport]");
@@ -343,6 +343,33 @@ test.describe("finished work", () => {
     await page.mouse.wheel(0, -30);
     await expect(page.locator("[data-scroll-attached]")).toHaveCount(0);
     expect((await box(working)).x).toBe(EDGE);
+  });
+
+  test("at work the chat stands four lines higher, and comes down when the work is done", async ({ page, app, world }) => {
+    // The complaint: "Working..." was right above the message box.
+    test.setTimeout(40_000);
+    await page.setViewportSize({ width: 1440, height: 500 });
+    // Longer than the window, so that the end of the chat is what one sees.
+    const much = "\nand one more line".repeat(20);
+    const room = async (last: Locator) => (await box(page.locator("form[data-promptbox]"))).y - (await box(last)).bottom;
+    await app.thread(await world.start("Works", `Keep working${much}`));
+    const working = page.getByText("Working...", { exact: true });
+    await expect(page.locator("[data-scroll-attached]")).toHaveCount(1);
+    await expect.poll(() => room(working)).toBeGreaterThan(105);
+    const high = await room(working);
+    expect(high).toBeLessThan(125);
+    // Thoughts have a row of another make in the same place, and must not make the chat jump.
+    await app.thread(await world.start("Thinks", `Think for long${much}`));
+    const thinking = page.getByRole("button", { name: "Weighing two ways" }).last();
+    await expect(thinking).toBeVisible();
+    await expect.poll(async () => Math.abs((await room(thinking)) - high)).toBeLessThan(5);
+
+    await app.thread(await world.start("Ends", `Review it${much}`));
+    await expect(working).toBeVisible();
+    const answer = page.locator('[data-message-column="assistant"]').last();
+    await expect(answer).toContainText("What was not checked", { timeout: 10_000 });
+    await expect(page.locator("[data-scroll-attached]")).toHaveCount(1);
+    await expect.poll(() => room(answer)).toBeLessThan(45);
   });
 
   test("steps are plain grey text", async ({ page, app }) => {
