@@ -12,6 +12,7 @@ import { guardSheets } from "./src/phone";
 import { watchQuestions } from "./src/questions";
 import { watchSidebar } from "./src/sidebar-peek";
 import { ToldThreads, watchTold } from "./src/told";
+import { typeAnywhere } from "./src/type-anywhere";
 import "./app.css";
 
 export default definePluginApp((app) => {
@@ -73,6 +74,11 @@ export default definePluginApp((app) => {
   app.contentScripts.register({
     id: "sidebar-peek",
     mount: ({ signal }) => watchSidebar(signal),
+  });
+
+  app.contentScripts.register({
+    id: "type-anywhere",
+    mount: ({ signal }) => typeAnywhere(signal),
   });
 
   app.contentScripts.register({
