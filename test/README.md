@@ -59,6 +59,7 @@ npm run test:coverage          # какие функции и правила CSS
 | Не те иконки, не те размеры в верхней строке | `home-menus` › every icon, the header; `window` › the title bar; `unit/theme` › icons |
 | Не тот шрифт: секции, фильтры, «Add to chat», «Save draft», меню | `sidebar` › sections; `filters` › have the font; `home-menus` › menus of bb; `composer` › Send |
 | Полоса у раскрытого «Worked for», выпирающее «Load earlier activity» | `chat` › finished work |
+| «Working…» съезжает вправо при прокрутке вверх | `chat` › “Working…” stays |
 | Синяя черта «New» | `chat` › the blue line “New” |
 | Режим доступа, окружение и ветка под полем | `composer` › below the box |
 | Меню «…» под сообщением, выделение поверх пузыря | `chat` › one's own message, what one can do with an answer |

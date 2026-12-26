@@ -279,7 +279,7 @@ body {
   [data-timeline-row-id] .group\/timeline-row + div > .overflow-hidden > .px-2,
   [data-timeline-row-id] > .text-muted-foreground > .px-2,
   [data-timeline-row-id] [class*="before:bg-border-seam"] .group\/message.px-2,
-  [data-thread-window] [data-scroll-attached] .px-2.min-h-7.text-muted-foreground {
+  [data-thread-window] [data-page-scroll-viewport] .px-2.min-h-7.text-muted-foreground {
     padding-inline: 0;
   }
   /* 12px keeps the box off the edges once the side panel squeezes the chat. */

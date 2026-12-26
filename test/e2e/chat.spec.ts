@@ -323,6 +323,19 @@ test.describe("finished work", () => {
     expect(new Set(edges.map((edge) => edge - EDGE)).size, "levels").toBeLessThanOrEqual(3);
   });
 
+  test("“Working…” stays on the edge of the text when the chat is scrolled up", async ({ page, app, world }) => {
+    // The complaint: 8px to the right as soon as the chat is not at its very end.
+    await page.setViewportSize({ width: 1440, height: 420 });
+    await app.thread((await world.queue(["One"])) as `thr_${string}`);
+    const working = page.getByText("Working...", { exact: true });
+    await expect(page.locator("[data-scroll-attached]")).toHaveCount(1);
+    expect((await box(working)).x).toBe(EDGE);
+    await page.mouse.move(700, 150);
+    await page.mouse.wheel(0, -30);
+    await expect(page.locator("[data-scroll-attached]")).toHaveCount(0);
+    expect((await box(working)).x).toBe(EDGE);
+  });
+
   test("steps are plain grey text", async ({ page, app }) => {
     await app.thread("rich");
     await unfold(page);
