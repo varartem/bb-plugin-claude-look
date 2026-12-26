@@ -126,5 +126,5 @@ npm run test:coverage          # какие функции и правила CSS
 | Стрелка сворачивания вплотную к скроллбару | `composer-fold` › the arrow is there only while the box is taller |
 | Опросник: галочка тоньше, чем в Claude, серая подложка у выбранных вариантов | `questions` › a chosen one of several has a bold check mark and no ground |
 | Уведомление о сабтреде говорит одно и то же дважды, большой отчёт, три сабтреда одной цитатой, стрелка справа | `told`; `told.phone`; `unit/told` |
-| «Working…» прижато к полю ввода | `chat` › at work the chat stands four lines higher; `thread.phone` › two lines higher |
+| «Working…» прижато к полю ввода | `chat` › at work the chat stands eight lines higher; `thread.phone` › four lines higher |
 | Печатаешь, а поле ввода не активно, и текст пропадает | `type-anywhere` |

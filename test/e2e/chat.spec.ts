@@ -345,8 +345,8 @@ test.describe("finished work", () => {
     expect((await box(working)).x).toBe(EDGE);
   });
 
-  test("at work the chat stands four lines higher, and comes down when the work is done", async ({ page, app, world }) => {
-    // The complaint: "Working..." was right above the message box.
+  test("at work the chat stands eight lines higher, and comes down when the work is done", async ({ page, app, world }) => {
+    // The complaint: "Working..." was right above the message box, and four lines were not enough.
     test.setTimeout(40_000);
     await page.setViewportSize({ width: 1440, height: 500 });
     // Longer than the window, so that the end of the chat is what one sees.
@@ -355,9 +355,9 @@ test.describe("finished work", () => {
     await app.thread(await world.start("Works", `Keep working${much}`));
     const working = page.getByText("Working...", { exact: true });
     await expect(page.locator("[data-scroll-attached]")).toHaveCount(1);
-    await expect.poll(() => room(working)).toBeGreaterThan(105);
+    await expect.poll(() => room(working)).toBeGreaterThan(185);
     const high = await room(working);
-    expect(high).toBeLessThan(125);
+    expect(high).toBeLessThan(210);
     // Thoughts have a row of another make in the same place, and must not make the chat jump.
     await app.thread(await world.start("Thinks", `Think for long${much}`));
     const thinking = page.getByRole("button", { name: "Weighing two ways" }).last();
