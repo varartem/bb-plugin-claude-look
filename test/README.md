@@ -36,7 +36,7 @@ npm run test:coverage          # какие функции и правила CSS
 
 - `[class*="…"]` и `[class~="…"]` не в конце селектора. Имя с двоеточием пишется как `.before\:bg-line`.
 - `… + div`, `… ~ span`, `* + *`: сосед без имени.
-- `:has()`, после которого что-то ещё стоит, и `:has()` на боковой панели или на окне треда. Вместо него метку ставит скрипт плагина (`data-cl-rows`, `data-cl-mirrored`).
+- `:has()`, после которого что-то ещё стоит, и `:has()` на боковой панели или на окне треда. Вместо него метку ставит скрипт плагина (`data-cl-rows`, `data-cl-filtered`, `data-cl-in`).
 - `::highlight()` без элемента перед ним.
 
 `speed.spec.ts` считает в Chrome, сколько элементов пересчитано при открытии тредов с темой и без неё. Считаются элементы, а не время, поэтому загруженная машина тесту не мешает.
@@ -59,7 +59,8 @@ npm run test:coverage          # какие функции и правила CSS
 
 - Само приложение bb. Его окно с верхней строкой воспроизводится в Chrome (`window.spec.ts`).
 - Настоящий iPhone: клавиатуру, чёлку, жесты системы.
-- Чужие плагины `markdown-composer`, `inline-terminal` и `project-section-folder` проверяются, если найдены рядом или в вашем bb. Иначе эти тесты пропускаются.
+- Отметку «прочитано» из другого процесса: часы копии стенда отстают от часов его тредов, поэтому тест читает только что созданный тред.
+- Чужие плагины `markdown-composer` и `inline-terminal` проверяются, если найдены рядом или в вашем bb. Иначе эти тесты пропускаются.
 
 ## На что жаловались и чем это закрыто
 
@@ -109,3 +110,6 @@ npm run test:coverage          # какие функции и правила CSS
 | Телефон: заминка при включении Ultracode | `thread.phone` › Ultracode reacts at once |
 | Телефон: контекст слева, лимиты справа, старый круг | `thread.phone` › holds the model in the box |
 | Цвет значков Claude и Codex | `home-menus` › settings of the look; `thread.phone` › the marks |
+| Папка в шторке могла быть только одна, и новую не создать | `folders` › the first folder is made under More, the menu, dragging; `unit/folders` |
+| Подложка папки мешает, когда весь день работаешь в ней | `folders` › have no ground at rest |
+| Фильтры (All, Recent, Unread) зависели от чужого плагина | `filters`; `home.phone` › the filters; `unit/thread-groups` |

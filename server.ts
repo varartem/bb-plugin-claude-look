@@ -1,7 +1,9 @@
 import type { BbPluginApi } from "@get-bb/plugin-sdk";
+import { registerFolders } from "./src/folders";
 import { registerNavigationLayout } from "./src/navigation-layout";
 import { registerUltracodeEffort } from "./src/ultracode-effort";
 
+export type { foldersContract } from "./src/folders";
 export type { layoutContract } from "./src/navigation-layout";
 export type { ultracodeContract } from "./src/ultracode-effort";
 
@@ -73,6 +75,7 @@ export default function plugin(bb: BbPluginApi) {
 
   registerUltracodeEffort(bb);
   registerNavigationLayout(bb);
+  registerFolders(bb);
 
   // Turn the look on right after install, unless another theme or navigation
   // was already picked on purpose.

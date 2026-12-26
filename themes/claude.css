@@ -1820,10 +1820,6 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
     font-size: 0.75rem;
     font-weight: 500;
   }
-  [data-sidebar="panel"] .project-section-filters__results h3 {
-    font-size: 0.75rem;
-    font-weight: 500;
-  }
   [data-sidebar="panel"] [data-sidebar="group-label"] button[aria-expanded] {
     width: 20px;
     height: 20px;
@@ -2267,7 +2263,7 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
 
   /* Home: recent threads as plain rows under the greeting. */
   [data-root-compose-mobile-recents] h2,
-  [data-sidebar="panel"] :is([data-sidebar="group-label"], .project-section-filters__results h3) {
+  [data-sidebar="panel"] [data-sidebar="group-label"] {
     color: var(--muted-foreground);
     font-size: 0.875rem;
     font-weight: 500;
@@ -2283,9 +2279,6 @@ form[data-promptbox] [data-promptbox-submit-action] svg[data-icon="CornerDownLef
     font-size: 0.875rem;
   }
 
-  [data-sidebar="panel"] .project-section-filters__results {
-    padding-right: 10px;
-  }
   [data-thread-window] .group\/message .absolute.w-max button[aria-label="Message actions"]:first-child {
     translate: 5px;
   }

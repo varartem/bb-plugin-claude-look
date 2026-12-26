@@ -15,7 +15,7 @@ export interface Stand {
   threads: Record<ThreadName, string>;
   sections: { work: string; empty: string };
   /** Plugins of others that were at hand; their tests are skipped without them. */
-  plugins: { folders: boolean; composer: boolean; terminal: boolean };
+  plugins: { composer: boolean; terminal: boolean };
 }
 export type ThreadName =
   | "rich" | "commands" | "long" | "short" | "image" | "codex" | "page" | "ultracode" | "full"
@@ -121,8 +121,8 @@ async function fill(bb: Bb, root: string, plugin: string): Promise<Stand> {
   install(writeAgent(dir, "codex"));
   install(copyPlugin(dir, plugin));
   // Others are installed and switched off; a test switches on the one it is about.
-  const others = { folders: "project-section-folder", composer: "markdown-composer", terminal: "inline-terminal" } as const;
-  const plugins = { folders: false, composer: false, terminal: false };
+  const others = { composer: "markdown-composer", terminal: "inline-terminal" } as const;
+  const plugins = { composer: false, terminal: false };
   for (const [key, id] of Object.entries(others) as [keyof typeof others, string][]) {
     const place = findPlugin(`bb-plugin-${id}`);
     if (!place) continue;

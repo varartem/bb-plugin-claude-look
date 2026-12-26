@@ -4,8 +4,10 @@ import plugin from "../../server";
 
 const CLAUDE = "claude-code";
 
-function load(options: { theme?: string; navigation?: string; threads?: Record<string, { sourceThreadId?: string | null }> } = {}) {
-  const written: { theme?: unknown; navigation?: unknown } = {};
+const EMPTY_FOLDERS = { folders: [], order: [] };
+
+function load(options: { sectionOrder?: string[]; theme?: string; navigation?: string; threads?: Record<string, { sourceThreadId?: string | null }> } = {}) {
+  const written: { theme?: unknown; navigation?: unknown; sectionOrder?: unknown } = {};
   const host = createFakePluginHost({
     pluginId: "claude-look",
     sdk: {
@@ -17,6 +19,15 @@ function load(options: { theme?: string; navigation?: string; threads?: Record<s
         uiPreferences: {
           list: async () => ({ preferences: { "sidebar.navigationProvider": { value: options.navigation ?? "__automatic__", revision: 7 } } }),
           set: async (value: unknown) => void (written.navigation = value),
+        },
+      },
+      plugins: {
+        callRpc: async ({ pluginId, method, input, outputSchema }: { pluginId: string; method: string; input: { key: string; value: unknown }; outputSchema: { parse: (value: unknown) => unknown } }) => {
+          expect(pluginId).toBe("thread-list");
+          if (method === "listPreferences") return outputSchema.parse({ preferences: { manualSectionOrder: options.sectionOrder ?? [], showProviderIcons: false, showRowMetadata: true, rowActions: ["bb--core/archive"], more: 1 } });
+          expect([method, input.key]).toEqual(["setPreference", "manualSectionOrder"]);
+          written.sectionOrder = input.value;
+          return {};
         },
       },
       threads: {
@@ -103,6 +114,44 @@ describe("the arrangement of the sidebar's rows", () => {
   it.each([["no hidden", { order: [] }], ["an endless order", { order: Array(201).fill("a"), hidden: [] }], ["numbers", { order: [1], hidden: [] }]])("refuses %s", async (_name, value) => {
     await expect(load().harness.behavior.callRpc("setNavigationLayout", value)).rejects.toThrow();
   });
+});
+
+describe("folders", () => {
+  const work = { id: "f1", name: "Work", sections: ["section:a", "section:b"] };
+  const next = { folders: [work], order: ["pinned", "folder:f1", "threads"] };
+  it("are none at first", async () => expect(await load().harness.behavior.callRpc("getFolders", {})).toEqual(EMPTY_FOLDERS));
+  it("come back as they were saved, after a restart too", async () => {
+    const { harness } = load();
+    expect(await harness.behavior.callRpc("setFolders", next)).toEqual(next);
+    const { harness: other } = await harness.lifecycle.reload(plugin);
+    expect(await other.behavior.callRpc("getFolders", {})).toEqual(next);
+  });
+  it("put bb's own order right, hidden groups included", async () => {
+    const { harness, written } = load({ sectionOrder: ["pinned", "section:a", "section:hidden", "threads", "section:b"] });
+    expect(await harness.behavior.callRpc("setFolders", { ...next, shown: ["pinned", "section:b", "section:a", "threads"] })).toEqual(next);
+    expect(written.sectionOrder).toEqual(["pinned", "section:b", "section:hidden", "section:a", "threads"]);
+  });
+  it("leave bb's order alone when it is right, or not asked about", async () => {
+    const { harness, written } = load({ sectionOrder: ["pinned", "threads"] });
+    await harness.behavior.callRpc("setFolders", { ...next, shown: ["pinned", "threads"] });
+    await harness.behavior.callRpc("setFolders", next);
+    expect(written.sectionOrder).toBeUndefined();
+  });
+  it("tell the other windows", async () => {
+    const { harness } = load();
+    await harness.behavior.callRpc("setFolders", next);
+    expect(JSON.stringify(harness.inspection.realtimeSignals)).toContain("Work");
+  });
+  it.each([["nonsense", "text"], ["another shape", { folders: {} }]])("fall back over %s in the storage", async (_name, value) => {
+    const { bb, harness } = load();
+    await bb.storage.kv.set("folders", value);
+    expect(await harness.behavior.callRpc("getFolders", {})).toEqual(EMPTY_FOLDERS);
+  });
+  it.each([["a blank name", " "], ["an endless one", "a".repeat(81)]])("refuse %s", async (_name, name) => {
+    await expect(load().harness.behavior.callRpc("setFolders", { folders: [{ ...work, name }], order: [] })).rejects.toThrow();
+  });
+  it("know how bb draws a thread", async () =>
+    expect(await load().harness.behavior.callRpc("getRowLook", {})).toEqual({ showProviderIcons: false, showRowMetadata: true, rowActions: ["bb--core/archive"] }));
 });
 
 describe("the effort beside Ultracode", () => {

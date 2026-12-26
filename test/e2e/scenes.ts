@@ -39,7 +39,12 @@ async function toBottom(page: Page) {
 async function openFile({ page, world }: Stage, path: string) {
   await page.setViewportSize({ width: 1600, height: 900 });
   world.bb.cli("thread", "open", world.threads.short, path);
-  await expect(page.locator("[data-tab-pill]", { hasText: path.split("/").at(-1)! })).toBeVisible();
+  const name = path.split("/").at(-1)!;
+  await expect(page.locator("[data-tab-pill]", { hasText: name })).toBeVisible();
+  await page.waitForTimeout(400);
+  // Files another scene opened in the same bb.
+  const others = page.locator("[data-tab-pill]", { hasNotText: name }).getByRole("button", { name: /^Close/ });
+  while ((await others.count()) > 0) await others.first().dispatchEvent("click");
   await page.waitForTimeout(400);
 }
 
@@ -301,13 +306,59 @@ desktop("sidebar-coloured", async ({ app, world }) => {
   await world.set({ monochromeIcons: false });
   await app.thread("short");
 });
-desktop("sidebar-filters", async ({ page, app, world }) => {
-  if (!world.plugins.folders) return;
-  await world.use("project-section-folder");
+const filter = (page: Page, name: string) => page.locator(".cl-filters").getByRole("button", { name });
+desktop("sidebar-filters", async ({ page, app }) => {
   await app.home();
-  await page.locator(".cl-filters").getByRole("button", { name: "Recent" }).click();
-  await expect(page.locator(".project-section-filters__results")).toBeVisible();
+  await filter(page, "Recent").click();
+  await expect(page.locator(".cl-thread").first()).toBeVisible();
   await away(page);
+}, true);
+desktop("sidebar-filters-hover", async ({ page, app }) => {
+  await app.home();
+  await filter(page, "Recent").click();
+  await page.locator(".cl-thread").nth(2).hover();
+  await settled(page);
+});
+desktop("sidebar-folders", async ({ page, app, world }) => {
+  world.folders();
+  await app.thread("section");
+  await expect(page.locator(".cl-folder")).toHaveCount(2);
+  await away(page);
+}, true);
+desktop("sidebar-folders-hover", async ({ page, app, world }) => {
+  world.folders();
+  await app.home();
+  await page.locator(".cl-folder").first().hover();
+  await settled(page);
+}, true);
+desktop("sidebar-folders-menu", async ({ page, app, world }) => {
+  world.folders();
+  await app.home();
+  await page.locator(".cl-folder-name").first().click({ button: "right" });
+  await settled(page);
+});
+desktop("sidebar-folders-sections", async ({ page, app, world }) => {
+  world.folders();
+  await app.home();
+  await page.locator(".cl-folder-name").first().click({ button: "right" });
+  await page.getByRole("button", { name: "Choose sections" }).click();
+  await away(page);
+});
+desktop("sidebar-folders-rename", async ({ page, app, world }) => {
+  world.folders();
+  await app.home();
+  await page.locator(".cl-folder-name").first().dblclick();
+  await away(page);
+});
+desktop("sidebar-folders-drag", async ({ page, app, world }) => {
+  world.folders();
+  await app.home();
+  const { x, y } = (await page.locator("[data-sidebar=group-label]", { hasText: "Later" }).boundingBox())!;
+  await page.mouse.move(x + 20, y + 14);
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y + 60, { steps: 5 });
+  await expect(page.locator(".cl-drop-line")).toBeVisible();
+  await settled(page);
 });
 
 desktop("search", async ({ page, app }) => {
@@ -442,6 +493,22 @@ phone("sidebar-customize", async (stage) => {
   await openSidebar(stage);
   await stage.page.locator(".cl-nav > .cl-nav-row").last().tap();
   await stage.page.locator(".cl-nav-more").getByRole("button", { name: "Customize" }).tap();
+});
+phone("sidebar-filters", async (stage) => {
+  await openSidebar(stage);
+  await filter(stage.page, "Recent").tap();
+  await expect(stage.page.locator(".cl-thread").first()).toBeVisible();
+}, true);
+phone("sidebar-folders", async (stage) => {
+  stage.world.folders();
+  await openSidebar(stage);
+  await expect(stage.page.locator(".cl-folder")).toHaveCount(2);
+}, true);
+phone("sidebar-folders-menu", async (stage) => {
+  stage.world.folders();
+  await openSidebar(stage);
+  await stage.page.locator(".cl-folder-more").first().tap();
+  await settled(stage.page);
 });
 phone("search", async (stage) => {
   await openSidebar(stage);

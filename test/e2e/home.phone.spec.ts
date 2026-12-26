@@ -167,12 +167,15 @@ test.describe("More", () => {
   });
 });
 
-test.describe("the filters of the folders plugin", () => {
-  test.beforeEach(async ({ world }) => {
-    test.skip(!world.plugins.folders, "the plugin project-section-folder is not on this machine");
-    await world.use("project-section-folder");
-  });
+test("Settings opens over the sidebar, which goes away", async ({ page, app }) => {
+  await app.home();
+  await openSidebar(page);
+  await rows(page).filter({ hasText: "Settings" }).tap();
+  await expect(page).toHaveURL(/settings/);
+  await expect(page.locator("main[data-sidebar=inset]")).toHaveAttribute("data-sidebar-shelf", "closed");
+});
 
+test.describe("the filters", () => {
   test("stay at the top while the list scrolls, and nothing white covers a thread", async ({ page, app }) => {
     // The complaints: they hung in the wrong place, and under Recent a white area lay over the first thread.
     await app.home();
@@ -180,14 +183,14 @@ test.describe("the filters of the folders plugin", () => {
     const bar = page.locator(".cl-filters");
     await expect(bar.getByRole("button")).toHaveCount(5);
     await bar.getByRole("button", { name: "Recent" }).tap();
-    const heading = page.locator(".project-section-filters__results h3").first();
+    const heading = page.locator(".cl-results h3").first();
     await expect(heading).toBeVisible();
     const list = page.locator("[data-testid=app-sidebar-body] > [data-sidebar=content]");
     await list.evaluate((element) => element.scrollTo(0, 0));
-    const first = page.locator(".project-section-filters__row").first();
+    const first = page.locator(".cl-thread").first();
     expect((await box(heading)).y).toBeGreaterThanOrEqual((await box(bar)).bottom - 1);
     expect((await box(first)).y).toBeGreaterThanOrEqual((await box(heading)).bottom - 1);
-    const seen = await first.evaluate((row) => { const { left, top, height } = row.getBoundingClientRect(); return [4, height / 2, height - 4].every((dy) => document.elementFromPoint(left + 60, top + dy)?.closest(".project-section-filters__row") === row); });
+    const seen = await first.evaluate((row) => { const { left, top, height } = row.getBoundingClientRect(); return [4, height / 2, height - 4].every((dy) => document.elementFromPoint(left + 60, top + dy)?.closest(".cl-thread") === row); });
     expect(seen).toBe(true);
     const top = (await box(list)).y;
     await list.evaluate((element) => element.scrollTo(0, 600));
@@ -203,6 +206,76 @@ test.describe("the filters of the folders plugin", () => {
     expect(await css(button, "font-size")).toBe("14px");
     expect(await css(button, "font-weight")).toBe("500");
     expect(await css(button, "font-family")).toMatch(SANS);
+  });
+
+  test("have rows as large as those of the list, and one opens its thread", async ({ page, app, world }) => {
+    await app.home();
+    await openSidebar(page);
+    const own = page.locator("[data-sidebar=panel] .group\\/thread-row").first();
+    const look = async (row: typeof own) => ({ height: (await box(row)).height, width: (await box(row)).width, x: (await box(row.locator(".bb-thread-title"))).x, font: await css(row.locator(".bb-thread-title"), "font-size") });
+    const before = await look(own);
+    await page.locator(".cl-filters").getByRole("button", { name: "Recent" }).tap();
+    const row = page.locator(".cl-thread", { hasText: "Say it is done" });
+    expect(await look(row)).toEqual(before);
+    await row.tap();
+    await expect(page).toHaveURL(new RegExp(world.threads.short));
+    // The sidebar slides away, as after a tap in bb's own list.
+    await expect(page.locator("main[data-sidebar=inset]")).toHaveAttribute("data-sidebar-shelf", "closed");
+    await expect(page.locator("[data-timeline-row-id]").first()).toBeInViewport();
+  });
+});
+
+test.describe("folders", () => {
+  const head = (page: Page, name: string) => page.locator(".cl-folder-name", { hasText: name });
+  const sheet = (page: Page) => page.locator(".cl-nav-more:popover-open");
+
+  test.beforeEach(async ({ page, app, world }) => {
+    world.folders();
+    await app.home();
+    await openSidebar(page);
+  });
+
+  test("are told by a bold name, in rows for a finger", async ({ page }) => {
+    await expect(head(page, "Job")).toBeVisible();
+    expect((await box(head(page, "Job"))).height).toBe(44);
+    expect([await css(head(page, "Job"), "font-size"), await css(head(page, "Job"), "font-weight")]).toEqual(["16px", "600"]);
+    // Nothing hovers on a phone: the button of the menu is always there, beside the number.
+    const more = page.getByRole("button", { name: "Job folder actions" });
+    expect(await css(more, "opacity")).toBe("1");
+    expect((await box(more)).height).toBe(44);
+    expect((await box(more)).x).toBeGreaterThanOrEqual((await box(head(page, "Job").locator(".cl-folder-title"))).right);
+    expect((await box(more)).centerX).toBeCloseTo((await box(panel(page).locator("[data-sidebar=group-label]", { hasText: "Work" }).locator("[aria-label=\"Work section actions\"]"))).centerX, 0);
+    await expect(page.locator(".cl-folder p")).toHaveText("Choose its sections in the menu.");
+    const count = await box(head(page, "Job").locator(".cl-folder-count"));
+    expect(count.right <= (await box(more)).x || count.x >= (await box(more)).right).toBe(true);
+    await head(page, "Job").tap();
+    await expect(page.locator("[data-sidebar=group-label]", { hasText: "Work" })).toBeHidden();
+    for (const part of await page.locator("[data-cl-in]").all()) expect(await css(part, "opacity", "::after")).toBe("0");
+  });
+
+  test("choose their sections in a sheet, without dragging", async ({ page }) => {
+    await page.getByRole("button", { name: "Ideas folder actions" }).tap();
+    await expect(sheet(page)).toBeVisible();
+    await settled(page);
+    expect((await box(sheet(page))).width).toBe(402);
+    expect((await box(sheet(page).getByRole("button", { name: "Rename" }))).height).toBeGreaterThanOrEqual(44);
+    await sheet(page).getByRole("button", { name: "Choose sections" }).tap();
+    await sheet(page).getByRole("switch", { name: "Work" }).tap();
+    await sheet(page).getByRole("button", { name: "Done" }).tap();
+    await expect(sheet(page)).toHaveCount(0);
+    await expect(head(page, "Ideas").locator(".cl-folder-count")).toHaveText("1");
+  });
+
+  test("are named in a field that does not make iOS zoom in", async ({ page }) => {
+    await page.getByRole("button", { name: "Ideas folder actions" }).tap();
+    await sheet(page).getByRole("button", { name: "Rename" }).tap();
+    const field = page.getByRole("textbox", { name: "Folder name" });
+    await expect(field).toBeVisible();
+    expect(await css(field, "font-size")).toBe("16px");
+    expect((await box(field)).height).toBe(44);
+    await field.fill("Plans");
+    await field.press("Enter");
+    await expect(head(page, "Plans")).toBeVisible();
   });
 });
 

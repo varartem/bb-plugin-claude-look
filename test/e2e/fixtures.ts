@@ -15,10 +15,12 @@ export interface World extends Stand {
   /** Changes settings of the plugin for one test. */
   set: (values: Partial<Settings>) => Promise<void>;
   /** Switches another plugin on for one test. */
-  use: (id: "project-section-folder" | "markdown-composer" | "inline-terminal") => Promise<void>;
+  use: (id: "markdown-composer" | "inline-terminal") => Promise<void>;
   rpc: (pluginId: string, method: string, input: unknown) => unknown;
   /** A thread that keeps working, with messages that wait for it. Gone after the test. */
   queue: (texts?: string[]) => Promise<string>;
+  /** Puts folders of sections into the sidebar for one test. Without a list: Work with the section Work, and an empty one. */
+  folders: (list?: { id: string; name: string; sections: string[] }[]) => void;
   /** Changes one of bb's own preferences for one test. */
   prefer: (key: string, value: unknown) => void;
 }
@@ -102,6 +104,15 @@ export const test = base.extend<{ app: App; world: World; errors: string[]; cove
       async use(id) {
         await bb.sdk.plugins.enable({ pluginId: id });
         undo.push(() => bb.sdk.plugins.disable({ pluginId: id }));
+      },
+      folders(list = [{ id: "job", name: "Job", sections: [stand.sections.work, stand.sections.empty].map((id) => `section:${id}`) }, { id: "ideas", name: "Ideas", sections: [] }]) {
+        const { rpc } = this as World;
+        const before = rpc("claude-look", "getFolders", {});
+        rpc("claude-look", "setFolders", { folders: list, order: ["pinned", ...list.map(({ id }) => `folder:${id}`), "threads"] });
+        undo.push(() => {
+          rpc("claude-look", "setFolders", before);
+          bb.cli("thread-list", "prefs", "reset", "manualSectionOrder");
+        });
       },
       prefer(key, value) {
         bb.cli("settings", "ui", "set", key, typeof value === "string" ? value : JSON.stringify(value));

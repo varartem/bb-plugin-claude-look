@@ -54,7 +54,7 @@ describe("rules that keep typing and scrolling fast", () => {
   });
   it("does not grow", () => {
     expect(theme.length, "themes/claude.css").toBeLessThanOrEqual(131_500);
-    expect(app.length, "app.css").toBeLessThanOrEqual(22_600);
+    expect(app.length, "app.css").toBeLessThanOrEqual(29_400);
   });
   it("watches the page only where that was decided", () => {
     const observers = sources.flatMap(([name, text]) => [...text.matchAll(/new (MutationObserver|ResizeObserver|IntersectionObserver)/g)].map(([, kind]) => `${name}: ${kind}`));
@@ -62,10 +62,11 @@ describe("rules that keep typing and scrolling fast", () => {
       "commands.ts: MutationObserver",
       "composer-line.ts: MutationObserver",
       "composer-line.ts: ResizeObserver",
-      "filters.tsx: MutationObserver",
+      "groups.ts: MutationObserver",
       "navigation.tsx: MutationObserver",
       "outline.ts: IntersectionObserver",
       "outline.ts: MutationObserver",
+      "thread-lists.tsx: IntersectionObserver",
     ]);
     expect(code).not.toMatch(/observe\((document\.body|document\.documentElement|document)\b/);
   });
@@ -146,7 +147,7 @@ describe("animations that announce elements to the scripts", () => {
 
   it("has all nine", () =>
     expect(announced.sort()).toEqual([
-      "cl-code-shown", "cl-composer-mounted", "cl-context-card", "cl-filters-mounted", "cl-list-mounted", "cl-md-opened", "cl-palette-shown", "cl-path-shown", "cl-sidebar-collapsed",
+      "cl-code-shown", "cl-composer-mounted", "cl-context-card", "cl-group-mounted", "cl-list-mounted", "cl-md-opened", "cl-palette-shown", "cl-path-shown", "cl-sidebar-collapsed",
     ]));
   it.each(announced)("%s is used, lasts 1ms and changes nothing one can see", (name) => {
     const css = theme + app;

@@ -32,60 +32,60 @@ button @ 97,268 52x28 · "Active" 12px/18px 500 system-ui rgb(92, 92, 92)
 button @ 150,268 46x28 · "Input" 12px/18px 500 system-ui rgb(92, 92, 92)
 button @ 197,268 69x28 · "Unread" 12px/18px 500 system-ui rgb(92, 92, 92)
 span @ 251,276 7x13 · "0" 11px/16.5px 500 system-ui rgb(92, 92, 92)
-h3 @ 8,306 301x24 · bg rgb(255, 255, 255) · round 6px
-button @ 8,306 301x24 · "Today" 12px/20px 500 system-ui rgb(92, 92, 92)
-icon ChevronRight @ 54.5,312 12x12 · rgb(92, 92, 92) shape 2nqef8 line 1.6px
-a "Open Fix the flaky checkout test" @ 16,334 257x32
-span @ 17,343 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,340 169x20 · "Fix the flaky checkout test" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Update the changelog" @ 16,368 257x32
-span @ 17,377 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,374 143x20 · "Update the changelog" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Release the frontend" @ 16,402 257x32
-span @ 17,411 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,408 134x20 · "Release the frontend" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Check the migration" @ 16,436 257x32
-span @ 17,445 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,442 130x20 · "Check the migration" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Write the migration" @ 16,470 257x32
-span @ 17,479 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,476 123x20 · "Write the migration" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Release the backend" @ 16,504 257x32
-span @ 17,513 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,510 134x20 · "Release the backend" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Split the release" @ 16,538 257x32
-span @ 17,547 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,544 103.5x20 · "Split the release" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open How to run the checks" @ 16,572 257x32
-span @ 17,581 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,578 144.5x20 · "How to run the checks" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Migrate every suite" @ 16,606 257x32
-span @ 17,615 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,612 123x20 · "Migrate every suite" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Reach the staging server" @ 16,640 257x32
-span @ 17,649 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,646 160x20 · "Reach the staging server" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Compare the two runners" @ 16,674 257x32
-span @ 17,683 14x14 · bg rgb(115, 115, 115) · mask 1let47
-span @ 40,680 163.5x20 · "Compare the two runners" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Look at the screenshot" @ 16,708 257x32
-span @ 17,717 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,714 147.5x20 · "Look at the screenshot" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Say it is done" @ 16,742 257x32
-span @ 17,751 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,748 86x20 · "Say it is done" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Rewrite the runner" @ 16,776 257x32
-span @ 17,785 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,782 119x20 · "Rewrite the runner" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Draw the test times" @ 16,810 257x32
-span @ 17,819 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,816 125x20 · "Draw the test times" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Read the whole repository" @ 16,844 257x32
-span @ 17,853 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,850 168x20 · "Read the whole repository" 14px/20px 380 system-ui rgb(25, 25, 25)
-a "Open Read half of the books" @ 16,878 257x22
-span @ 17,887 14x13 · bg rgb(115, 115, 115) · mask 1bxpceo
-span @ 40,884 144.5x16 · "Read half of the books" 14px/20px 380 system-ui rgb(25, 25, 25)
+h3 @ 8,306 301x30 · bg rgb(255, 255, 255)
+button @ 8,306 301x30 · "Today" 12px/18px 500 system-ui rgb(92, 92, 92)
+icon ChevronRight @ 55.5,315 12x12 · rgb(115, 115, 115) shape 2nqef8 line 1.6px
+a "Open Fix the flaky checkout test" @ 8,336 301x32
+span @ 17,345 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,343.5 169x16.5 · "Fix the flaky checkout test" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Update the changelog" @ 8,370 301x32
+span @ 17,379 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,377.5 143x16.5 · "Update the changelog" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Release the frontend" @ 8,404 301x32
+span @ 17,413 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,411.5 134x16.5 · "Release the frontend" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Check the migration" @ 8,438 301x32
+span @ 17,447 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,445.5 130x16.5 · "Check the migration" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Write the migration" @ 8,472 301x32
+span @ 17,481 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,479.5 123x16.5 · "Write the migration" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Release the backend" @ 8,506 301x32
+span @ 17,515 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,513.5 134x16.5 · "Release the backend" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Split the release" @ 8,540 301x32
+span @ 17,549 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,547.5 103.5x16.5 · "Split the release" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open How to run the checks" @ 8,574 301x32
+span @ 17,583 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,581.5 144.5x16.5 · "How to run the checks" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Migrate every suite" @ 8,608 301x32
+span @ 17,617 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,615.5 123x16.5 · "Migrate every suite" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Reach the staging server" @ 8,642 301x32
+span @ 17,651 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,649.5 160x16.5 · "Reach the staging server" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Compare the two runners" @ 8,676 301x32
+span @ 17,685 14x14 · bg rgb(115, 115, 115) · mask 1let47
+span @ 40,683.5 163.5x16.5 · "Compare the two runners" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Look at the screenshot" @ 8,710 301x32
+span @ 17,719 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,717.5 147.5x16.5 · "Look at the screenshot" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Say it is done" @ 8,744 301x32
+span @ 17,753 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,751.5 86x16.5 · "Say it is done" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Rewrite the runner" @ 8,778 301x32
+span @ 17,787 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,785.5 119x16.5 · "Rewrite the runner" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Draw the test times" @ 8,812 301x32
+span @ 17,821 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,819.5 125x16.5 · "Draw the test times" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Read the whole repository" @ 8,846 301x32
+span @ 17,855 14x14 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,853.5 168x16.5 · "Read the whole repository" 14px/21px 380 system-ui rgb(25, 25, 25)
+a "Open Read half of the books" @ 8,880 301x20
+span @ 17,889 14x11 · bg rgb(115, 115, 115) · mask 1bxpceo
+span @ 40,887.5 144.5x12.5 · "Read half of the books" 14px/21px 380 system-ui rgb(25, 25, 25)
 div @ 0,848 320x8 · image 19es8gw
 div @ 0,856 320x44 · border 1px 0px 0px 0px rgb(229, 229, 229)
 a "Mobile apps" @ 9,865 28x28

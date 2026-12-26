@@ -20,11 +20,13 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { Filters } from "./filters";
+import { createFolder } from "./folder-list";
 import { useLook } from "./look";
 import { useLayout } from "./navigation-state";
 import { setThreadSearch } from "./palette";
-import { closeOnBackdrop } from "./phone";
+import { closeOnBackdrop, closeSidebar, usePhone } from "./phone";
+import { placeBeside } from "./popover";
+import { ThreadLists } from "./thread-lists";
 
 const NEW_THREAD = "__bb__/new-thread";
 const SEARCH = "__bb__/search-threads";
@@ -119,12 +121,17 @@ function useUpdate(): { label: string; isBusy: boolean } | null {
 function useEntries(navigation: Navigation) {
   const navigate = useBbNavigate();
   const update = useUpdate();
+  const isPhone = usePhone();
   const [layout, save] = useLayout();
   const saveLayout = (next: typeof layout) =>
     void save(next).catch((error: unknown) => showErrorToast({ error, fallbackMessage: "Couldn’t save the sidebar" }));
 
   const gear = <Icon name="Settings" className="cl-nav-icon" />;
   const arrow = <Icon name="Download" className="cl-nav-icon" />;
+  const toSettings = (section: "general" | "updates") => {
+    navigate.experimental_toSettings({ section });
+    if (isPhone) closeSidebar();
+  };
   const own: Entry[] = [
     {
       id: SETTINGS,
@@ -133,7 +140,7 @@ function useEntries(navigation: Navigation) {
       isVisible: !layout.hidden.includes(SETTINGS),
       draw(onOpen) {
         const open = () => {
-          navigate.experimental_toSettings({ section: "general" });
+          toSettings("general");
           onOpen?.();
         };
         return <Row key={SETTINGS} icon={gear} label="Settings" shortcut={navigation.isShortcutModifierHeld ? "⌘," : undefined} onClick={open} />;
@@ -147,7 +154,7 @@ function useEntries(navigation: Navigation) {
       draw(onOpen) {
         if (!update) return null;
         const open = () => {
-          navigate.experimental_toSettings({ section: "updates" });
+          toSettings("updates");
           onOpen?.();
         };
         // Hidden, it is only a line under More, without the dot.
@@ -294,12 +301,7 @@ function More(arrangement: Arrangement) {
 
   // Beside its row, moved up as far as the window needs.
   useLayoutEffect(() => {
-    const row = button.current?.getBoundingClientRect();
-    if (!isOpen || !row || !menu.current) return;
-    const zoom = menu.current.currentCSSZoom ?? 1;
-    const top = Math.max(8, Math.min(row.top - 6, innerHeight - menu.current.offsetHeight * zoom - 8));
-    menu.current.style.left = `${(row.right + 6) / zoom}px`;
-    menu.current.style.top = `${top / zoom}px`;
+    if (isOpen) placeBeside(menu.current, button.current);
   }, [isOpen, isEditing]);
 
   const hidden = arrangement.entries.filter((entry) => !entry.isVisible).map((entry) => entry.draw(close));
@@ -326,6 +328,14 @@ function More(arrangement: Arrangement) {
           <>
             {hidden}
             {hidden.some(Boolean) ? <hr /> : null}
+            <Row
+              icon={<Icon name="FolderPlus" className="cl-nav-icon" />}
+              label="New folder"
+              onClick={() => {
+                close();
+                createFolder();
+              }}
+            />
             <Row icon={<Icon name="SlidersHorizontal" className="cl-nav-icon" />} label="Customize" onClick={() => setEditing(true)} />
           </>
         )}
@@ -347,13 +357,15 @@ const WITH_ROWS = "data-cl-rows";
  * with a 1ms animation. Until there is one, the rows stay where bb put them.
  */
 function useListTop() {
-  const [hosts, setHosts] = useState<{ rows: HTMLElement; filters: HTMLElement } | null>(null);
+  const [hosts, setHosts] = useState<{ rows: HTMLElement; filters: HTMLElement; results: HTMLElement } | null>(null);
 
   useLayoutEffect(() => {
     const rows = document.createElement("div");
     const filters = document.createElement("div");
+    const results = document.createElement("div");
     rows.className = "cl-nav-top";
     filters.className = "cl-filters";
+    results.className = "cl-results";
     let list: HTMLElement | null = null;
     let body: HTMLElement | null = null;
 
@@ -361,11 +373,11 @@ function useListTop() {
       const found = document.querySelector<HTMLElement>(LIST);
       if (found === list && rows.isConnected) return;
       list = found;
-      list?.prepend(rows, filters);
+      list?.prepend(rows, filters, results);
       body?.removeAttribute(WITH_ROWS);
       body = list?.parentElement ?? null;
       body?.setAttribute(WITH_ROWS, "");
-      setHosts(list ? { rows, filters } : null);
+      setHosts(list ? { rows, filters, results } : null);
     };
     const onAnimation = (event: AnimationEvent) => {
       if (event.animationName === LIST_MOUNTED) settle();
@@ -378,6 +390,7 @@ function useListTop() {
       body?.removeAttribute(WITH_ROWS);
       rows.remove();
       filters.remove();
+      results.remove();
     };
   }, []);
 
@@ -408,7 +421,7 @@ export function NavigationRows() {
   return hosts ? (
     <>
       {createPortal(list, hosts.rows)}
-      {createPortal(<Filters host={hosts.filters} />, hosts.filters)}
+      <ThreadLists {...hosts} />
     </>
   ) : (
     list

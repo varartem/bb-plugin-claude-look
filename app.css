@@ -537,20 +537,6 @@
 
 /* Thread filters: they scroll up to the top edge and stay there. The list's
    own headers stick below them, in room taken from the list's top padding. */
-@keyframes cl-filters-mounted {
-  from {
-    outline-color: transparent;
-  }
-}
-.project-section-filters__controls {
-  animation: cl-filters-mounted 1ms;
-}
-[data-testid="app-sidebar-body"] > [data-cl-mirrored] {
-  position: absolute;
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-}
 .cl-filters {
   --cl-filters: 40px;
   position: sticky;
@@ -561,18 +547,8 @@
   margin: -8px 0 calc(-8px - var(--cl-filters));
   background: var(--sidebar);
 }
-.cl-filters:empty {
-  display: none;
-}
-.cl-filters[data-on] ~ div [data-sidebar-sticky-stack] {
+.cl-filters ~ div [data-sidebar-sticky-stack] {
   --bb-sidebar-sticky-stack-padding-top: 44px;
-}
-/* With a filter on, the folders plugin shows a list of its own instead. */
-.cl-filters[data-on] ~ div > .project-section-filters__results {
-  padding-top: var(--cl-filters-room, 44px);
-}
-.cl-filters[data-on] ~ div > .project-section-filters__results h3 {
-  top: calc(var(--cl-filters-room, 44px) - 4px);
 }
 .cl-filters > div {
   display: flex;
@@ -610,6 +586,329 @@
   margin-left: 4px;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
+}
+
+/* With a filter on, a list of the plugin's own takes the place of bb's. */
+.cl-results {
+  display: none;
+  padding: 44px 0 24px 8px;
+}
+[data-cl-filtered] > .cl-results {
+  display: block;
+}
+[data-cl-filtered] > [data-bb-plugin="thread-list"] {
+  display: none;
+}
+.cl-results section {
+  padding-bottom: 12px;
+}
+.cl-results > p {
+  margin: 8px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.cl-results h3 {
+  position: sticky;
+  top: 40px;
+  z-index: 60;
+  margin: 0;
+  background: var(--sidebar);
+  font-size: 12px;
+  font-weight: 500;
+}
+.cl-results h3 button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+:is(.cl-results h3, .cl-folder-name) svg[data-icon="ChevronRight"] {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--subtle-foreground);
+  transition: rotate 150ms;
+}
+:is(.cl-results h3 button, .cl-folder-name)[aria-expanded="true"] > svg[data-icon="ChevronRight"] {
+  rotate: 90deg;
+}
+.cl-thread {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin-bottom: 2px;
+  padding: 0 0 0 8px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.cl-thread > a {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline-offset: -2px;
+}
+.cl-thread[data-opened] {
+  background: var(--cl-selected, var(--state-active));
+}
+.cl-thread .cl-thread-mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0 1px;
+}
+.cl-thread-text {
+  flex: 1;
+  min-width: 0;
+  pointer-events: none;
+}
+.cl-thread-text > .bb-thread-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cl-thread kbd {
+  padding-right: 6px;
+  color: var(--subtle-foreground);
+  font: inherit;
+  font-size: 12px;
+}
+.cl-thread-status {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}
+.cl-thread-buttons {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, transparent, var(--cl-hover, var(--sidebar)) 16px);
+}
+.cl-thread[data-opened] > .cl-thread-buttons {
+  background: linear-gradient(90deg, transparent, var(--cl-selected, var(--sidebar)) 16px);
+}
+:is(.cl-thread-buttons button, .cl-folder-more) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+:is(.cl-thread-buttons, .cl-folder-more) svg {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) {
+  .cl-thread:not([data-opened]):hover {
+    background: var(--cl-hover, var(--state-hover));
+  }
+  :is(.cl-results h3 button, .cl-thread-buttons button, .cl-folder-more):hover {
+    color: var(--foreground);
+  }
+}
+@media (hover: none) {
+  .cl-thread-buttons {
+    display: none;
+  }
+}
+
+/* Folders of sections. Their heads stand between bb's own groups; the script
+   marks which group is in which. No folder has a ground until the mouse is
+   over it. The ground lies over the texts, as thin as it is: bb's titles are
+   opaque, so that threads can pass below them, and would cut holes in it. */
+@keyframes cl-group-mounted {
+  from {
+    outline-color: transparent;
+  }
+}
+[data-sidebar-visibility-group] {
+  animation: cl-group-mounted 1ms;
+}
+[data-cl-groups] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+[data-cl-groups] > div {
+  margin-block: 0 8px;
+}
+[data-cl-in] {
+  position: relative;
+}
+[data-cl-groups] > [data-cl-in]:not([data-cl-last]) {
+  margin-bottom: 0;
+}
+[data-cl-groups] > [data-cl-shut]:not(.cl-folder) {
+  display: none;
+}
+[data-cl-in]::after {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+  z-index: 65;
+  background: var(--foreground);
+  opacity: 0;
+  pointer-events: none;
+}
+.cl-folder {
+  padding-top: 4px;
+}
+.cl-folder::after {
+  border-radius: 12px 12px 0 0;
+}
+[data-cl-last] {
+  padding-bottom: 4px;
+}
+[data-cl-last]::after {
+  border-radius: 0 0 12px 12px;
+}
+.cl-folder[data-cl-last]::after {
+  border-radius: 12px;
+}
+@media (hover: hover) {
+  [data-cl-in]::after {
+    transition: opacity 180ms;
+  }
+  [data-cl-over]::after {
+    opacity: 0.04;
+  }
+}
+.cl-folder > p {
+  margin: 2px 8px 6px;
+  color: var(--subtle-foreground);
+  font-size: 12px;
+  line-height: 17px;
+}
+/* Above the titles below it, which cover a strip over themselves. */
+.cl-folder-head {
+  position: relative;
+  z-index: 61;
+}
+.cl-folder-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--sidebar-foreground);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+.cl-folder-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cl-folder-count {
+  min-width: 16px;
+  color: var(--subtle-foreground);
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.cl-folder-more {
+  position: absolute;
+  top: 2px;
+  right: 24px;
+  opacity: 0;
+}
+:is(.cl-folder-head:hover, .cl-folder-head[data-menu]) > .cl-folder-more,
+.cl-folder-more:focus-visible {
+  opacity: 1;
+}
+:is(.cl-folder-head:hover, .cl-folder-head[data-menu]) .cl-folder-count {
+  opacity: 0;
+}
+.cl-field {
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding: 0 7px;
+  border: 1px solid var(--ring);
+  border-radius: 8px;
+  outline: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 14px;
+}
+.cl-folder .cl-field {
+  font-weight: 600;
+}
+
+/* While something is dragged: what is held fades, a line shows where it goes. */
+[data-cl-dragging] * {
+  cursor: grabbing;
+}
+[data-cl-held] > :first-child {
+  opacity: 0.4;
+}
+.cl-drop-line {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 66;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: var(--cl-blue, var(--primary));
+  pointer-events: none;
+}
+.cl-drop-line[data-in="folder"] {
+  inset-inline: 8px;
+}
+.cl-drop-line[data-in="closed"] {
+  height: 36px;
+  margin: -18px -4px 0;
+  border-radius: 10px;
+  opacity: 0.16;
+}
+.cl-drag-chip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  max-width: 220px;
+  padding: 4px 10px;
+  overflow: hidden;
+  border: 1px solid var(--cl-popover-ring, var(--border));
+  border-radius: 8px;
+  background: var(--popover);
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* Settings and updates are rows now. bb's footer goes, unless another plugin
@@ -715,6 +1014,9 @@
 .cl-edit .cl-item {
   min-height: 34px;
   padding-left: 4px;
+}
+.cl-edit > .cl-item {
+  padding-left: 10px;
 }
 .cl-edit .cl-item[aria-checked="false"] :is(svg, .cl-item-label) {
   opacity: 0.5;
@@ -881,10 +1183,7 @@
   .cl-filters {
     --cl-filters: 48px;
   }
-  [data-cl-rows] {
-    --cl-filters-room: 52px;
-  }
-  .cl-filters[data-on] ~ div [data-sidebar-sticky-stack] {
+  .cl-filters ~ div [data-sidebar-sticky-stack] {
     --bb-sidebar-sticky-stack-padding-top: 52px;
   }
   .cl-filters > div {
@@ -896,6 +1195,45 @@
     padding: 0 11px;
     border-radius: 17px;
     font-size: 14px;
+  }
+
+  .cl-results {
+    padding: 52px 8px 24px;
+  }
+  .cl-results h3 {
+    top: 48px;
+    font-size: 14px;
+  }
+  .cl-results h3 button {
+    height: 36px;
+  }
+  .cl-thread {
+    min-height: 40px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+  .cl-folder-name,
+  .cl-field {
+    height: 44px;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+  .cl-folder > p {
+    font-size: 14px;
+    line-height: 19px;
+  }
+  .cl-folder-name {
+    padding-right: 48px;
+  }
+  .cl-folder-head > .cl-folder-more {
+    top: 0;
+    right: -4px;
+    width: 44px;
+    height: 44px;
+    opacity: 1;
+  }
+  .cl-folder-head .cl-folder-count {
+    opacity: 1 !important;
   }
 
   /* The line sits in the room above the recent threads. */

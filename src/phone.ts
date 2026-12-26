@@ -10,6 +10,9 @@ const subscribe = (listener: () => void) => {
 
 export const usePhone = () => useSyncExternalStore(subscribe, () => query.matches);
 
+/** On a phone the sidebar lies over the thread. bb closes it after its own rows, a plugin has to press its button. */
+export const closeSidebar = () => document.querySelector<HTMLElement>('[data-sidebar="trigger"][aria-expanded="true"]')?.click();
+
 /**
  * For buttons that open a sheet from the composer. On iOS the press takes the
  * focus off the message before the click arrives; bb then folds the composer
